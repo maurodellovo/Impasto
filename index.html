@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyYTJhMmEiLz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThhMDIwIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIzIiBmaWxsPSIjZDlhMzVhIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdhNGExZSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIyIDUiIG9wYWNpdHk9Ii43Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTgiIGZpbGw9IiNjODM2MWUiLz48ZyBmaWxsPSIjZjdmMWUzIj48Y2lyY2xlIGN4PSIyNSIgY3k9IjI2IiByPSI0LjIiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjI4IiByPSIzLjgiLz48Y2lyY2xlIGN4PSIzMCIgY3k9IjM5IiByPSI0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSI0MCIgcj0iMyIvPjwvZz48ZyBmaWxsPSIjM2Y4YTJlIj48ZWxsaXBzZSBjeD0iMzMiIGN5PSIyNCIgcng9IjIuNiIgcnk9IjEuNCIgdHJhbnNmb3JtPSJyb3RhdGUoMzAgMzMgMjQpIi8+PGVsbGlwc2UgY3g9IjIyIiBjeT0iMzYiIHJ4PSIyLjYiIHJ5PSIxLjQiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMiAzNikiLz48ZWxsaXBzZSBjeD0iMzgiIGN5PSIzNCIgcng9IjIuNiIgcnk9IjEuNCIgdHJhbnNmb3JtPSJyb3RhdGUoNjAgMzggMzQpIi8+PC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-title" content="Impasto">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a1a1a">
+<title>🍕 Calcolatore Impasto</title>
+<style>
+:root {
+  --bg:#1a1a1a; --card:#2a2a2a; --card2:#333; --accent:#e8a020; --accent2:#c17a10;
+  --text:#f0f0f0; --text2:#aaa; --border:#444; --green:#4CAF50; --red:#e53935;
+  --blue:#2196F3; --purple:#9C27B0;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;min-height:100vh;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+
+.header{background:var(--card);padding:16px;border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100;}
+.header h1{font-size:20px;color:var(--accent);}
+.header p{font-size:12px;color:var(--text2);margin-top:2px;}
+
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto;}
+.tab{padding:12px 16px;cursor:pointer;white-space:nowrap;color:var(--text2);font-size:13px;border-bottom:3px solid transparent;transition:all 0.2s;}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+.content{padding:16px;max-width:600px;margin:0 auto;}
+
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid var(--border);}
+.card h3{color:var(--accent);margin-bottom:12px;font-size:16px;}
+
+/* TIPO IMPASTO — lista orizzontale scrollabile */
+.tipo-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;}
+.tipo-btn{flex-shrink:0;background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:center;transition:all 0.2s;color:var(--text);}
+.tipo-btn.selected{border-color:var(--accent);background:rgba(232,160,32,0.15);}
+.tipo-btn .emoji{font-size:22px;display:block;margin-bottom:4px;}
+.tipo-btn .name{font-size:12px;font-weight:600;white-space:nowrap;}
+
+.farine-list{display:flex;flex-direction:column;gap:8px;}
+.farina-btn{background:var(--card2);border:2px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--text);transition:all 0.2s;}
+.farina-btn.selected{border-color:var(--accent);background:rgba(232,160,32,0.1);}
+.farina-btn .fname{font-weight:600;font-size:14px;}
+.farina-btn .fdesc{font-size:11px;color:var(--text2);margin-top:2px;}
+.farina-btn{display:flex;align-items:center;gap:8px;cursor:default;}
+.farina-btn .finfo{flex:1;min-width:0;}
+.farina-btn .fperc{width:64px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 8px;color:var(--text);font-size:16px;text-align:right;}
+.farina-btn.selected .fperc{border-color:var(--accent);color:var(--accent);font-weight:700;}
+.farina-btn .fperc.locked-input{opacity:0.6;}
+.farina-btn .funit{color:var(--text2);font-size:13px;}
+.farine-tot{display:flex;justify-content:space-between;font-size:13px;color:var(--text2);padding:6px 4px 0;}
+.farine-tot strong{color:var(--accent);}
+
+/* RIEPILOGO con colonna Teorico modificabile */
+.riep{display:flex;flex-direction:column;}
+.riep-row{display:grid;grid-template-columns:1fr auto minmax(92px,auto);align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;}
+.riep-head{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text2);font-weight:700;border-bottom:1px solid var(--border);}
+.riep-head span:last-child{color:var(--accent);text-align:right;}
+.riep-row .rl{color:var(--text2);font-size:12px;min-width:0;}
+.riep-row .rl small{display:block;font-size:11px;opacity:0.8;}
+.riep-row .rt{display:flex;align-items:center;gap:4px;}
+.riep-row .ru{color:var(--text2);font-size:12px;width:18px;}
+.riep-row .rr{text-align:right;font-weight:700;color:var(--accent);white-space:nowrap;}
+.riep-in{width:70px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;color:var(--text);font-size:15px;text-align:right;}
+.riep-in.locked-input{opacity:0.6;background:rgba(232,160,32,0.05);border-color:var(--accent);}
+.riep-in[readonly]:not(.locked-input){background:transparent;border-color:transparent;color:var(--text2);}
+.riep-calc{width:70px;text-align:right;padding:6px 9px;font-size:15px;color:var(--text2);}
+.lock-spacer{display:inline-block;width:30px;flex-shrink:0;}
+.riep-row .rr-in{display:flex;align-items:center;justify-content:flex-end;gap:4px;}
+.riep-row .rr-in .riep-in{border-color:var(--accent);color:var(--accent);font-weight:700;background:var(--bg);width:82px;padding:6px 6px;}
+@media (max-width:420px){.riep-row .rr-in .riep-in{width:70px;font-size:14px;}}
+.riep-row .rr-in .riep-in.locked-input{opacity:0.5;}
+.riep-row.single{grid-template-columns:1fr auto;}
+.riep-row .rs{display:flex;align-items:center;justify-content:flex-end;gap:4px;}
+.riep-in.riep-main{width:90px;border-color:var(--accent);color:var(--accent);font-weight:700;font-size:17px;}
+.riep-in.guidato{background:transparent;border-color:transparent;color:var(--text2);}
+.lock-btn.nascosto{visibility:hidden;}
+.liev-hint{font-size:11px;color:var(--text2);margin-top:4px;}
+.voti{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;}
+.voti-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text2);cursor:pointer;user-select:none;}
+.voti-freccia{display:inline-block;font-size:10px;color:var(--text2);margin-left:4px;transition:transform 0.2s;}
+.voti.aperta .voti-freccia{transform:rotate(180deg);}
+.voti-body{display:none;margin-top:6px;}
+.voti.aperta .voti-body{display:block;}
+.voti{padding:8px 10px;}
+.voti-head span:first-child{color:var(--accent);font-weight:700;}
+.voti-media strong{color:var(--accent);font-size:14px;}
+.voto-row{display:flex;align-items:center;gap:8px;padding:4px 0;}
+.voto-nome{width:84px;font-size:12px;color:var(--text2);flex-shrink:0;}
+.voto-scala{display:flex;gap:3px;flex:1;min-width:0;}
+.voto-btn{flex:1;min-width:0;height:26px;padding:0;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:11px;cursor:pointer;}
+.voto-btn.pieno{background:rgba(232,160,32,0.25);border-color:rgba(232,160,32,0.5);color:var(--text);}
+.voto-btn.sel{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700;}
+.voto-val{width:20px;text-align:right;font-weight:700;color:var(--accent);font-size:13px;}
+@media (max-width:420px){.voto-nome{width:70px;}.voto-btn{font-size:10px;height:24px;}}
+.liev-hint strong{color:var(--accent);}
+@media (max-width:420px){.riep-in,.riep-calc{width:58px;}.riep-row{gap:5px;}}
+
+.input-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.input-row label{flex:1;color:var(--text2);font-size:14px;}
+.input-row input{width:100px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:16px;text-align:right;}
+.input-row .unit{color:var(--text2);font-size:13px;width:30px;}
+input:focus{outline:none;border-color:var(--accent);}
+
+.slider-row{margin-bottom:16px;}
+.slider-row label{display:flex;justify-content:space-between;color:var(--text2);font-size:14px;margin-bottom:8px;}
+.slider-row label span{color:var(--accent);font-weight:700;font-size:16px;}
+input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
+
+.liev-btn,.pref-btn{padding:8px 14px;border-radius:20px;border:2px solid var(--border);background:var(--card2);color:var(--text2);cursor:pointer;font-size:13px;transition:all 0.2s;}
+.liev-btn.selected{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,0.1);}
+.pref-btn.selected{border-color:var(--blue);color:var(--blue);background:rgba(33,150,243,0.1);}
+.lievito-tabs,.pref-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+
+/* RISULTATI EDITABILI */
+.ris-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ris-item{background:var(--card2);border-radius:10px;padding:12px 14px;border:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.ris-item .ris-label{flex:1;font-size:14px;color:var(--text2);}
+.ris-item .ris-input{width:90px;background:var(--bg);border:2px solid var(--accent);border-radius:8px;padding:8px 10px;color:var(--accent);font-size:18px;font-weight:700;text-align:right;}
+.ris-item .ris-input:focus{outline:none;border-color:#fff;color:#fff;}
+.ris-item .ris-unit{font-size:13px;color:var(--text2);width:25px;}
+.ris-item.totale{border-color:var(--accent);background:rgba(232,160,32,0.08);}
+.ris-item.totale .ris-label{color:var(--accent);font-weight:700;}
+.ris-item.totale .ris-input{font-size:22px;}
+.ris-item.pref-item{border-color:var(--blue);background:rgba(33,150,243,0.05);}
+.ris-item.pref-item .ris-input{border-color:var(--blue);color:var(--blue);}
+.ris-nota{font-size:11px;color:var(--text2);text-align:center;margin-bottom:12px;font-style:italic;}
+.porzione-box{background:var(--card2);border-radius:10px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.porzione-box .plabel{font-size:14px;color:var(--text2);}
+.porzione-box .pval{font-size:22px;font-weight:700;color:var(--accent);}
+.porzione-box .punit{font-size:12px;color:var(--text2);}
+
+.procedura{background:var(--card2);border-radius:10px;padding:14px;margin-bottom:12px;border-left:4px solid var(--accent);}
+.procedura h4{color:var(--accent);margin-bottom:8px;}
+.procedura p,.procedura li{font-size:13px;color:var(--text2);line-height:1.6;}
+.procedura .step{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start;}
+.procedura .step-num{background:var(--accent);color:#000;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;}
+
+.pref-box{background:rgba(33,150,243,0.1);border:1px solid var(--blue);border-radius:10px;padding:14px;margin-bottom:12px;}
+.pref-box h4{color:var(--blue);margin-bottom:10px;}
+
+.btn{padding:14px 20px;border-radius:10px;border:none;cursor:pointer;font-size:15px;font-weight:600;width:100%;margin-bottom:10px;transition:all 0.2s;}
+.btn-primary{background:var(--accent);color:#000;}
+.btn-secondary{background:var(--card2);color:var(--text);border:1px solid var(--border);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+
+.ricetta-card{background:var(--card2);border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid var(--border);}
+.ricetta-card .rtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.ricetta-card .rname{font-weight:700;color:var(--accent);font-size:15px;}
+.ricetta-card .rdate{font-size:11px;color:var(--text2);}
+.ricetta-card .rtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.tag{padding:3px 8px;border-radius:10px;font-size:11px;background:rgba(232,160,32,0.15);color:var(--accent);}
+.tag.blue{background:rgba(33,150,243,0.15);color:var(--blue);}
+.tag.green{background:rgba(76,175,80,0.15);color:var(--green);}
+.rbtn-row{display:flex;gap:8px;}
+.rbtn{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;flex:1;}
+
+.info-box{background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.3);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--text2);line-height:1.6;}
+.info-box strong{color:var(--accent);}
+
+.sezione{margin-bottom:8px;}
+.sezione-title{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+
+.nome-input{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:15px;margin-bottom:12px;}
+.nome-input:focus{outline:none;border-color:var(--accent);}
+
+.empty{text-align:center;padding:40px 20px;color:var(--text2);}
+.empty .emoji{font-size:48px;margin-bottom:12px;}
+.hidden{display:none;}
+
+.lock-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 6px;cursor:pointer;font-size:16px;line-height:1;flex-shrink:0;transition:all 0.2s;}
+.lock-btn.locked{border-color:var(--accent);background:rgba(232,160,32,0.15);}
+.input-row input.locked-input{opacity:0.6;background:rgba(232,160,32,0.05);border-color:var(--accent);}
+.ris-lock-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:3px 5px;cursor:pointer;font-size:14px;line-height:1;flex-shrink:0;transition:all 0.2s;}
+.ris-lock-btn.locked{border-color:var(--accent);background:rgba(232,160,32,0.15);}
+.ris-item input.locked-input{opacity:0.5;}
+.btn-reset{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card2);color:var(--text2);cursor:pointer;font-size:13px;width:100%;margin-bottom:12px;}
+
+/* SCHEDA */
+.scheda-header{background:var(--accent);color:#000;border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.scheda-header h2{font-size:18px;font-weight:700;}
+.scheda-header p{font-size:12px;margin-top:4px;opacity:0.8;}
+.scheda-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.scheda-col{background:var(--card2);border-radius:10px;padding:12px;border:1px solid var(--border);}
+.scheda-col.reale{border-color:var(--accent);background:rgba(232,160,32,0.06);}
+.scheda-col-title{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;color:var(--text2);font-weight:700;}
+.scheda-col.reale .scheda-col-title{color:var(--accent);}
+.scheda-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;gap:6px;}
+.scheda-row:last-child{border-bottom:none;}
+.scheda-row .slabel{color:var(--text2);font-size:12px;flex:1;}
+.scheda-row .sval{font-weight:700;color:var(--text);white-space:nowrap;}
+.scheda-row .sval.accent{color:var(--accent);}
+.scheda-row .sval.blue{color:var(--blue);}
+.scheda-row .sperc{font-size:11px;color:var(--text2);margin-left:4px;}
+.scheda-sep{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text2);margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+.scheda-pref{background:rgba(33,150,243,0.08);border:1px solid var(--blue);border-radius:10px;padding:12px;margin-bottom:12px;}
+.scheda-pref-title{color:var(--blue);font-size:13px;font-weight:700;margin-bottom:8px;}
+.scheda-delta{font-size:11px;padding:2px 6px;border-radius:6px;margin-left:4px;}
+.scheda-delta.pos{background:rgba(76,175,80,0.2);color:var(--green);}
+.scheda-delta.neg{background:rgba(229,57,53,0.2);color:var(--red);}
+.scheda-delta.neu{background:rgba(255,255,255,0.08);color:var(--text2);}
+
+.ex-lab{display:flex;align-items:center;gap:6px;}
+.ex-nome{width:100%;min-width:0;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;color:var(--text);font-size:13px;}
+.ex-nome:focus{outline:none;border-color:var(--accent);}
+.ex-acq{width:58px;background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:3px 5px;color:var(--text);font-size:12px;text-align:right;}
+.ex-del{background:none;border:1px solid var(--border);border-radius:6px;color:var(--red);font-size:12px;padding:4px 6px;cursor:pointer;flex-shrink:0;line-height:1;}
+
+.modifica-banner{background:rgba(76,175,80,0.12);border:1px solid var(--green);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:var(--text);}
+.modifica-banner strong{color:var(--green);}
+.mb-btns{display:flex;gap:8px;margin-top:8px;}
+.mb-btns .btn{margin:0;padding:10px;font-size:14px;}
+
+/* SEZIONI COLLASSABILI */
+.section-toggle{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:8px;}
+.section-toggle h3{color:var(--accent);font-size:15px;margin:0;}
+.section-toggle .arrow{color:var(--text2);font-size:18px;transition:transform 0.2s;}
+.section-toggle.open .arrow{transform:rotate(180deg);}
+.section-body{overflow:hidden;transition:max-height 0.3s ease;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🍕 Calcolatore Impasto</h1>
+  <p>Pizza · Focaccia · Pane · Biga · Poolish</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('impasto')">🍕 Impasto</div>
+  <div class="tab" onclick="showTab('procedura')">👨‍🍳 Procedura</div>
+  <div class="tab" onclick="showTab('salvate')">❤️ Salvate</div>
+</div>
+
+<!-- TAB IMPASTO (ex Calcola + Risultati + Scheda) -->
+<div id="tab-impasto" class="content">
+
+  <div id="modifica-banner" class="modifica-banner hidden">
+    <div>✏️ Stai modificando <strong id="modifica-nome"></strong></div>
+    <div class="mb-btns">
+      <button class="btn btn-green" onclick="aggiornaRicetta()">💾 Aggiorna ricetta</button>
+      <button class="btn btn-secondary" onclick="esciModifica()">✖ Esci</button>
+    </div>
+  </div>
+
+  <!-- TIPO IMPASTO come lista orizzontale -->
+  <div class="card" style="padding:12px;">
+    <div class="tipo-list" id="tipo-list"></div>
+    <div id="impasto-info" class="info-box" style="margin-bottom:0;"></div>
+  </div>
+
+  <!-- FARINA collassabile -->
+  <div class="card" style="padding:12px;">
+    <div class="section-toggle open" onclick="toggleSection('farina-body',this)">
+      <h3>🌾 Farina</h3><span class="arrow">▼</span>
+    </div>
+    <div class="section-body" id="farina-body">
+      <div id="farine-list" class="farine-list"></div>
+    </div>
+  </div>
+
+
+  <!-- LIEVITO collassabile -->
+  <div class="card" style="padding:12px;">
+    <div class="section-toggle open" onclick="toggleSection('liev-body',this)">
+      <h3>🦠 Lievito</h3><span class="arrow">▼</span>
+    </div>
+    <div class="section-body" id="liev-body">
+      <div class="lievito-tabs">
+        <div class="liev-btn selected" onclick="selLievito('fresco')" id="liev-fresco">Fresco</div>
+        <div class="liev-btn" onclick="selLievito('secco')" id="liev-secco">Secco</div>
+        <div class="liev-btn" onclick="selLievito('madre')" id="liev-madre">Madre</div>
+      </div>
+      <div id="liev-info" class="info-box" style="font-size:12px;"></div>
+      <div id="liev-fresco-sec">
+        <div class="sezione-title">Temperatura e tempo lievitazione</div>
+        <div class="input-row">
+          <label>Temperatura ambiente</label>
+          <input type="number" id="temp-amb" value="22" min="10" max="35" onchange="calcola()">
+          <span class="unit">°C</span>
+        </div>
+        <div class="input-row">
+          <label>Ore lievitazione totale</label>
+          <input type="number" id="ore-liev" value="8" min="1" max="72" onchange="calcola()">
+          <span class="unit">h</span>
+        </div>
+      </div>
+      <div id="liev-madre-sec" class="hidden">
+        <div class="input-row">
+          <label>% Lievito Madre</label>
+          <input type="number" id="perc-madre" value="20" min="5" max="50" onchange="calcola()">
+          <span class="unit">%</span>
+        </div>
+        <div class="info-box" style="font-size:12px;"><strong>Consiglio:</strong> usa il 15-20% per 8-12h, 25-30% per 4-6h.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDA (intestazione) -->
+  <div id="scheda-impasto"></div>
+
+  <!-- PREFERMENTO: tipo, slider, farina che guida l'impasto, Teorico/Reale -->
+  <div class="card" style="padding:12px;">
+    <h3>🫧 Prefermento</h3>
+    <div class="pref-tabs">
+      <div class="pref-btn selected" onclick="selPref('nessuno')" id="pref-nessuno">Nessuno</div>
+      <div class="pref-btn" onclick="selPref('biga')" id="pref-biga">Biga</div>
+      <div class="pref-btn" onclick="selPref('poolish')" id="pref-poolish">Poolish</div>
+    </div>
+    <div id="pref-biga-sec" class="hidden">
+      <div class="info-box" style="font-size:12px;"><strong>Biga:</strong> prefermento asciutto. Tradizionale Giorilli: 44-50% di idratazione.</div>
+      <div class="slider-row">
+        <label>% nell'impasto <span id="biga-perc-val">30%</span></label>
+        <input type="range" id="biga-perc" min="20" max="100" value="30" step="5" oninput="calcola()">
+      </div>
+      <div class="slider-row">
+        <label>Idratazione biga <span id="biga-idrat-val">44%</span></label>
+        <input type="range" id="biga-idrat" min="40" max="60" value="44" step="1" oninput="calcola()">
+        <div class="liev-hint" id="biga-idrat-reale"></div>
+      </div>
+      <div class="slider-row">
+        <label>Lievito su farina biga <span id="biga-liev-val">1%</span></label>
+        <input type="range" id="biga-liev" min="0.5" max="1.5" value="1" step="0.1" oninput="calcola()">
+        <div class="liev-hint" id="biga-liev-hint"></div>
+      </div>
+      <div class="riep">
+        <div class="riep-row single">
+          <span class="rl">Farina utilizzata <small>W350+ · guida tutto l'impasto</small></span>
+          <span class="rs"><input type="number" class="riep-in riep-main" id="biga-farina-in" value="1000" min="50" max="20000" step="10" oninput="calcola()"><span class="ru">g</span></span>
+        </div>
+        <input type="hidden" id="ris-biga-farina">
+        <div class="riep-row riep-head"><span>Voce</span><span>📐 Teorico</span><span>✅ Reale</span></div>
+        <div class="riep-row">
+          <span class="rl">Acqua <small>fredda ~10°C</small></span>
+          <span class="rt"><span class="riep-calc" id="teo-b-acq"></span><span class="ru">g</span></span>
+          <span class="rr rr-in"><input type="number" class="riep-in" id="ris-biga-acqua" step="1" oninput="ricalcolaDA('biga-acqua',this.value)"><button class="lock-btn" id="rlock-biga-acqua" onclick="toggleLockRis('biga-acqua')">🔓</button></span>
+        </div>
+        <div class="scheda-sep"></div>
+        <div class="riep-row single">
+          <span class="rl">Lievito <small class="liev-tipo-label"></small></span>
+          <span class="rs rr-in"><input type="number" class="riep-in" id="ris-biga-lievito" step="0.1" oninput="ricalcolaDA('biga-lievito',this.value)"><span class="ru">g</span><button class="lock-btn" id="rlock-biga-lievito" onclick="toggleLockRis('biga-lievito')">🔓</button></span>
+        </div>
+        <div class="riep-row single">
+          <span class="rl">Maturazione <small>a 18°C</small></span>
+          <span class="rs"><input type="number" class="riep-in" id="biga-ore" value="20" min="12" max="48" step="1"><span class="ru">h</span><span class="lock-spacer"></span></span>
+        </div>
+      </div>
+      <p class="ris-nota" style="text-align:left;margin:6px 0 0;">✏️ Acqua e lievito reali sono modificabili: l'acqua del rinfresco si adegua per mantenere l'idratazione impostata</p>
+      <div class="info-box" style="font-size:12px;margin:10px 0 0;">
+        Acqua totale (biga+rinfresco): <strong id="biga-acqua-tot"></strong><br>
+        Idratazione totale effettiva: <strong id="biga-idrat-tot"></strong><br>
+        <span id="biga-idrat-check"></span>
+      </div>
+      <div id="biga-tipo-note" class="info-box" style="font-size:12px;padding:8px;margin:10px 0 0;"></div>
+    </div>
+    <div id="pref-poolish-sec" class="hidden">
+      <div class="info-box" style="font-size:12px;"><strong>Poolish:</strong> prefermento liquido (100% idratazione). Matura 12-18h.</div>
+      <div class="slider-row">
+        <label>% nell'impasto <span id="poolish-perc-val">30%</span></label>
+        <input type="range" id="poolish-perc" min="20" max="100" value="30" step="5" oninput="calcola()">
+        <div class="liev-hint" id="poolish-idrat-reale"></div>
+      </div>
+      <div class="slider-row">
+        <label>Lievito su farina poolish <span id="poolish-liev-val">1%</span></label>
+        <input type="range" id="poolish-liev" min="0.5" max="1.5" value="1" step="0.1" oninput="calcola()">
+        <div class="liev-hint" id="poolish-liev-hint"></div>
+      </div>
+      <div class="riep">
+        <div class="riep-row single">
+          <span class="rl">Farina utilizzata <small>guida tutto l'impasto</small></span>
+          <span class="rs"><input type="number" class="riep-in riep-main" id="poolish-farina-in" value="1000" min="50" max="20000" step="10" oninput="calcola()"><span class="ru">g</span></span>
+        </div>
+        <input type="hidden" id="ris-poolish-farina">
+        <div class="riep-row riep-head"><span>Voce</span><span>📐 Teorico</span><span>✅ Reale</span></div>
+        <div class="riep-row">
+          <span class="rl">Acqua</span>
+          <span class="rt"><span class="riep-calc" id="teo-p-acq"></span><span class="ru">g</span></span>
+          <span class="rr rr-in"><input type="number" class="riep-in" id="ris-poolish-acqua" step="1" oninput="ricalcolaDA('poolish-acqua',this.value)"><button class="lock-btn" id="rlock-poolish-acqua" onclick="toggleLockRis('poolish-acqua')">🔓</button></span>
+        </div>
+        <div class="scheda-sep"></div>
+        <div class="riep-row single">
+          <span class="rl">Lievito <small class="liev-tipo-label"></small></span>
+          <span class="rs rr-in"><input type="number" class="riep-in" id="ris-poolish-lievito" step="0.1" oninput="ricalcolaDA('poolish-lievito',this.value)"><span class="ru">g</span><button class="lock-btn" id="rlock-poolish-lievito" onclick="toggleLockRis('poolish-lievito')">🔓</button></span>
+        </div>
+        <div class="riep-row single">
+          <span class="rl">Maturazione</span>
+          <span class="rs"><input type="number" class="riep-in" id="poolish-ore" value="14" min="8" max="24" step="1"><span class="ru">h</span><span class="lock-spacer"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- RIEPILOGO: idratazione + Teorico (obiettivo) / Reale (quantità da pesare, modificabili) -->
+  <div class="card" style="padding:12px;">
+    <h3 id="riep-title">⚖️ Riepilogo</h3>
+    <div class="slider-row" style="margin:10px 0 6px;">
+      <label>Idratazione <span id="idratazione-val">65%</span></label>
+      <input type="range" id="idratazione" min="40" max="100" value="65" step="0.5" oninput="aggIdratazione(this.value);calcola()">
+      <div class="liev-hint" id="idratazione-reale"></div>
+    </div>
+    <div id="idratazione-note" class="info-box" style="font-size:12px;padding:8px;margin:0 0 10px;"></div>
+    <p class="ris-nota" id="riep-nota" style="text-align:left;margin-bottom:8px;"></p>
+    <div class="riep">
+      <div class="riep-row riep-head"><span>Voce</span><span>📐 Teorico</span><span>✅ Reale</span></div>
+      <div class="riep-row">
+        <span class="rl">🌾 Farina <small class="rinf-label"></small></span>
+        <span class="rt"><span class="riep-calc" id="teo-far"></span><span class="ru">g</span></span>
+        <span class="rr rr-in"><input type="number" class="riep-in" id="ris-farina" step="1" oninput="ricalcolaDA('farina',this.value)"><button class="lock-btn" id="rlock-farina" onclick="toggleLockRis('farina')">🔓</button></span>
+      </div>
+      <div class="riep-row">
+        <span class="rl">💧 Acqua <small class="rinf-label"></small></span>
+        <span class="rt"><span class="riep-calc" id="teo-acq"></span><span class="ru">g</span></span>
+        <span class="rr rr-in"><input type="number" class="riep-in" id="ris-acqua" step="1" oninput="ricalcolaDA('acqua',this.value)"><button class="lock-btn" id="rlock-acqua" onclick="toggleLockRis('acqua')">🔓</button></span>
+      </div>
+      <div class="riep-row">
+        <span class="rl">🧂 Sale <small id="teo-sale-g"></small></span>
+        <span class="rt"><input type="number" class="riep-in" id="sale" value="2.5" min="0" max="5" step="0.1" oninput="aggiornaCampiQuantita();calcola()"><span class="ru">%</span></span>
+        <span class="rr rr-in"><input type="number" class="riep-in" id="ris-sale" step="0.5" oninput="ricalcolaDA('sale',this.value)"><button class="lock-btn" id="rlock-sale" onclick="toggleLockRis('sale')">🔓</button></span>
+      </div>
+      <div class="riep-row" id="olio-row">
+        <span class="rl">🫒 Olio <small id="teo-olio-g"></small></span>
+        <span class="rt"><input type="number" class="riep-in" id="olio" value="3" min="0" max="15" step="0.5" oninput="aggiornaCampiQuantita();calcola()"><span class="ru">%</span></span>
+        <span class="rr rr-in"><input type="number" class="riep-in" id="ris-olio" step="0.5" oninput="ricalcolaDA('olio',this.value)"><button class="lock-btn" id="rlock-olio" onclick="toggleLockRis('olio')">🔓</button></span>
+      </div>
+      <div class="riep-row hidden" id="zucchero-row">
+        <span class="rl">🍯 Zucchero/Malto <small id="teo-zuc-g"></small></span>
+        <span class="rt"><input type="number" class="riep-in" id="zucchero" value="1" min="0" max="5" step="0.5" oninput="aggiornaCampiQuantita();calcola()"><span class="ru">%</span></span>
+        <span class="rr rr-in"><input type="number" class="riep-in" id="ris-zucchero" step="0.5" oninput="ricalcolaDA('zucchero',this.value)"><button class="lock-btn" id="rlock-zucchero" onclick="toggleLockRis('zucchero')">🔓</button></span>
+      </div>
+      <div id="extra-rows"></div>
+      <div id="extra-avviso" class="liev-hint" style="color:var(--red);"></div>
+      <div id="extra-add" class="hidden" style="padding:8px 0;">
+        <button class="btn-reset" style="margin:0;" onclick="addExtra()">➕ Aggiungi ingrediente</button>
+        <p class="ris-nota" style="text-align:left;margin:6px 0 0;">Scrivi il nome e il peso in grammi, e quanta acqua contiene: viene sottratta dall'acqua da aggiungere, così l'idratazione totale resta quella impostata. Latte, yogurt e uova contano come acqua (100%). Le farine non si aggiungono qui: usa la sezione Farina.</p>
+      </div>
+      <div class="riep-row">
+        <span class="rl">🦠 Lievito <small class="rinf-label liev-riep-label"></small></span>
+        <span class="rt"><span class="riep-calc" id="teo-liev"></span><span class="ru">g</span></span>
+        <span class="rr rr-in"><input type="number" class="riep-in" id="ris-lievito" step="0.1" oninput="ricalcolaDA('lievito',this.value)"><button class="lock-btn" id="rlock-lievito" onclick="toggleLockRis('lievito')">🔓</button></span>
+      </div>
+      <div class="scheda-sep">Produzione</div>
+      <div class="riep-row">
+        <span class="rl">Panetto</span>
+        <span class="rt"><input type="number" class="riep-in" id="peso-panetto" value="250" min="20" max="5000" step="5" oninput="sincronizzaParametri('panetto')"><span class="ru">g</span></span>
+        <span class="rr" id="real-pan"></span>
+      </div>
+      <div class="riep-row">
+        <span class="rl">N° panetti</span>
+        <span class="rt"><input type="number" class="riep-in" id="num-porzioni" value="4" min="1" max="500" step="1" oninput="sincronizzaParametri('porzioni')"><span class="ru">pz</span></span>
+        <span class="rr"></span>
+      </div>
+      <div class="riep-row">
+        <span class="rl">Farina totale <small>calcolata</small></span>
+        <span class="rt"><input type="number" class="riep-in guidato" id="peso-farina-input" value="604" readonly tabindex="-1"><span class="ru">g</span></span>
+        <span class="rr" id="real-far"></span>
+      </div>
+      <div class="riep-row">
+        <span class="rl">Peso totale <small>calcolato</small></span>
+        <span class="rt"><input type="number" class="riep-in guidato" id="peso-finale" value="1000" readonly tabindex="-1"><span class="ru">g</span></span>
+        <span class="rr" id="real-tot"></span>
+      </div>
+    </div>
+    <button class="btn-reset" style="margin-top:12px;" onclick="resetRisultati()">↺ Ripristina valori calcolati</button>
+    <div id="risultati-porzione"></div>
+  </div>
+  <!-- SALVA -->
+  <div class="card" style="padding:12px;">
+    <div class="section-toggle" onclick="toggleSection('salva-body',this)">
+      <h3>💾 Salva Ricetta</h3><span class="arrow">▼</span>
+    </div>
+    <div class="section-body hidden" id="salva-body">
+      <input type="text" class="nome-input" id="nome-ricetta" placeholder="Nome ricetta">
+      <textarea class="nome-input" id="note-ricetta" placeholder="Note personali (facoltativo)" rows="3" style="resize:vertical;font-family:inherit;"></textarea>
+      <button class="btn btn-green hidden" id="btn-aggiorna" onclick="aggiornaRicetta()">💾 Aggiorna questa ricetta</button>
+      <button class="btn btn-green" id="btn-salva-nuova" onclick="salvaRicetta()">❤️ Salva nei preferiti</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB PROCEDURA -->
+<div id="tab-procedura" class="content hidden">
+  <div id="procedura-content"></div>
+  <button class="btn btn-secondary" onclick="showTab('impasto')">← Torna all'Impasto</button>
+</div>
+
+<!-- TAB SALVATE -->
+<div id="tab-salvate" class="content hidden">
+  <div class="card" style="padding:12px;">
+    <h3>📦 Backup ricette</h3>
+    <p class="ris-nota" style="text-align:left;margin-bottom:10px;">Le ricette sono salvate solo in questo browser. Esporta un file per tenerne una copia o per spostarle su un altro telefono/computer, poi importalo lì.</p>
+    <div class="rbtn-row">
+      <button class="rbtn" style="background:var(--card2);color:var(--text);border:1px solid var(--border);" onclick="esportaRicette()">⬇️ Esporta</button>
+      <button class="rbtn" style="background:var(--card2);color:var(--text);border:1px solid var(--border);" onclick="document.getElementById('file-import').click()">⬆️ Importa</button>
+    </div>
+    <input type="file" id="file-import" accept=".json,application/json" class="hidden" onchange="importaRicette(this.files[0]);this.value=''">
+  </div>
+  <div id="salvate-list"></div>
+</div>
+
+<script>
+const IMPASTI = {
+  napoletana:{ nome:'Pizza Napoletana', emoji:'🍕', info:'Impasto tradizionale napoletano: cornicione pronunciato, cottura 430-480°C. Idratazione tipica 60-65%, maturazione lunga.', idratazione:63,sale:2.5,olio:0,zucchero:0,haOlio:false,haZucchero:false, farineDefault:{'00-pizza':100} },
+  teglia:{ nome:'Pizza in Teglia Romana', emoji:'🟫', info:'Alta idratazione (75-85%), impasto in teglia oliata, doppia lievitazione. Cottura 220-250°C.', idratazione:78,sale:2.2,olio:4,zucchero:1,haOlio:true,haZucchero:true, farineDefault:{'00-forte':100} },
+  focaccia:{ nome:'Focaccia', emoji:'🫓', info:'Alta idratazione, olio abbondante in teglia e sopra, salamoia acqua-olio. Soffice dentro, croccante fuori.', idratazione:75,sale:2,olio:6,zucchero:0,haOlio:true,haZucchero:false, farineDefault:{'00-pizza':100} },
+  cafone:{ nome:'Pane Cafone Napoletano', emoji:'🍞', info:'Pane rustico napoletano con crosta croccante e mollica alveolata. Idratazione 65-70%, lunga maturazione.', idratazione:67,sale:2,olio:0,zucchero:0,haOlio:false,haZucchero:false, farineDefault:{'tipo1':100} },
+  altro:{ nome:'Altro', emoji:'➕', info:'Preparazione libera: stessa logica degli altri impasti (idratazione, lievito, prefermento, Teorico/Reale con lucchetti), ma puoi aggiungere ingredienti tuoi: scrivi il nome e la % sul peso della farina.', idratazione:65,sale:2,olio:0,zucchero:0,haOlio:true,haZucchero:true, farineDefault:{'00-pizza':100}, custom:true },
+};
+const FARINE = {
+  '00-pizza':{nome:'Farina 00 Pizza (W260-280)',breve:'00 Pizza',desc:'Ideale per pizza napoletana, buona forza',w:270,prot:11.5},
+  '00-forte':{nome:'Farina 00 Forte (W330-380)',breve:'00 Forte',desc:'Per lunghe maturazioni e alta idratazione',w:350,prot:13},
+  'tipo1':{nome:'Farina Tipo 1',breve:'Tipo 1',desc:'Semi-integrale, più sapore e nutrienti',w:280,prot:12.5},
+  'tipo2':{nome:'Farina Tipo 2',breve:'Tipo 2',desc:'Rustica, alveolatura irregolare, sapore intenso',w:260,prot:12},
+  'integrale':{nome:'Farina Integrale',breve:'Integrale',desc:'Ricca di crusca, sapore deciso, assorbe molta acqua',w:220,prot:13},
+  'semola':{nome:'Semola Rimacinata',breve:'Semola',desc:'Tipica del pane napoletano, crosta dorata',w:250,prot:12.5},
+  'segale':{nome:'Farina di Segale',breve:'Segale',desc:'Sapore intenso e acidulo, poco glutine: assorbe molta acqua',w:100,prot:8.5},
+  'farro':{nome:'Farina di Farro',breve:'Farro',desc:'Sapore di nocciola, glutine fragile: ottima in miscela con una 00 forte',w:190,prot:13},
+};
+// vecchie chiavi "mix" delle ricette salvate → miscela equivalente
+const FARINE_LEGACY={'integrale-misto':{'00-pizza':70,'integrale':30},'semola-mix':{'00-pizza':70,'semola':30}};
+
+let stato={impasto:'napoletana',farine:{'00-pizza':100},lievito:'fresco',pref:'nessuno',extra:[],risultati:null};
+let extraSeq=0;
+let ricettaInModifica=null; // id della ricetta salvata che si sta modificando
+let percRicetta=null;
+const locked={totale:false,panetto:false,farina:false};
+const lockedRis={};
+let lockedFar={};
+let idratReale=null; // idratazione degli ingredienti modificati a mano (il Teorico resta l'obiettivo)
+
+// ── INGREDIENTI EXTRA (solo tipo "Altro"): peso in grammi + acqua contenuta in grammi ──
+// Latte, Yogurt e Uova sono sempre presenti in Altro e vengono calcolati come acqua: ogni grammo conta come 1 g d'acqua nell'idratazione
+const EXTRA_PRESET=[
+  {id:'latte',nome:'Latte',emoji:'🥛',frac:1},
+  {id:'yogurt',nome:'Yogurt',emoji:'🥣',frac:1},
+  {id:'uova',nome:'Uova',emoji:'🥚',frac:1},
+];
+// acqua contenuta suggerita per gli ingredienti scritti a mano (indicativa, modificabile)
+const ACQUA_NOTA=[[/latte/i,1],[/yogurt/i,1],[/album/i,0.88],[/tuorl/i,0.5],[/uov/i,1],[/miele/i,0.17],[/burro/i,0.16],[/panna/i,0.6]];
+function fracDaNome(n){const t=ACQUA_NOTA.find(([re])=>re.test(String(n||'')));return t?t[1]:null;}
+function pesoExtra(e){return Math.max(0,parseFloat(e.g)||0);}
+function acquaExtra(e){const g=pesoExtra(e);return e.fisso?g*e.frac:Math.min(g,Math.max(0,parseFloat(e.acq)||0));}
+function extraTotG(){return (stato.extra||[]).reduce((a,e)=>a+pesoExtra(e),0);}
+function extraAcqG(){return (stato.extra||[]).reduce((a,e)=>a+acquaExtra(e),0);}
+// acqua contenuta negli ingredienti extra ai pesi REALI attuali (colonna Reale)
+function acquaExtraReale(){
+  const d=stato.risultati;
+  return ((d&&d.extra)||[]).reduce((a,e)=>{const el=document.getElementById('ris-'+e.id);const g=el?(parseFloat(el.value)||0):e.g;return a+g*(e.frac||0);},0);
+}
+function escAttr(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function infoAcquaExtra(e){
+  const el=document.getElementById('ex-acqinfo-'+e.id);
+  if(el&&e.fisso)el.textContent=e.frac>=1?'💧 conta come acqua (100%)':`💧 contiene ≈ ${Math.round(acquaExtra(e)*10)/10} g d'acqua (${Math.round(e.frac*100)}%)`;
+}
+function extraRowHtml(e){
+  const reale=`<span class="rr rr-in"><input type="number" class="riep-in" id="ris-${e.id}" step="0.5" oninput="ricalcolaDA('${e.id}',this.value)"><button class="lock-btn" id="rlock-${e.id}" onclick="toggleLockRis('${e.id}')">🔓</button></span>`;
+  const teorico=`<span class="rt"><input type="number" class="riep-in" id="ex-g-${e.id}" value="${pesoExtra(e)}" min="0" step="1" oninput="setExtraPeso('${e.id}',this.value)"><span class="ru">g</span></span>`;
+  if(e.fisso){
+    const pre=EXTRA_PRESET.find(x=>x.id===e.id)||{};
+    return `<div class="riep-row extra-row" id="exrow-${e.id}">
+    <span class="rl">${pre.emoji||''} ${escAttr(e.nome)}<small id="ex-acqinfo-${e.id}"></small></span>
+    ${teorico}
+    ${reale}
+  </div>`;
+  }
+  return `<div class="riep-row extra-row" id="exrow-${e.id}">
+    <span class="rl"><span class="ex-lab"><input type="text" class="ex-nome" id="ex-nome-${e.id}" value="${escAttr(e.nome)}" placeholder="Ingrediente (no farine)" oninput="setExtraNome('${e.id}',this.value)" onchange="verificaNomeExtra('${e.id}',this)"><button class="ex-del" onclick="delExtra('${e.id}')" title="Rimuovi">✖</button></span><small>💧 di cui acqua <input type="number" class="ex-acq" id="ex-acq-${e.id}" value="${Math.round((parseFloat(e.acq)||0)*10)/10}" min="0" step="1" oninput="setExtraAcq('${e.id}',this.value)"> g</small></span>
+    ${teorico}
+    ${reale}
+  </div>`;
+}
+function renderExtraRows(){
+  const c=document.getElementById('extra-rows');
+  if(c)c.innerHTML=(stato.extra||[]).map(extraRowHtml).join('');
+  (stato.extra||[]).forEach(infoAcquaExtra);
+  const add=document.getElementById('extra-add');
+  if(add)add.classList.toggle('hidden',!IMPASTI[stato.impasto]?.custom);
+}
+function presetExtra(){return EXTRA_PRESET.map(p=>({id:p.id,nome:p.nome,g:0,fisso:true,frac:p.frac}));}
+function azzeraLockExtra(){Object.keys(lockedRis).forEach(k=>{if(/^(x\d+|latte|yogurt|uova)$/.test(k))delete lockedRis[k];});}
+function addExtra(){
+  extraSeq++;
+  const e={id:'x'+extraSeq,nome:'',g:50,acq:0,acqAuto:true};
+  stato.extra.push(e);
+  document.getElementById('extra-rows').insertAdjacentHTML('beforeend',extraRowHtml(e));
+  calcola();
+  document.getElementById('ex-nome-'+e.id)?.focus();
+}
+function delExtra(id){
+  stato.extra=stato.extra.filter(e=>e.id!==id);
+  delete lockedRis[id];
+  document.getElementById('exrow-'+id)?.remove();
+  calcola();
+}
+const RE_FARINA=/farin|segal|farro|semol|manitoba|kamut|spelta|saracen/i;
+function eFarina(nome){return RE_FARINA.test(String(nome||''));}
+// acqua suggerita dal nome (finché non la correggi a mano)
+function suggerisciAcqua(e){
+  if(e.fisso||!e.acqAuto)return;
+  const fr=fracDaNome(e.nome);
+  if(fr==null)return;
+  e.acq=Math.round(pesoExtra(e)*fr*10)/10;
+  const el=document.getElementById('ex-acq-'+e.id);if(el)el.value=e.acq;
+}
+function setExtraNome(id,v){
+  const e=stato.extra.find(x=>x.id===id);if(!e)return;
+  e.nome=v;
+  if(!e.fisso&&e.acqAuto&&fracDaNome(v)!=null){suggerisciAcqua(e);calcola();}
+}
+// a campo concluso: se il nome è una farina lo rifiuta (le farine vanno nella miscela, altrimenti verrebbero contate due volte)
+function verificaNomeExtra(id,el){
+  if(!eFarina(el.value))return;
+  alert('"'+el.value.trim()+'" è una farina: scegli le farine dalla sezione 🌾 Farina (miscela in %). Qui si aggiungono solo gli altri ingredienti.');
+  el.value='';setExtraNome(id,'');
+}
+function setExtraPeso(id,v){
+  const e=stato.extra.find(x=>x.id===id);if(!e)return;
+  const n=parseFloat(v);
+  if(!(n>=0))return; // campo vuoto mentre si scrive
+  e.g=n;
+  suggerisciAcqua(e);
+  infoAcquaExtra(e);
+  calcola();
+}
+function setExtraAcq(id,v){
+  const e=stato.extra.find(x=>x.id===id);if(!e)return;
+  const n=parseFloat(v);
+  if(!(n>=0))return;
+  e.acq=n;e.acqAuto=false; // corretta a mano: non viene più suggerita dal nome
+  calcola();
+}
+
+// ── INIT ──
+function init(){
+  renderTipoList();
+  selImpasto('napoletana');
+  aggIdratazione(65);
+  aggBigaNote(44);
+  aggiornaCampiQuantita();
+  calcola();
+  renderSalvate();
+}
+
+// ── TABS ──
+function showTab(t){
+  ['impasto','procedura','salvate'].forEach(id=>document.getElementById('tab-'+id).classList.add('hidden'));
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.remove('hidden');
+  const idx=['impasto','procedura','salvate'].indexOf(t);
+  if(idx>=0) document.querySelectorAll('.tab')[idx].classList.add('active');
+  if(t==='procedura') renderProcedura();
+  if(t==='salvate') renderSalvate();
+  window.scrollTo(0,0);
+}
+
+// ── SEZIONI COLLASSABILI ──
+function toggleSection(bodyId,toggle){
+  const body=document.getElementById(bodyId);
+  const isOpen=!body.classList.contains('hidden');
+  body.classList.toggle('hidden',isOpen);
+  toggle.classList.toggle('open',!isOpen);
+}
+
+// ── TIPO IMPASTO ──
+function renderTipoList(){
+  document.getElementById('tipo-list').innerHTML=Object.entries(IMPASTI).map(([k,v])=>
+    `<div class="tipo-btn${k===stato.impasto?' selected':''}" onclick="selImpasto('${k}')" id="btn-${k}">
+      <span class="emoji">${v.emoji}</span><span class="name">${v.nome}</span>
+    </div>`).join('');
+}
+
+function selImpasto(tipo){
+  stato.impasto=tipo;
+  document.querySelectorAll('.tipo-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('btn-'+tipo)?.classList.add('selected');
+  const imp=IMPASTI[tipo];
+  document.getElementById('impasto-info').innerHTML=imp.info;
+  document.getElementById('idratazione').value=imp.idratazione;
+  aggIdratazione(imp.idratazione);
+  document.getElementById('sale').value=imp.sale;
+  document.getElementById('olio').value=imp.olio;
+  document.getElementById('zucchero').value=imp.zucchero;
+  document.getElementById('olio-row').classList.toggle('hidden',!imp.haOlio);
+  document.getElementById('zucchero-row').classList.toggle('hidden',!imp.haZucchero);
+  stato.farine={...imp.farineDefault};
+  lockedFar={};
+  stato.extra=imp.custom?presetExtra():[];extraSeq=0;azzeraLockExtra();
+  renderFarine();
+  renderExtraRows();
+  aggiornaCampiQuantita();
+  calcola();
+}
+
+// ── FARINE (miscela in %) ──
+function renderFarine(){
+  document.getElementById('farine-list').innerHTML=Object.entries(FARINE).map(([id,f])=>{
+    const p=stato.farine[id]||0;
+    const lk=!!lockedFar[id];
+    return `<div class="farina-btn${p>0?' selected':''}" data-id="${id}">
+      <div class="finfo">
+        <div class="fname">${f.nome}</div>
+        <div class="fdesc">${f.desc} · W${f.w} · Prot. ${f.prot}%</div>
+      </div>
+      <input type="number" class="fperc${lk?' locked-input':''}" id="fperc-${id}" value="${p}" min="0" max="100" step="1" ${lk?'readonly':''} oninput="setPercFarina('${id}',this.value)">
+      <span class="funit">%</span>
+      <button class="lock-btn${lk?' locked':''}" id="flock-${id}" onclick="toggleLockFar('${id}')">${lk?'🔒':'🔓'}</button>
+    </div>`;
+  }).join('')+`<div class="farine-tot"><span>Totale miscela</span><strong id="farine-tot">100%</strong></div>`;
+  aggiornaTotFarine();
+}
+
+// aggiorna le % a video senza ridisegnare (per non perdere il focus sul campo in modifica)
+function aggiornaCampiFarine(escludi){
+  Object.keys(FARINE).forEach(id=>{
+    const p=stato.farine[id]||0;
+    const inp=document.getElementById('fperc-'+id);
+    if(inp&&id!==escludi)inp.value=p;
+    inp?.closest('.farina-btn')?.classList.toggle('selected',p>0);
+  });
+  aggiornaTotFarine();
+}
+function aggiornaTotFarine(){
+  const tot=Object.values(stato.farine).reduce((a,b)=>a+(b||0),0);
+  const el=document.getElementById('farine-tot');
+  if(el){el.textContent=tot+'%';el.style.color=tot===100?'':'var(--red)';}
+}
+
+// imposta la % di una farina e ridistribuisce il resto tra quelle non bloccate
+function setPercFarina(id,valore){
+  if(lockedFar[id])return;
+  const ids=Object.keys(FARINE);
+  const bloccata=ids.filter(k=>k!==id&&lockedFar[k]).reduce((a,k)=>a+(stato.farine[k]||0),0);
+  const max=100-bloccata;
+  const libere=ids.filter(k=>k!==id&&!lockedFar[k]);
+  let v=Math.round(parseFloat(valore)||0);
+  v=Math.max(0,Math.min(max,v));
+  if(!libere.length)v=max; // nessuna altra farina libera: questa prende tutto il residuo
+  const resto=max-v;
+  const somma=libere.reduce((a,k)=>a+(stato.farine[k]||0),0);
+  // quote proporzionali alle % attuali (o uguali se sono tutte a zero), arrotondate a interi con somma esatta
+  const quote=libere.map(k=>({k,q:somma>0?resto*(stato.farine[k]||0)/somma:resto/libere.length}));
+  quote.forEach(o=>o.i=Math.floor(o.q));
+  let mancano=resto-quote.reduce((a,o)=>a+o.i,0);
+  [...quote].sort((a,b)=>(b.q-b.i)-(a.q-a.i)).forEach(o=>{if(mancano>0){o.i++;mancano--;}});
+  stato.farine[id]=v;
+  quote.forEach(o=>stato.farine[o.k]=o.i);
+  const inp=document.getElementById('fperc-'+id);
+  const digitato=parseFloat(valore);
+  aggiornaCampiFarine(inp&&(valore===''||digitato===v)?id:null);
+  calcola();
+}
+
+function toggleLockFar(id){
+  lockedFar[id]=!lockedFar[id];
+  const btn=document.getElementById('flock-'+id);
+  const inp=document.getElementById('fperc-'+id);
+  if(btn){btn.textContent=lockedFar[id]?'🔒':'🔓';btn.classList.toggle('locked',lockedFar[id]);}
+  if(inp){inp.readOnly=lockedFar[id];inp.classList.toggle('locked-input',lockedFar[id]);}
+}
+
+// farina "equivalente" della miscela: nome composto, W e proteine medie pesate
+function miscelaFarina(farine=stato.farine){
+  const voci=Object.entries(farine).filter(([k,p])=>p>0&&FARINE[k]);
+  const tot=voci.reduce((a,[,p])=>a+p,0)||1;
+  if(voci.length===1){const f=FARINE[voci[0][0]];return {nome:f.nome,w:f.w,prot:f.prot,voci};}
+  const w=Math.round(voci.reduce((a,[k,p])=>a+FARINE[k].w*p,0)/tot);
+  const prot=Math.round(voci.reduce((a,[k,p])=>a+FARINE[k].prot*p,0)/tot*10)/10;
+  const nome=voci.sort((a,b)=>b[1]-a[1]).map(([k,p])=>`${p}% ${FARINE[k].breve}`).join(' + ')||'Nessuna farina';
+  return {nome,w,prot,voci};
+}
+
+// converte la farina salvata (vecchio formato a chiave singola o nuovo a miscela)
+function farineDaSalvataggio(v){
+  if(v&&typeof v==='object')return {...v};
+  if(FARINE_LEGACY[v])return {...FARINE_LEGACY[v]};
+  if(FARINE[v])return {[v]:100};
+  return {'00-pizza':100};
+}
+
+function selLievito(tipo){
+  stato.lievito=tipo;
+  ['fresco','secco','madre'].forEach(t=>document.getElementById('liev-'+t).classList.remove('selected'));
+  document.getElementById('liev-'+tipo).classList.add('selected');
+  document.getElementById('liev-fresco-sec').classList.toggle('hidden',tipo==='madre');
+  document.getElementById('liev-madre-sec').classList.toggle('hidden',tipo!=='madre');
+  document.getElementById('liev-info').textContent={fresco:'🧊 Lievito di birra fresco: 1-3g/kg di farina per lunghe lievitazioni.',secco:'📦 Lievito secco: 3x più concentrato. Reidratare 5 min in acqua tiepida.',madre:'🌾 Lievito madre: sapore complesso. Deve essere al raddoppio.'}[tipo];
+  calcola();
+}
+
+function selPref(tipo){
+  stato.pref=tipo;
+  ['nessuno','biga','poolish'].forEach(t=>document.getElementById('pref-'+t).classList.remove('selected'));
+  document.getElementById('pref-'+tipo).classList.add('selected');
+  document.getElementById('pref-biga-sec').classList.toggle('hidden',tipo!=='biga');
+  document.getElementById('pref-poolish-sec').classList.toggle('hidden',tipo!=='poolish');
+  calcola();
+}
+
+function aggIdratazione(val){
+  notaIdratazione(val);
+  aggiornaCampiQuantita();
+}
+function notaIdratazione(val){
+  val=Math.round(parseFloat(val)*10)/10;
+  const desc=val<60?'Bassa — impasto sodo, facile da lavorare.':val<68?'Media — impasto tradizionale, buon equilibrio.':val<75?'Alta — appiccicoso, richiede esperienza.':'Molto alta — necessita farina forte W350+.';
+  const el=document.getElementById('idratazione-note');
+  if(el)el.innerHTML=`<strong>${val}%</strong> — ${desc}`;
+}
+
+function aggBigaNote(val){
+  const el=document.getElementById('biga-tipo-note');
+  if(!el)return;
+  val=parseInt(val);
+  el.innerHTML=val<=50?'<strong>Biga tradizionale (Giorilli):</strong> grumosa e asciutta. Matura 16-24h a 18°C.':val<=70?'<strong>Biga semi-liquida:</strong> più facile da lavorare. Matura 12-18h.':'<strong>Biga liquida (100%):</strong> simile al poolish ma con meno lievito.';
+}
+
+// etichette degli slider del prefermento + farina/peso totale del Riepilogo bloccati quando li guida il prefermento
+function aggEtichettePref(){
+  const txt=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  txt('biga-perc-val',document.getElementById('biga-perc').value+'%');
+  txt('biga-idrat-val',document.getElementById('biga-idrat').value+'%');
+  txt('poolish-perc-val',document.getElementById('poolish-perc').value+'%');
+  txt('biga-liev-val',document.getElementById('biga-liev').value+'%');
+  txt('poolish-liev-val',document.getElementById('poolish-liev').value+'%');
+  const guidato=stato.pref==='biga'||stato.pref==='poolish';
+  const nota=document.getElementById('riep-nota');
+  if(nota)nota.textContent=guidato
+    ?'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · il peso totale lo decide la farina del prefermento: panetto e n° panetti si compensano'
+    :'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · peso totale = panetto × n° panetti';
+}
+
+// lievito del prefermento: lo slider è la % di lievito di birra FRESCO sulla farina del prefermento,
+// convertita nel tipo scelto con le stesse equivalenze del box "Conversione Lievito" (secco = 1/3, madre ≈ ×10)
+const LIEV_FATTORE={fresco:1,secco:1/3,madre:10};
+const LIEV_NOME={fresco:'fresco',secco:'secco (⅓ del fresco)',madre:'madre (≈10× il fresco)'};
+function lievitoPref(pref,farinaPref,tipo){
+  const perc=(parseFloat(document.getElementById(pref+'-liev').value)||1)/100;
+  const g=farinaPref*perc*(LIEV_FATTORE[tipo]||1);
+  const hint=document.getElementById(pref+'-liev-hint');
+  if(hint)hint.innerHTML=`% riferita al lievito fresco → <strong>${r(farinaPref*perc)}g fresco</strong>${tipo!=='fresco'?` = <strong>${r(g)}g ${LIEV_NOME[tipo]}</strong>`:''}`;
+  return g;
+}
+
+// ── LOCK PARAMETRI INPUT ──
+function toggleLock(campo){
+  locked[campo]=!locked[campo];
+  const btn=document.getElementById('lock-'+campo);
+  const idMap={totale:'peso-finale',panetto:'peso-panetto',farina:'peso-farina-input'};
+  const inp=document.getElementById(idMap[campo]);
+  btn.textContent=locked[campo]?'🔒':'🔓';
+  btn.classList.toggle('locked',locked[campo]);
+  inp?.classList.toggle('locked-input',locked[campo]);
+}
+
+// ── LOCK RISULTATI ──
+function toggleLockRis(campo){
+  lockedRis[campo]=!lockedRis[campo];
+  const btn=document.getElementById('rlock-'+campo);
+  const inp=document.getElementById('ris-'+campo);
+  if(!btn||!inp)return;
+  btn.textContent=lockedRis[campo]?'🔒':'🔓';
+  btn.classList.toggle('locked',lockedRis[campo]);
+  inp.classList.toggle('locked-input',lockedRis[campo]);
+}
+function resetLockRis(){
+  Object.keys(lockedRis).forEach(k=>{
+    if(lockedRis[k]){
+      lockedRis[k]=false;
+      const btn=document.getElementById('rlock-'+k);
+      const inp=document.getElementById('ris-'+k);
+      if(btn){btn.textContent='🔓';btn.classList.remove('locked');}
+      if(inp)inp.classList.remove('locked-input');
+    }
+  });
+}
+
+// ── SINCRONIZZA PARAMETRI ──
+// Produzione: peso totale = panetto × n° panetti (farina totale e peso totale sono solo calcolati).
+// Con un prefermento attivo il peso totale lo decide la sua farina: panetto e n° panetti si compensano.
+function sincronizzaParametri(sorgente){
+  const totEl=document.getElementById('peso-finale');
+  const porEl=document.getElementById('num-porzioni');
+  const panEl=document.getElementById('peso-panetto');
+  const farEl=document.getElementById('peso-farina-input');
+  const idrat=parseFloat(document.getElementById('idratazione').value)/100;
+  const sale=parseFloat(document.getElementById('sale').value)/100;
+  const olio=parseFloat(document.getElementById('olio').value)/100;
+  const zucchero=parseFloat(document.getElementById('zucchero').value)/100;
+  const imp=IMPASTI[stato.impasto];
+  let molt=1+idrat+sale;
+  if(imp.haOlio)molt+=olio;
+  if(imp.haZucchero)molt+=zucchero;
+  const pan=parseFloat(panEl.value);
+  const npz=parseFloat(porEl.value);
+  if(!(pan>0)||!(npz>0))return; // campo vuoto mentre si scrive
+  if(stato.pref==='biga'||stato.pref==='poolish'){
+    const tot=parseFloat(totEl.value)||1000;
+    if(sorgente==='porzioni')panEl.value=Math.round(tot/npz*10)/10;
+    else porEl.value=Math.round(tot/pan*10)/10;
+  } else {
+    const tot=pan*npz;
+    totEl.value=Math.round(tot);
+    farEl.value=Math.round(Math.max(0,tot-extraTotG()+extraAcqG())/molt);
+  }
+  calcola();
+}
+function aggiornaCampiQuantita(){
+  const idrat=parseFloat(document.getElementById('idratazione').value)/100;
+  const sale=parseFloat(document.getElementById('sale').value)/100;
+  const olio=parseFloat(document.getElementById('olio').value)/100;
+  const zucchero=parseFloat(document.getElementById('zucchero').value)/100;
+  const imp=IMPASTI[stato.impasto];
+  let molt=1+idrat+sale;
+  if(imp.haOlio)molt+=olio;
+  if(imp.haZucchero)molt+=zucchero;
+  let tot=parseFloat(document.getElementById('peso-finale').value)||1000;
+  let far=parseFloat(document.getElementById('peso-farina-input').value)||600;
+  if(locked.farina){tot=Math.round(far*molt+extraTotG()-extraAcqG());if(!locked.totale)document.getElementById('peso-finale').value=tot;}
+  else{if(!locked.farina)document.getElementById('peso-farina-input').value=Math.round(Math.max(0,tot-extraTotG()+extraAcqG())/molt);}
+  const panEl=document.getElementById('peso-panetto');
+  const porEl=document.getElementById('num-porzioni');
+  if(panEl&&porEl){const pan2=parseFloat(panEl.value)||250;porEl.value=Math.round(tot/pan2*10)/10;}
+}
+
+// ── CALCOLO ──
+function calcola(){
+  let pesoFinale=parseFloat(document.getElementById('peso-finale').value)||1000;
+  let numPorzioni=parseFloat(document.getElementById('num-porzioni').value)||4;
+  const idrat=parseFloat(document.getElementById('idratazione').value)/100;
+  const sale=parseFloat(document.getElementById('sale').value)/100;
+  const olio=parseFloat(document.getElementById('olio').value)/100;
+  const zucchero=parseFloat(document.getElementById('zucchero').value)/100;
+  const imp=IMPASTI[stato.impasto];
+  const farina=miscelaFarina();
+  const lievito=stato.lievito;
+  const pref=stato.pref;
+  const temp=parseFloat(document.getElementById('temp-amb').value)||22;
+  const ore=parseFloat(document.getElementById('ore-liev').value)||8;
+  let molt=1+idrat+sale;
+  if(imp.haOlio)molt+=olio;
+  if(imp.haZucchero)molt+=zucchero;
+  aggEtichettePref();
+  const extraTot=extraTotG(),extraAcq=extraAcqG();
+  let farinaTot=Math.max(0,pesoFinale-extraTot+extraAcq)/molt; // totale = farina + acqua aggiunta + ... + extra (l'acqua degli extra è già nel loro peso)
+  // con un prefermento attivo comanda la sua farina: farina totale = farina prefermento / % nell'impasto
+  if(pref==='biga'||pref==='poolish'){
+    const perc=(parseFloat(document.getElementById(pref+'-perc').value)||30)/100;
+    const farPref=parseFloat(document.getElementById(pref+'-farina-in').value)||1000;
+    farinaTot=farPref/perc;
+    pesoFinale=farinaTot*molt+extraTot-extraAcq;
+    const pan=parseFloat(document.getElementById('peso-panetto').value)||250;
+    numPorzioni=pesoFinale/pan;
+    document.getElementById('peso-finale').value=Math.round(pesoFinale);
+    document.getElementById('peso-farina-input').value=Math.round(farinaTot);
+    document.getElementById('num-porzioni').value=Math.round(numPorzioni*10)/10;
+  }
+  let acquaTot=Math.max(0,farinaTot*idrat-extraAcq); // l'acqua contenuta negli extra fa parte dell'idratazione
+  let saleTot=farinaTot*sale;
+  let olioTot=imp.haOlio?farinaTot*olio:0;
+  let zuccheroTot=imp.haZucchero?farinaTot*zucchero:0;
+  let extraG=stato.extra.map(e=>pesoExtra(e)); // peso fisso: non si riscala
+  let lievitoG=0;
+  if(lievito==='fresco'){const f=Math.max(0.001,Math.min(0.03,0.5/(ore*Math.max(1,temp-12))));lievitoG=Math.max(0.5,Math.min(15,farinaTot*f));}
+  else if(lievito==='secco'){const f=Math.max(0.0003,Math.min(0.01,0.17/(ore*Math.max(1,temp-12))));lievitoG=Math.max(0.2,Math.min(5,farinaTot*f));}
+  else{const pm=parseFloat(document.getElementById('perc-madre').value)/100;lievitoG=farinaTot*pm;acquaTot-=lievitoG*0.5;}
+  let bigaDati=null,poolishDati=null;
+  let farinaImpasto=farinaTot,acquaImpasto=acquaTot,lievitoImpasto=lievitoG;
+  if(pref==='biga'){
+    const bp=parseFloat(document.getElementById('biga-perc').value)/100;
+    const bi=parseFloat(document.getElementById('biga-idrat').value)/100;
+    const bf=farinaTot*bp;const ba=bf*bi;
+    const bl=lievitoPref('biga',bf,lievito);
+    bigaDati={farina:bf,acqua:ba,lievito:bl,idrat:bi*100};
+    farinaImpasto=farinaTot-bf;acquaImpasto=acquaTot-ba;
+    if(acquaImpasto<0)acquaImpasto=0;
+    lievitoImpasto=Math.max(0,lievitoG-bl);
+    aggBigaNote(document.getElementById('biga-idrat').value);
+  } else if(pref==='poolish'){
+    const pp=parseFloat(document.getElementById('poolish-perc').value)/100;
+    const pf=farinaTot*pp;const pa=pf;
+    const pl=lievitoPref('poolish',pf,lievito);
+    poolishDati={farina:pf,acqua:pa,lievito:pl};
+    farinaImpasto=farinaTot-pf;acquaImpasto=acquaTot-pa;
+    if(acquaImpasto<0)acquaImpasto=0;
+    lievitoImpasto=Math.max(0,lievitoG-pl);
+  }
+  // il peso totale comprende anche il lievito: senza prefermento si riscala tutto per centrare panetto × n° panetti,
+  // con il prefermento il totale è la somma degli ingredienti (lo decide la sua farina)
+  const sommaIngr=farinaImpasto+acquaImpasto+saleTot+olioTot+zuccheroTot+lievitoImpasto+extraG.reduce((a,b)=>a+b,0)
+    +(bigaDati?bigaDati.farina+bigaDati.acqua+bigaDati.lievito:0)
+    +(poolishDati?poolishDati.farina+poolishDati.acqua+poolishDati.lievito:0);
+  if(pref==='biga'||pref==='poolish'){
+    pesoFinale=sommaIngr;
+    const pan=parseFloat(document.getElementById('peso-panetto').value)||250;
+    numPorzioni=pesoFinale/pan;
+    document.getElementById('peso-finale').value=Math.round(pesoFinale);
+    document.getElementById('num-porzioni').value=Math.round(numPorzioni*10)/10;
+  } else if(sommaIngr>0){
+    const pan=parseFloat(document.getElementById('peso-panetto').value)||250;
+    numPorzioni=pesoFinale/pan;
+    document.getElementById('num-porzioni').value=Math.round(numPorzioni*10)/10;
+    // gli extra hanno peso fisso: farina, sale, olio, zucchero e lievito si riscalano di k per centrare il totale,
+    // l'acqua da aggiungere si ricalcola per mantenere esatta l'idratazione (acqua aggiunta + acqua degli extra)
+    const madre=lievito==='madre'?1:0,Lb=lievitoG,Fb=farinaTot;
+    let k=(pesoFinale-extraTot+extraAcq)/(Fb*molt+Lb*(1-0.5*madre));
+    let acquaNuova=k*Fb*idrat-extraAcq-k*0.5*Lb*madre;
+    if(acquaNuova<0){k=(pesoFinale-extraTot)/(Fb*(molt-idrat)+Lb);acquaNuova=0;} // acqua degli extra oltre l'obiettivo
+    if(!(k>0)||!isFinite(k)){k=1;acquaNuova=acquaTot;}
+    farinaTot*=k;acquaTot=acquaNuova;saleTot*=k;olioTot*=k;zuccheroTot*=k;lievitoG*=k;
+    farinaImpasto*=k;acquaImpasto=acquaNuova;lievitoImpasto*=k;
+    document.getElementById('peso-farina-input').value=Math.round(farinaTot);
+  }
+  stato.risultati={pesoFinale,numPorzioni,idrat,farinaTot,acquaTot,saleTot,olioTot,zuccheroTot,lievitoG,
+    extra:stato.extra.map((e,i)=>({id:e.id,nome:e.nome,g:extraG[i],acq:acquaExtra(e),frac:e.fisso?e.frac:(pesoExtra(e)>0?acquaExtra(e)/pesoExtra(e):0),fisso:!!e.fisso})),
+    lievitoTipo:lievito==='fresco'?'Lievito fresco':lievito==='secco'?'Lievito secco':'Lievito madre',
+    farina,lievito,imp,farinaImpasto,acquaImpasto,lievitoImpasto,bigaDati,poolishDati,temp,ore,pref};
+  percRicetta={
+    percFarina:farinaImpasto/pesoFinale,percAcqua:acquaImpasto/pesoFinale,percSale:saleTot/pesoFinale,
+    percOlio:olioTot/pesoFinale,percZucchero:zuccheroTot/pesoFinale,percLievito:lievitoImpasto/pesoFinale,
+    bigaPercFarina:(bigaDati?.farina||0)/pesoFinale,bigaPercAcqua:(bigaDati?.acqua||0)/pesoFinale,
+    bigaPercLievito:(bigaDati?.lievito||0)/pesoFinale,
+    poolishPercFarina:(poolishDati?.farina||0)/pesoFinale,poolishPercAcqua:(poolishDati?.acqua||0)/pesoFinale,
+    poolishPercLievito:(poolishDati?.lievito||0)/pesoFinale,numPorzioni,
+  };
+  idratReale=idrat;
+  renderRisultati();
+  renderScheda(); // dopo gli ingredienti, così la colonna Reale legge i valori appena ricalcolati
+}
+
+function r(n){return Math.round(n*10)/10;}
+
+// ── SCHEDA ──
+function renderScheda(){
+  const el=document.getElementById('scheda-impasto');
+  if(!stato.risultati){el.innerHTML='';return;}
+  const d=stato.risultati;
+  const imp=d.imp;
+  const farina=d.farina;
+  const gv=(id,fb)=>{const e=document.getElementById(id);return e?(parseFloat(e.value)||0):fb;};
+  const risFar=gv('ris-farina',r(d.farinaImpasto));
+  const risAcq=gv('ris-acqua',r(d.acquaImpasto));
+  const risSal=gv('ris-sale',r(d.saleTot));
+  const risOli=gv('ris-olio',r(d.olioTot));
+  const risZuc=gv('ris-zucchero',r(d.zuccheroTot));
+  const risLiev=gv('ris-lievito',r(d.lievitoImpasto));
+  const risPan=d.numPorzioni; // stesso n° panetti per teorico e reale (il campo è arrotondato)
+  const risPanPeso=parseFloat(document.getElementById('peso-panetto')?.value)||0;
+  const risBigaFar=gv('ris-biga-farina',d.bigaDati?.farina||0);
+  const risBigaAcq=gv('ris-biga-acqua',d.bigaDati?.acqua||0);
+  const risBigaLiev=gv('ris-biga-lievito',d.bigaDati?.lievito||0);
+  const risPoolFar=gv('ris-poolish-farina',d.poolishDati?.farina||0);
+  const risPoolAcq=gv('ris-poolish-acqua',d.poolishDati?.acqua||0);
+  const risPoolLiev=gv('ris-poolish-lievito',d.poolishDati?.lievito||0);
+  // peso totale reale = somma delle quantità reali (rinfresco + prefermento)
+  const risExtra=(d.extra||[]).reduce((a,e)=>a+gv('ris-'+e.id,e.g),0);
+  const risTot=risFar+risAcq+risSal+risOli+risZuc+risLiev+risBigaFar+risBigaAcq+risBigaLiev+risPoolFar+risPoolAcq+risPoolLiev+risExtra;
+  const risFarTot=risFar+risBigaFar+risPoolFar;
+  const risExtraAcq=(d.extra||[]).reduce((a,e)=>a+gv('ris-'+e.id,e.g)*(e.frac||0),0);
+  const risAcqTot=risAcq+risBigaAcq+risPoolAcq+risExtraAcq; // idratazione = acqua aggiunta + acqua contenuta negli extra
+  const teoFarTot=d.farinaTot;
+  const teoIdrat=d.idrat*100;
+  const teoSale=teoFarTot>0?d.saleTot/teoFarTot*100:0;
+  const teoOlio=teoFarTot>0?d.olioTot/teoFarTot*100:0;
+  const teoZucc=teoFarTot>0?d.zuccheroTot/teoFarTot*100:0;
+  const teoPanPeso=d.numPorzioni>0?d.pesoFinale/d.numPorzioni:0;
+  const risIdrat=risFarTot>0?risAcqTot/risFarTot*100:0;
+  const risSalP=risFarTot>0?risSal/risFarTot*100:0;
+  const risOliP=risFarTot>0?risOli/risFarTot*100:0;
+  const risZucP=risFarTot>0?risZuc/risFarTot*100:0;
+  const risPanPesoCalc=risPan>0?risTot/risPan:risPanPeso;
+  const delta=(teo,rea)=>{
+    const dv=Math.round((rea-teo)*10)/10;
+    if(Math.abs(dv)<0.05)return`<span class="scheda-delta neu">≈</span>`;
+    return dv>0?`<span class="scheda-delta pos">+${dv}</span>`:`<span class="scheda-delta neg">${dv}</span>`;
+  };
+  el.innerHTML=`
+    <div class="scheda-header">
+      <h2>${imp.emoji} ${imp.nome}</h2>
+      <p>${farina.nome} · W${farina.w} · Prot. ${farina.prot}% · ${d.lievitoTipo}</p>
+    </div>`;
+  // Riepilogo: la colonna Teorico sono i campi fissi nella pagina, qui si aggiornano solo i valori calcolati
+  const set=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html;};
+  const pc=v=>Math.round(v*10)/10;
+  set('riep-title',`⚖️ Riepilogo${d.bigaDati||d.poolishDati?' <span style="font-size:12px;color:var(--text2);font-weight:400">(rinfresco)</span>':''}`);
+  set('teo-sale-g',`${r(d.saleTot)}g`);
+  set('teo-olio-g',`${r(d.olioTot)}g`);
+  set('teo-zuc-g',`${r(d.zuccheroTot)}g`);
+  (d.extra||[]).forEach(e=>{if(e.fisso){const el=document.getElementById('ex-acqinfo-'+e.id);if(el)el.textContent=e.frac>=1?'💧 conta come acqua (100%)':`💧 contiene ≈ ${r(e.acq)} g d'acqua (${Math.round(e.frac*100)}%)`;}});
+  const avv=[];
+  const extraTotD=(d.extra||[]).reduce((a,e)=>a+e.g,0);
+  const extraAcqD=(d.extra||[]).reduce((a,e)=>a+e.acq,0);
+  if(extraTotD>0&&extraTotD>d.pesoFinale*0.5)avv.push('⚠️ Gli ingredienti extra pesano più della metà dell\'impasto: aumenta il peso totale (panetto o n° panetti).');
+  if(extraAcqD>d.farinaTot*d.idrat+0.05)avv.push('⚠️ L\'acqua contenuta negli extra supera quella prevista dall\'idratazione: l\'acqua da aggiungere è 0 e l\'idratazione reale sarà più alta di quella impostata.');
+  set('extra-avviso',avv.join('<br>'));
+  set('teo-liev',`${r(d.lievitoImpasto)}`);
+  set('real-far',`${r(risFarTot)}g${delta(teoFarTot,risFarTot)}`);
+  set('teo-far',r(d.farinaImpasto));
+  set('teo-acq',r(d.acquaImpasto));
+  // lo slider idratazione segue il reale: dopo una modifica delle quantità si sposta sull'idratazione effettiva
+  const sl=document.getElementById('idratazione');
+  // se è l'acqua contenuta negli extra a superare l'obiettivo (acqua da aggiungere = 0), il cursore NON deve spostarsi: altrimenti l'idratazione impostata andrebbe persa
+  const acquaEsaurita=(d.extra||[]).reduce((x,e)=>x+e.acq,0)>d.farinaTot*d.idrat+0.05;
+  if(sl&&risFarTot>0&&!acquaEsaurita)sl.value=Math.round(risIdrat*2)/2;
+  set('idratazione-val',`${pc(risIdrat)}%`);
+  if(risFarTot>0)notaIdratazione(risIdrat);
+  set('idratazione-reale',Math.abs(risIdrat-teoIdrat)>=0.05?`Impostata ${pc(teoIdrat)}% → reale <strong>${pc(risIdrat)}%</strong> (dalle quantità in tabella)`:'');
+  set('real-pan',`${pc(risPanPesoCalc)}g${delta(teoPanPeso,risPanPesoCalc)}`);
+  set('real-tot',`${r(risTot)}g${delta(d.pesoFinale,risTot)}`);
+  // Prefermento: Teorico = valori dagli slider, Reale = grammi modificabili nella sezione Prefermento
+  if(d.bigaDati){
+    const bigaRisIdrat=risBigaFar>0?risBigaAcq/risBigaFar*100:0;
+    set('teo-b-acq',r(d.bigaDati.acqua));
+    // lo slider idratazione biga segue l'acqua reale (se inserita a mano); oltre 40-60% resta a fondo scala ma l'etichetta mostra il valore vero
+    const bsl=document.getElementById('biga-idrat');
+    if(bsl&&risBigaFar>0)bsl.value=Math.round(bigaRisIdrat);
+    set('biga-idrat-val',`${pc(bigaRisIdrat)}%`);
+    set('biga-idrat-reale',Math.abs(bigaRisIdrat-d.bigaDati.idrat)>=0.05?`Impostata ${pc(d.bigaDati.idrat)}% → reale <strong>${pc(bigaRisIdrat)}%</strong> (dall'acqua inserita)${bigaRisIdrat<40||bigaRisIdrat>60?' · fuori scala 40-60%':''}`:'');
+    if(risBigaFar>0)aggBigaNote(bigaRisIdrat);
+  }
+  if(d.poolishDati){
+    set('teo-p-acq',r(d.poolishDati.acqua));
+    const poolRisIdrat=risPoolFar>0?risPoolAcq/risPoolFar*100:0;
+    set('poolish-idrat-reale',Math.abs(poolRisIdrat-100)>=0.05?`Idratazione poolish: impostata 100% → reale <strong>${pc(poolRisIdrat)}%</strong> (dall'acqua inserita)`:'Idratazione poolish 100%');
+  }
+}
+
+// ── RISULTATI EDITABILI ──
+// Riporta nella colonna Reale le quantità calcolate. I campi con 🔒 NON vengono toccati:
+// gli altri seguono le proporzioni teoriche, riscalate sulla quantità bloccata (così la ricetta resta coerente).
+// forza=true (caricamento ricetta) scrive tutto.
+function renderRisultati(forza){
+  if(!stato.risultati)return;
+  const d=stato.risultati;
+  const imp=d.imp;
+  const setVal=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v;};
+  const cur=id=>parseFloat(document.getElementById(id)?.value);
+  const lk=c=>!forza&&!!lockedRis[c]&&cur('ris-'+c)>=0;
+  // prefermento: i campi bloccati restano, gli altri tornano al teorico (vuoti se il prefermento non è usato)
+  const prefCampi=(nome,dati)=>{
+    const val={farina:dati?dati.farina:0,acqua:dati?dati.acqua:0,lievito:dati?dati.lievito:0};
+    ['farina','acqua','lievito'].forEach(c=>{
+      const id=`ris-${nome}-${c}`;
+      if(!dati)setVal(id,'');
+      else if(c!=='farina'&&lk(`${nome}-${c}`))val[c]=cur(id);
+      else setVal(id,r(val[c]));
+    });
+    return val;
+  };
+  const bigaR=prefCampi('biga',d.bigaDati);
+  const poolR=prefCampi('poolish',d.poolishDati);
+  // acqua/lievito del rinfresco compensano l'eventuale differenza dei campi bloccati nel prefermento
+  const prefDelta=(campo)=>(d.bigaDati?d.bigaDati[campo]-bigaR[campo]:0)+(d.poolishDati?d.poolishDati[campo]-poolR[campo]:0);
+  const teo={farina:d.farinaImpasto,acqua:Math.max(0,d.acquaImpasto+prefDelta('acqua')),sale:d.saleTot,
+    olio:imp.haOlio?d.olioTot:0,zucchero:imp.haZucchero?d.zuccheroTot:0,lievito:Math.max(0,d.lievitoImpasto+prefDelta('lievito'))};
+  (d.extra||[]).forEach(e=>{teo[e.id]=e.g;});
+  const usato=c=>(c!=='olio'||imp.haOlio)&&(c!=='zucchero'||imp.haZucchero);
+  // fattore di scala dai campi bloccati (rapporto tra quantità bloccata e teorica)
+  let sL=0,sT=0;
+  Object.keys(teo).forEach(c=>{if(usato(c)&&lk(c)&&teo[c]>0){sL+=cur('ris-'+c);sT+=teo[c];}});
+  const k=sT>0?sL/sT:1;
+  // quantità reali da pesare: campi fissi nella colonna Reale del Riepilogo
+  Object.keys(teo).forEach(c=>{
+    if(!usato(c)){setVal('ris-'+c,'');return;}
+    if(lk(c))return;
+    setVal('ris-'+c,r(teo[c]*k));
+  });
+  document.querySelectorAll('.liev-tipo-label').forEach(e=>e.textContent=d.lievitoTipo.replace('Lievito ',''));
+  if(d.bigaDati){
+    const farR=cur('ris-farina')||0, acqR=cur('ris-acqua')||0;
+    _aggiornaInfoIdratBiga(bigaR.acqua,acqR,farR+bigaR.farina,d.idrat*100);
+  }  const rinf=d.bigaDati||d.poolishDati?'rinfresco':'';
+  document.querySelectorAll('.rinf-label').forEach(e=>e.textContent=rinf);
+  document.querySelectorAll('.liev-riep-label').forEach(e=>e.textContent=d.lievitoTipo.replace('Lievito ','')+(rinf?' · '+rinf:''));
+  const pp=d.pesoFinale/d.numPorzioni;
+  document.getElementById('risultati-porzione').innerHTML=`
+    <div class="porzione-box"><div class="plabel">Peso per porzione</div><div><span class="pval">${r(pp)}</span> <span class="punit">g × ${Math.round(d.numPorzioni*10)/10} pz</span></div></div>
+    <div class="porzione-box"><div class="plabel">${d.farina.nome}</div><div style="text-align:right"><div class="pval" style="font-size:14px">W${d.farina.w}</div><div class="punit">Prot. ${d.farina.prot}%</div></div></div>`;
+}
+
+function resetRisultati(){resetLockRis();calcola();}
+
+// ── ricalcolaDA ──
+function ricalcolaDA(campo,valore){
+  if(!percRicetta||!stato.risultati)return;
+  const val=parseFloat(valore);
+  if(isNaN(val)||val<=0)return;
+  const d=stato.risultati;
+  const p=percRicetta;
+  const get=(id,fb)=>parseFloat(document.getElementById(id)?.value)||fb;
+  const isBigaCampo=campo.startsWith('biga-');
+  const isPoolishCampo=campo.startsWith('poolish-');
+  const campiPrincipali=['farina','acqua','sale','olio','zucchero','lievito','totale',...stato.extra.map(e=>e.id)];
+  if(!isBigaCampo&&!isPoolishCampo){
+    const altriBloccati=campiPrincipali.filter(c=>c!==campo).every(c=>{const e=document.getElementById('ris-'+c);return lockedRis[c]||!e||!!e.closest('.hidden');});
+    if(altriBloccati){const el=document.getElementById('ris-'+campo);if(el)el.value=val;renderScheda();return;}
+  }
+  if(isBigaCampo&&d.bigaDati){
+    let bigaFar=campo==='biga-farina'?val:get('ris-biga-farina',d.bigaDati.farina);
+    let bigaAcq=campo==='biga-acqua'?val:get('ris-biga-acqua',d.bigaDati.acqua);
+    let bigaLiev=campo==='biga-lievito'?val:get('ris-biga-lievito',d.bigaDati.lievito);
+    const farRinfresco=get('ris-farina',d.farinaImpasto);
+    const farTotale=farRinfresco+bigaFar;
+    const idratImpostata=parseFloat(document.getElementById('idratazione').value)/100;
+    const acquaTotaleDesiderata=farTotale*idratImpostata;
+    let nuovaAcquaRinfresco=acquaTotaleDesiderata-bigaAcq-acquaExtraReale();
+    if(nuovaAcquaRinfresco<0)nuovaAcquaRinfresco=0;
+    aggiornaCampoSe('ris-biga-farina',r(bigaFar),campo!=='biga-farina');
+    aggiornaCampoSe('ris-biga-acqua',r(bigaAcq),campo!=='biga-acqua');
+    aggiornaCampoSe('ris-biga-lievito',r(bigaLiev),campo!=='biga-lievito');
+    aggiornaCampoSe('ris-acqua',r(nuovaAcquaRinfresco),true);
+    _aggiornaInfoIdratBiga(bigaAcq,nuovaAcquaRinfresco,farTotale,idratImpostata*100);
+    renderScheda();return;
+  }
+  if(isPoolishCampo&&d.poolishDati){
+    let poolFar=campo==='poolish-farina'?val:get('ris-poolish-farina',d.poolishDati.farina);
+    let poolAcq=campo==='poolish-acqua'?val:get('ris-poolish-acqua',d.poolishDati.acqua);
+    let poolLiev=campo==='poolish-lievito'?val:get('ris-poolish-lievito',d.poolishDati.lievito);
+    if(campo==='poolish-farina')poolAcq=poolFar;
+    const farRinfresco=get('ris-farina',d.farinaImpasto);
+    const farTotale=farRinfresco+poolFar;
+    const idratImpostata=parseFloat(document.getElementById('idratazione').value)/100;
+    let nuovaAcquaRinfresco=farTotale*idratImpostata-poolAcq-acquaExtraReale();
+    if(nuovaAcquaRinfresco<0)nuovaAcquaRinfresco=0;
+    aggiornaCampoSe('ris-poolish-farina',r(poolFar),campo!=='poolish-farina');
+    aggiornaCampoSe('ris-poolish-acqua',r(poolAcq),campo!=='poolish-acqua');
+    aggiornaCampoSe('ris-poolish-lievito',r(poolLiev),campo!=='poolish-lievito');
+    aggiornaCampoSe('ris-acqua',r(nuovaAcquaRinfresco),true);
+    renderScheda();return;
+  }
+  const curFar=get('ris-farina',d.farinaImpasto);
+  const curAcq=get('ris-acqua',d.acquaImpasto);
+  const curSal=get('ris-sale',d.saleTot);
+  const curOli=get('ris-olio',d.olioTot);
+  const curZuc=get('ris-zucchero',d.zuccheroTot);
+  const curLiev=get('ris-lievito',d.lievitoImpasto);
+  const curBigaFar=get('ris-biga-farina',d.bigaDati?.farina||0);
+  const curBigaAcq=get('ris-biga-acqua',d.bigaDati?.acqua||0);
+  const curBigaLiev=get('ris-biga-lievito',d.bigaDati?.lievito||0);
+  const curPoolFar=get('ris-poolish-farina',d.poolishDati?.farina||0);
+  const curPoolAcq=get('ris-poolish-acqua',d.poolishDati?.acqua||0);
+  const curPoolLiev=get('ris-poolish-lievito',d.poolishDati?.lievito||0);
+  const curX={};(d.extra||[]).forEach(e=>{curX[e.id]=get('ris-'+e.id,e.g);});
+  const sumX=o=>Object.values(o).reduce((a,b)=>a+b,0);
+  const fracX={};(d.extra||[]).forEach(e=>{fracX[e.id]=e.frac||0;});
+  const acqX=o=>Object.entries(o).reduce((a,[k,v])=>a+v*(fracX[k]||0),0);
+  const newX={};Object.keys(curX).forEach(k=>{newX[k]=campo===k?val:curX[k];});
+  const newVals={farina:campo==='farina'?val:curFar,acqua:campo==='acqua'?val:curAcq,sale:campo==='sale'?val:curSal,olio:campo==='olio'?val:curOli,zucchero:campo==='zucchero'?val:curZuc,lievito:campo==='lievito'?val:curLiev};
+  let nuovoPesoFinale,nuovaFarinaImpasto;
+  if(campo==='totale'){
+    nuovoPesoFinale=val;
+    const totAttuale=curFar+curAcq+curSal+curOli+curZuc+curLiev+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+sumX(curX);
+    const scala=totAttuale>0?val/totAttuale:1;
+    if(!lockedRis['farina'])newVals.farina=curFar*scala;
+    if(!lockedRis['acqua'])newVals.acqua=curAcq*scala;
+    if(!lockedRis['sale'])newVals.sale=curSal*scala;
+    if(!lockedRis['olio'])newVals.olio=curOli*scala;
+    if(!lockedRis['zucchero'])newVals.zucchero=curZuc*scala;
+    if(!lockedRis['lievito'])newVals.lievito=curLiev*scala;
+    Object.keys(newX).forEach(k=>{if(!lockedRis[k])newX[k]=curX[k]*scala;});
+    nuovaFarinaImpasto=newVals.farina;
+  } else {
+    nuovaFarinaImpasto=newVals.farina;
+    nuovoPesoFinale=newVals.farina+newVals.acqua+newVals.sale+newVals.olio+newVals.zucchero+newVals.lievito+sumX(newX)+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev;
+  }
+  let nuovaBigaFar=curBigaFar,nuovaBigaAcq=curBigaAcq,nuovaBigaLiev=curBigaLiev;
+  let nuovaPoolFar=curPoolFar,nuovaPoolAcq=curPoolAcq,nuovaPoolLiev=curPoolLiev;
+  if(campo==='totale'&&d.bigaDati){
+    const totA2=curFar+curAcq+curSal+curOli+curZuc+curLiev+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+sumX(curX);
+    const sc2=totA2>0?val/totA2:1;
+    if(!lockedRis['biga-acqua'])nuovaBigaAcq=curBigaAcq*sc2;
+    if(!lockedRis['biga-lievito'])nuovaBigaLiev=curBigaLiev*sc2;
+    if(!lockedRis['poolish-acqua'])nuovaPoolAcq=curPoolAcq*sc2;
+    if(!lockedRis['poolish-lievito'])nuovaPoolLiev=curPoolLiev*sc2;
+  }
+  const farTotaleIdrat=nuovaFarinaImpasto+nuovaBigaFar+nuovaPoolFar;
+  const idratImpostata2=parseFloat(document.getElementById('idratazione').value)/100;
+  // l'acqua segue l'idratazione reale attuale degli ingredienti (il Teorico resta l'obiettivo e non viene toccato)
+  const acquaTotale2=farTotaleIdrat*(idratReale??idratImpostata2);
+  let nuovaAcqua;
+  if(campo==='acqua'){
+    nuovaAcqua=val;
+  } else {
+    nuovaAcqua=acquaTotale2-nuovaBigaAcq-nuovaPoolAcq-acqX(newX);
+    if(nuovaAcqua<0)nuovaAcqua=0;
+  }
+  const farTotaleC=newVals.farina+nuovaBigaFar+nuovaPoolFar;
+  if(farTotaleC>0)idratReale=(nuovaAcqua+nuovaBigaAcq+nuovaPoolAcq+acqX(newX))/farTotaleC;
+  aggiornaCampoSe('ris-farina',r(newVals.farina),campo!=='farina');
+  aggiornaCampoSe('ris-acqua',r(nuovaAcqua),campo!=='acqua');
+  aggiornaCampoSe('ris-sale',r(newVals.sale),campo!=='sale');
+  aggiornaCampoSe('ris-olio',r(newVals.olio),campo!=='olio');
+  aggiornaCampoSe('ris-zucchero',r(newVals.zucchero),campo!=='zucchero');
+  aggiornaCampoSe('ris-lievito',r(newVals.lievito),campo!=='lievito');
+  Object.keys(newX).forEach(k=>aggiornaCampoSe('ris-'+k,r(newX[k]),campo!==k));
+  aggiornaCampoSe('ris-totale',r(nuovoPesoFinale),campo!=='totale');
+  if(d.bigaDati){aggiornaCampoSe('ris-biga-farina',r(nuovaBigaFar),true);aggiornaCampoSe('ris-biga-acqua',r(nuovaBigaAcq),true);aggiornaCampoSe('ris-biga-lievito',r(nuovaBigaLiev),true);}
+  if(d.poolishDati){aggiornaCampoSe('ris-poolish-farina',r(nuovaPoolFar),true);aggiornaCampoSe('ris-poolish-acqua',r(nuovaPoolAcq),true);aggiornaCampoSe('ris-poolish-lievito',r(nuovaPoolLiev),true);}
+  const pp2=nuovoPesoFinale/p.numPorzioni;
+  const pelDiv=document.getElementById('risultati-porzione');
+  if(pelDiv){const pv=pelDiv.querySelector('.pval');if(pv)pv.textContent=r(pp2);}
+  if(d.bigaDati)_aggiornaInfoIdratBiga(nuovaBigaAcq,nuovaAcqua,farTotaleC,idratImpostata2*100);
+  renderScheda();
+}
+
+function aggiornaCampoSe(id,val,condizione){
+  if(!condizione)return;
+  const campo=id.replace('ris-','');
+  if(lockedRis[campo])return;
+  const el=document.getElementById(id);
+  if(el&&document.activeElement!==el)el.value=val;
+}
+
+function _aggiornaSlider(id,val,min,max){
+  const el=document.getElementById(id);
+  const labelEl=document.getElementById(id+'-val');
+  if(!el)return;
+  const clamped=Math.max(min,Math.min(max,Math.round(val*10)/10));
+  el.value=clamped;
+  if(labelEl)labelEl.textContent=clamped+'%';
+}
+
+function _aggiornaInfoIdratBiga(bigaAcq,rinfrescoAcq,farTotale,idratImpostataPerc){
+  const acquaTotEff=bigaAcq+rinfrescoAcq+acquaExtraReale();
+  const idratEff=farTotale>0?(acquaTotEff/farTotale*100).toFixed(1):0;
+  const delta=Math.abs(parseFloat(idratEff)-idratImpostataPerc);
+  const idratOk=delta<0.6;
+  const el=id=>document.getElementById(id);
+  const bigaFar=parseFloat(document.getElementById('ris-biga-farina')?.value)||0;
+  const bigaIdratEff=bigaFar>0?(bigaAcq/bigaFar*100).toFixed(1):0;
+  if(el('biga-idrat-eff'))el('biga-idrat-eff').textContent=bigaIdratEff+'%';
+  const farRinfresco=parseFloat(document.getElementById('ris-farina')?.value)||0;
+  const farTot=farRinfresco+bigaFar;
+  const percFarBiga=farTot>0?(bigaFar/farTot*100).toFixed(1):0;
+  if(el('biga-perc-far'))el('biga-perc-far').textContent=percFarBiga+'%';
+  if(el('biga-acqua-tot'))el('biga-acqua-tot').textContent=r(acquaTotEff)+'g';
+  if(el('biga-idrat-tot'))el('biga-idrat-tot').textContent=idratEff+'%';
+  if(el('biga-idrat-check')){
+    el('biga-idrat-check').style.color=idratOk?'var(--green)':'var(--red)';
+    el('biga-idrat-check').textContent=idratOk?`✅ Coincide con idratazione impostata (${Math.round(idratImpostataPerc)}%)`:`⚠️ Differisce dall'idratazione impostata (${Math.round(idratImpostataPerc)}%)`;
+  }
+}
+
+// ── PROCEDURA ──
+function renderProcedura(){
+  if(!stato.risultati){document.getElementById('procedura-content').innerHTML='<div class="empty"><div class="emoji">👨‍🍳</div><p>Calcola prima un impasto.</p></div>';return;}
+  const d=stato.risultati;
+  const tipo=stato.impasto;
+  let html=`<div class="card"><h3>📋 Procedura ${d.imp.nome}</h3>`;
+  // quantità reali (quelle da pesare, colonna Reale), con ripiego sul teorico
+  const g=(id,fb)=>{const v=parseFloat(document.getElementById(id)?.value);return isNaN(v)?fb:v;};
+  const R={farina:g('ris-farina',d.farinaImpasto),acqua:g('ris-acqua',d.acquaImpasto),sale:g('ris-sale',d.saleTot),
+    olio:g('ris-olio',d.olioTot),zucchero:g('ris-zucchero',d.zuccheroTot),lievito:g('ris-lievito',d.lievitoImpasto),
+    bigaF:d.bigaDati?g('ris-biga-farina',d.bigaDati.farina):0,bigaA:d.bigaDati?g('ris-biga-acqua',d.bigaDati.acqua):0,bigaL:d.bigaDati?g('ris-biga-lievito',d.bigaDati.lievito):0};
+  const pc=v=>Math.round(v*10)/10;
+  if(d.bigaDati){
+    const bi=d.bigaDati.idrat;
+    const ore=document.getElementById('biga-ore').value;
+    const bigaTipo=bi<=50?'tradizionale Giorilli':bi<=70?'semi-liquida':'liquida (100%)';
+    html+=`<div class="procedura" style="border-color:var(--blue)"><h4>🫧 Biga ${bigaTipo} — ${ore}h prima</h4>
+      <div class="step"><div class="step-num">1</div><div>Sbriciola ${r(R.bigaL)}g di ${d.lievitoTipo.toLowerCase()} nella farina (${r(R.bigaF)}g W350+).</div></div>
+      <div class="step"><div class="step-num">2</div><div>Aggiungi ${r(R.bigaA)}g di acqua ${bi<=50?'fredda (10°C)':'a temperatura ambiente'} e impasta per 3 minuti.</div></div>
+      <div class="step"><div class="step-num">3</div><div>Copri con pellicola e conserva per 1-2 ore a temperatura ambiente.</div></div>
+      <div class="step"><div class="step-num">4</div><div>Fai maturare ${ore}h a 18°C (o frigo).</div></div>
+      <div class="step"><div class="step-num">5</div><div>La biga è pronta quando è raddoppiata con bollicine e odore acido/alcolico.</div></div>
+    </div>`;
+  } else if(d.poolishDati){
+    html+=`<div class="procedura" style="border-color:var(--blue)"><h4>🫧 Poolish — ${document.getElementById('poolish-ore').value}h prima</h4>
+      <div class="step"><div class="step-num">1</div><div>Sciogliere ${r(d.poolishDati.lievito)}g di ${d.lievitoTipo} in ${r(d.poolishDati.acqua)}g di acqua a temperatura ambiente.</div></div>
+      <div class="step"><div class="step-num">2</div><div>Aggiungi ${r(d.poolishDati.farina)}g di farina e mescola fino ad ottenere una pastella liscia.</div></div>
+      <div class="step"><div class="step-num">3</div><div>Copri e lascia maturare ${document.getElementById('poolish-ore').value}h. Pronto quando la superficie mostra bollicine (effetto "crateri").</div></div>
+    </div>`;
+  }
+  const proc={
+    napoletana:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.8)}g di acqua a 18-20°C.`,`Versa la farina (${r(d.farinaImpasto)}g) e aggiungi l'acqua gradualmente.`,`Aggiungi il sale (${r(d.saleTot)}g) quando l'impasto è quasi formato.${d.bigaDati?' Aggiungi la biga spezzettata.':d.poolishDati?' Aggiungi il poolish.':''}`,`Impasta 15-20 min fino a un impasto liscio ed elastico.`,d.lievito==='madre'?`Puntata a t.a. 2-3h poi in frigo 12-24h.`:`Puntata: ${Math.round(d.ore*0.6)}h a ${d.temp}°C coperto.`,`Staglio: dividi in panetti da ${r(d.pesoFinale/d.numPorzioni)}g e pirlali a sfera.`,`Appretto: ${Math.round(d.ore*0.4)}h in cassette coperte.`,`Stendi a mano e cuoci: forno a legna 430-480°C (60-90 sec) o forno elettrico 250-300°C (5-8 min).`],
+    teglia:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.8)}g di acqua fredda (10°C).`,`Mescola farina (${r(d.farinaImpasto)}g) e acqua. Aggiungi sale (${r(d.saleTot)}g).${d.bigaDati?' Aggiungi la biga.':d.poolishDati?' Aggiungi il poolish.':''}`,`Incorpora l'olio (${r(d.olioTot)}g) con pieghe.${d.zuccheroTot>0?' Aggiungi il malto ('+r(d.zuccheroTot)+'g).':''}`,`Fai serie di pieghe ogni 30 min per 2-3h.`,`Puntata in frigo 18-24h.`,`Estrai 2-3h prima. Versa in teglia oliata e stendi con dita unte.`,`Secondo riposo 1-2h in teglia.`,`Cuoci 220-250°C: 8 min sul fondo, poi 5-7 min in alto.`],
+    focaccia:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto)}g di acqua tiepida (25°C).`,`Impasta farina (${r(d.farinaImpasto)}g), acqua con lievito e sale (${r(d.saleTot)}g) per 10 min.`,`Aggiungi metà olio (${r(d.olioTot*0.5)}g) con pieghe.`,`Puntata 1h a t.a. poi in teglia oliata.`,`Schiaccia con le dita formando i "buchi". Lascia lievitare 30-60 min.`,`Prepara salamoia: ${r(d.olioTot*0.3)}g olio + stessa quantità acqua + sale. Versa sulla focaccia.`,`Condisci e cuoci 200-220°C per 20-25 min.`],
+    cafone:[d.lievito==='madre'?`Rinfresca il LM 4-6h prima. Usa ${r(d.lievitoImpasto)}g al raddoppio.`:`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.7)}g di acqua a 25°C.`,`Impasta farina (${r(d.farinaImpasto)}g) + acqua per 5 min. Aggiungi sale (${r(d.saleTot)}g) e impasta altri 15 min.`,d.bigaDati?`Aggiungi la biga spezzettata.`:d.poolishDati?`Aggiungi il poolish.`:`Continua a impastare fino a un impasto liscio.`,`Puntata: 2-3h a t.a. con pieghe ogni 45 min.`,`Forma il pane e pirlalo energicamente.`,`Appretto: 1-2h a t.a. o tutta la notte in frigo in cestino infarinato.`,`Scalda forno a 250°C. Incidi il pane e inforna con vapore: 15 min a 250°C, poi 25 min a 220°C.`]
+  };
+  if(tipo==='altro'){
+    const extraTxt=(d.extra||[]).filter(e=>e.nome||e.g>0).map(e=>`${escAttr(e.nome||'Ingrediente')} ${r(g('ris-'+e.id,e.g))}g`).join(', ');
+    proc.altro=[
+      `Sciogli ${r(R.lievito)}g di ${d.lievitoTipo.toLowerCase()} in ${r(R.acqua*0.8)}g di acqua.`,
+      `Versa la farina (${r(R.farina)}g) e aggiungi l'acqua gradualmente.${d.bigaDati?' Aggiungi la biga spezzettata.':d.poolishDati?' Aggiungi il poolish.':''}`,
+      `Aggiungi il sale (${r(R.sale)}g)${R.olio>0?`, l'olio (${r(R.olio)}g)`:''}${R.zucchero>0?` e lo zucchero/malto (${r(R.zucchero)}g)`:''}.`,
+      extraTxt?`Aggiungi gli altri ingredienti: ${extraTxt}.`:'',
+      `Impasta fino a un impasto liscio ed elastico.`,
+      d.lievito==='madre'?`Puntata a temperatura ambiente, poi in frigo secondo la tua ricetta.`:`Puntata: ${Math.round(d.ore*0.6)}h a ${d.temp}°C coperto.`,
+      `Staglio: dividi in porzioni da ${pc(d.pesoFinale/d.numPorzioni)}g.`,
+      `Appretto: ${Math.round(d.ore*0.4)}h. Poi forma e cuoci come da tua ricetta.`,
+    ];
+  }
+  // Pizza napoletana con biga: procedura dedicata, con le quantità reali
+  if(tipo==='napoletana'&&d.bigaDati){
+    const farTot=R.farina+R.bigaF;
+    const acqTot=R.acqua+R.bigaA;
+    const idrFin=farTot>0?acqTot/farTot*100:d.idrat*100;
+    const idrMeno=Math.max(0,idrFin-5);
+    const acqPrima=Math.min(R.acqua,Math.max(0,farTot*idrMeno/100-R.bigaA));
+    const acqResto=Math.max(0,R.acqua-acqPrima);
+    const pesoTot=R.farina+R.acqua+R.sale+R.olio+R.zucchero+R.lievito+R.bigaF+R.bigaA+R.bigaL;
+    const panetto=d.numPorzioni>0?pesoTot/d.numPorzioni:0;
+    const liev=d.lievitoTipo.replace('Lievito ','');
+    proc.napoletana=[
+      `Metti la biga spezzata (${r(R.bigaF+R.bigaA+R.bigaL)}g) nell'impastatrice${R.farina>0?` con ${r(R.farina)}g di farina`:''}.`,
+      R.lievito>0?`Aggiungi il lievito: ${r(R.lievito)}g di lievito ${liev}.`:`Aggiungi il lievito: nessuno, basta quello della biga.`,
+      `Aggiungi ${r(acqPrima)}g di acqua fino ad arrivare all'idratazione finale − 5%: ${pc(idrMeno)}% su ${r(farTot)}g di farina totale (finale ${pc(idrFin)}%).${acqResto>0?` Tieni da parte i restanti ${r(acqResto)}g e aggiungili a filo insieme al sale.`:''}`,
+      `Aggiungi il sale (${r(R.sale)}g) quando l'impasto è quasi formato.`,
+      `Impasta circa 10 min fino a un impasto liscio ed elastico.`,
+      `Fare un giro di pieghe.`,
+      `Puntata: 1h a 22°C coperto.`,
+      `Staglio: dividi in panetti da ${pc(panetto)}g e pirlali a sfera.`,
+      `Appretto: 3h in cassette coperte.`,
+      `Stendi a mano e cuoci: forno a legna 430-480°C (60-90 sec) o forno elettrico 250-300°C (5-8 min).`,
+    ];
+  }
+  html+=`<div class="procedura"><h4>🤲 Impasto e Lievitazione</h4>`;
+  (proc[tipo]||[]).filter(s=>s.length>0).forEach((step,i)=>{html+=`<div class="step"><div class="step-num">${i+1}</div><div>${step}</div></div>`;});
+  html+=`</div>`;
+  const fNoteMap={'00-pizza':'Forza media, adatta a 6-12h. Non regge più di 24h.','00-forte':'Per alte idratazioni e lunghe maturazioni (fino a 72h). Ideale per biga e teglia.','tipo1':'Semi-integrale con più sapore. Assorbe più acqua della 00.','tipo2':'Rustica con crusca. Assorbe molta acqua. Ottima per pane cafone.','integrale':'Molta crusca: assorbe più acqua e indebolisce la maglia glutinica. Oltre il 30% conviene alzare l\'idratazione e usare una farina forte nel resto della miscela.','semola':'Crosta dorata, sapore dolce. Tipica del pane napoletano.','segale':'Poco glutine e molta capacità di assorbire acqua: l\'impasto viene denso e appiccicoso. In miscela (fino al 20-30%) dà sapore e profumo; oltre conviene aumentare l\'idratazione e usare una farina forte nel resto.','farro':'Sapore di nocciola. Il glutine è meno elastico e più fragile di quello del frumento tenero: non impastare troppo a lungo. Ottimo in miscela con una 00 forte.'};
+  const vociFar=(d.farina.voci||[]).filter(([,p])=>p>0);
+  const noteFar=vociFar.map(([k,p])=>`<strong>${vociFar.length>1?p+'% ':''}${FARINE[k].nome}</strong> (${r(d.farinaTot*p/100)}g) — ${fNoteMap[k]||''}`).join('<br>');
+  html+=`<div class="procedura" style="border-color:var(--green)"><h4>🌾 Note sulla Farina</h4><p><strong>${d.farina.nome}</strong> — W${d.farina.w} · Proteine ${d.farina.prot}%<br><br>${noteFar}</p></div>`;
+  if(d.lievito!=='madre'){
+    html+=`<div class="procedura"><h4>🔄 Conversione Lievito</h4>
+      <div class="step"><div class="step-num" style="background:var(--blue);color:#fff">F</div><div>Fresco: <strong>${r(d.lievitoG)}g</strong></div></div>
+      <div class="step"><div class="step-num" style="background:var(--green)">S</div><div>Secco: <strong>${r(d.lievitoG/3)}g</strong></div></div>
+      <div class="step"><div class="step-num" style="background:var(--purple);color:#fff">M</div><div>Madre: <strong>${r(d.lievitoG*10)}g</strong> (equiv. approssimativo)</div></div>
+    </div>`;
+  }
+  html+=`</div>`;
+  document.getElementById('procedura-content').innerHTML=html;
+}
+
+// ── SALVA ──
+// idratazione totale di una ricetta: (acqua aggiunta + acqua di biga/poolish + acqua contenuta negli extra) / farina totale
+function idratDaRisultati(ris){
+  if(!ris)return null;
+  const fr=e=>{const pre=EXTRA_PRESET.find(x=>x.id===e.id);return pre?pre.frac:(e.frac||0);};
+  const far=(ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0);
+  const acq=(ris.acqua||0)+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0)+(ris.extra||[]).reduce((a,e)=>a+(e.g||0)*fr(e),0);
+  return far>0?Math.round(acq/far*1000)/10:null;
+}
+function costruisciRicetta(nome,note){
+  if(!stato.risultati)return null;
+  const farineExtra=stato.extra.filter(e=>eFarina(e.nome));
+  if(farineExtra.length){alert('Tra gli ingredienti extra c\'è una farina ('+farineExtra[0].nome+'): toglila e scegli le farine dalla sezione Farina.');return null;}
+  const d=stato.risultati;
+  const gv=(id,fb=0)=>{const el=document.getElementById(id);return el?parseFloat(el.value)||0:fb;};
+  const gs=(id,fb='')=>{const el=document.getElementById(id);return el?el.value:fb;};
+  const input={tipo:stato.impasto,farina:{...stato.farine},lockFarine:{...lockedFar},extra:stato.extra.map(e=>({id:e.id,nome:e.nome,g:e.g,acq:e.acq||0,acqAuto:!!e.acqAuto,fisso:!!e.fisso,frac:e.frac})),lievito:stato.lievito,pref:stato.pref,
+    idratazione:gs('idratazione','65'),sale:gs('sale','2.5'),olio:gs('olio','0'),zucchero:gs('zucchero','0'),
+    pesoFinale:gs('peso-finale','1000'),pesoPanetto:gs('peso-panetto','250'),farTotInput:gs('peso-farina-input','600'),
+    tempAmb:gs('temp-amb','22'),oreLiev:gs('ore-liev','8'),percMadre:gs('perc-madre','20'),
+    bigaPerc:gs('biga-perc','30'),bigaIdrat:gs('biga-idrat','44'),bigaOre:gs('biga-ore','20'),
+    poolishPerc:gs('poolish-perc','30'),poolishOre:gs('poolish-ore','14'),
+    bigaFarina:gs('biga-farina-in','1000'),poolishFarina:gs('poolish-farina-in','1000'),
+    bigaLiev:gs('biga-liev','1'),poolishLiev:gs('poolish-liev','1'),
+  };
+  const risultati={
+    farina:gv('ris-farina',r(d.farinaImpasto)),acqua:gv('ris-acqua',r(d.acquaImpasto)),
+    sale:gv('ris-sale',r(d.saleTot)),olio:gv('ris-olio',r(d.olioTot)),
+    zucchero:gv('ris-zucchero',r(d.zuccheroTot)),lievito:gv('ris-lievito',r(d.lievitoImpasto)),
+    totale:0,panetti:parseFloat(document.getElementById('num-porzioni')?.value)||d.numPorzioni,
+    biga:d.bigaDati?{farina:gv('ris-biga-farina',r(d.bigaDati.farina)),acqua:gv('ris-biga-acqua',r(d.bigaDati.acqua)),lievito:gv('ris-biga-lievito',r(d.bigaDati.lievito))}:null,
+    poolish:d.poolishDati?{farina:gv('ris-poolish-farina',r(d.poolishDati.farina)),acqua:gv('ris-poolish-acqua',r(d.poolishDati.acqua)),lievito:gv('ris-poolish-lievito',r(d.poolishDati.lievito))}:null,
+    extra:stato.extra.map(e=>{const de=(d.extra||[]).find(x=>x.id===e.id)||{};return {id:e.id,nome:e.nome,g:gv('ris-'+e.id,0),frac:de.frac||0,fisso:!!e.fisso};}),
+    locks:{...lockedRis},
+  };
+  risultati.totale=Math.round((risultati.farina+risultati.acqua+risultati.sale+risultati.olio+risultati.zucchero+risultati.lievito+risultati.extra.reduce((a,e)=>a+e.g,0)
+    +(risultati.biga?risultati.biga.farina+risultati.biga.acqua+risultati.biga.lievito:0)
+    +(risultati.poolish?risultati.poolish.farina+risultati.poolish.acqua+risultati.poolish.lievito:0))*10)/10;
+  const idratEff=idratDaRisultati(risultati)??parseFloat(input.idratazione);
+  return {id:Date.now(),nome,note,data:new Date().toLocaleDateString('it-IT'),
+    tipo:stato.impasto,farinaKey:{...stato.farine},farinaNome:d.farina.nome,pref:stato.pref,idratazione:idratEff,
+    pesoFinale:risultati.totale,pesoPanetto:parseFloat(input.pesoPanetto),numPorzioni:risultati.panetti,
+    ingredienti:risultati,
+    biga:risultati.biga?{...risultati.biga,idrat:risultati.biga.farina>0?Math.round(risultati.biga.acqua/risultati.biga.farina*1000)/10:0}:null,
+    poolish:risultati.poolish,input,risultati,
+  };
+}
+
+function leggiSalvate(){try{return JSON.parse(localStorage.getItem('impasto-ricette')||'[]');}catch(e){return [];}}
+
+// riquadro "Stai modificando…" e pulsanti Aggiorna / Salva come nuova
+function aggiornaBannerModifica(){
+  const rec=ricettaInModifica!=null?leggiSalvate().find(x=>x.id===ricettaInModifica):null;
+  if(ricettaInModifica!=null&&!rec)ricettaInModifica=null; // la ricetta non esiste più
+  const b=document.getElementById('modifica-banner');
+  if(b){b.classList.toggle('hidden',!rec);const n=document.getElementById('modifica-nome');if(n&&rec)n.textContent=rec.nome;}
+  const u=document.getElementById('btn-aggiorna');if(u)u.classList.toggle('hidden',!rec);
+  const sn=document.getElementById('btn-salva-nuova');if(sn)sn.textContent=rec?'➕ Salva come nuova ricetta':'❤️ Salva nei preferiti';
+}
+function esciModifica(){
+  ricettaInModifica=null;
+  document.getElementById('nome-ricetta').value='';document.getElementById('note-ricetta').value='';
+  aggiornaBannerModifica();
+}
+
+// salva una NUOVA ricetta
+function salvaRicetta(){
+  if(!stato.risultati)return;
+  let nome=document.getElementById('nome-ricetta').value.trim()||`${stato.risultati.imp.nome} ${new Date().toLocaleDateString('it-IT')}`;
+  const note=document.getElementById('note-ricetta').value.trim();
+  // se stai modificando e non cambi il nome, la copia si distingue dall'originale
+  const orig=ricettaInModifica!=null?leggiSalvate().find(x=>x.id===ricettaInModifica):null;
+  if(orig&&nome===orig.nome)nome+=' (copia)';
+  const ricetta=costruisciRicetta(nome,note);
+  if(!ricetta)return;
+  try{
+    const salvate=leggiSalvate();
+    salvate.unshift(ricetta);localStorage.setItem('impasto-ricette',JSON.stringify(salvate));
+    ricettaInModifica=ricetta.id; // da ora le modifiche si possono aggiornare su questa
+    document.getElementById('nome-ricetta').value=ricetta.nome;
+    aggiornaBannerModifica();
+    alert('✅ Ricetta salvata!');
+  }catch(e){alert('❌ Errore: '+e.message);}
+}
+
+// AGGIORNA la ricetta aperta: stessa ricetta (id, data e voti restano), nuovi dati
+function aggiornaRicetta(){
+  if(ricettaInModifica==null)return;
+  const salvate=leggiSalvate();
+  const i=salvate.findIndex(x=>x.id===ricettaInModifica);
+  if(i<0){alert('La ricetta non esiste più: salvala come nuova.');ricettaInModifica=null;aggiornaBannerModifica();return;}
+  const vecchia=salvate[i];
+  const nome=document.getElementById('nome-ricetta').value.trim()||vecchia.nome;
+  const note=document.getElementById('note-ricetta').value.trim();
+  if(!confirm('Sostituire la ricetta "'+vecchia.nome+'" con le modifiche?'))return;
+  const nuova=costruisciRicetta(nome,note);
+  if(!nuova)return;
+  salvate[i]={...vecchia,...nuova,id:vecchia.id,data:vecchia.data,modificata:new Date().toLocaleDateString('it-IT')};
+  try{
+    localStorage.setItem('impasto-ricette',JSON.stringify(salvate));
+    aggiornaBannerModifica();
+    alert('✅ Ricetta aggiornata!');
+  }catch(e){alert('❌ Errore: '+e.message);}
+}
+
+function renderSalvate(){
+  let salvate=[];
+  try{salvate=JSON.parse(localStorage.getItem('impasto-ricette')||'[]');}catch(e){}
+  const el=document.getElementById('salvate-list');
+  if(!salvate.length){el.innerHTML=`<div class="empty"><div class="emoji">❤️</div><p>Nessuna ricetta salvata.</p></div>`;return;}
+  el.innerHTML=salvate.map(rec=>{
+    const imp=IMPASTI[rec.tipo]||{emoji:'🍕',nome:rec.tipo};
+    const farina={nome:rec.farinaNome||miscelaFarina(farineDaSalvataggio(rec.farinaKey||rec.farina)).nome};
+    return`<div class="ricetta-card">
+      <div class="rtop"><div class="rname">${imp.emoji} ${rec.nome}${rec.id===ricettaInModifica?' <span class="tag green">✏️ in modifica</span>':''}</div><div class="rdate">${rec.data}${rec.modificata?' · mod. '+rec.modificata:''}</div></div>
+      <div class="rtags">
+        <span class="tag">${imp.nome}</span>
+        <span class="tag blue">${idratDaRisultati(rec.risultati)??rec.idratazione}% idrat.</span>
+        <span class="tag green">${rec.pesoFinale}g · ${rec.pesoPanetto?rec.pesoPanetto+'g/pz · ':''}${Math.round(rec.numPorzioni*10)/10} pz</span>
+        ${rec.pref!=='nessuno'?`<span class="tag blue">${rec.pref}</span>`:''}
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:10px;">
+        🌾 ${farina.nome}<br>
+        <strong>Impasto:</strong> F: <strong>${rec.ingredienti?.farina||rec.ingredienti?.farina}g</strong> · A: <strong>${rec.ingredienti?.acqua}g</strong> · S: <strong>${rec.ingredienti?.sale}g</strong>
+        ${rec.ingredienti?.olio>0?` · Olio: <strong>${rec.ingredienti.olio}g</strong>`:''}
+        ${rec.ingredienti?.lievito>0?` · Liev: <strong>${rec.ingredienti.lievito}g</strong>`:''}
+        ${(rec.risultati?.extra||[]).map(e=>` · ${escAttr(e.nome||'Ingrediente')}: <strong>${e.g}g</strong>`).join('')}
+        ${rec.biga?`<br>🫧 <strong>Biga</strong> (${rec.biga.idrat}%): F: <strong>${rec.biga.farina}g</strong> · A: <strong>${rec.biga.acqua}g</strong>`:''}
+        ${rec.poolish?`<br>🫧 <strong>Poolish</strong>: F: <strong>${rec.poolish.farina}g</strong> · A: <strong>${rec.poolish.acqua}g</strong>`:''}
+        ${rec.note?`<br><em style="color:var(--accent)">${rec.note}</em>`:''}
+      </div>
+      ${renderVoti(rec)}
+      <div class="rbtn-row">
+        <button class="rbtn" style="background:var(--accent);color:#000;" onclick="caricaRicetta(${rec.id})">📂 Apri / modifica</button>
+        <button class="rbtn" style="background:var(--red);color:#fff;" onclick="eliminaRicetta(${rec.id})">🗑️ Elimina</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── VOTI (1-10) sulle ricette salvate ──
+const CATEGORIE_VOTO=[['consistenza','Consistenza'],['stesura','Stesura'],['cottura','Cottura'],['gusto','Gusto']];
+function renderVoti(rec){
+  const voti=rec.voti||{};
+  const dati=CATEGORIE_VOTO.map(([k])=>voti[k]).filter(v=>v>0);
+  const media=dati.length?Math.round(dati.reduce((a,b)=>a+b,0)/dati.length*10)/10:null;
+  const aperta=votiAperti.has(rec.id);
+  return `<div class="voti${aperta?' aperta':''}">
+    <div class="voti-head" onclick="toggleVoti(${rec.id},this)"><span>⭐ Valutazione <span class="voti-freccia">▼</span></span><span class="voti-media">${media!==null?`media <strong>${media}</strong>/10`:'non ancora votata'}</span></div>
+    <div class="voti-body">
+    ${CATEGORIE_VOTO.map(([k,nome])=>`<div class="voto-row">
+      <span class="voto-nome">${nome}</span>
+      <div class="voto-scala">${Array.from({length:10},(_,i)=>i+1).map(n=>
+        `<button class="voto-btn${voti[k]===n?' sel':''}${voti[k]>=n?' pieno':''}" onclick="votaRicetta(${rec.id},'${k}',${n})" title="${nome}: ${n}">${n}</button>`).join('')}</div>
+      <span class="voto-val">${voti[k]||'–'}</span>
+    </div>`).join('')}
+    </div>
+  </div>`;
+}
+// valutazioni aperte (restano aperte mentre si vota, chiuse di default)
+const votiAperti=new Set();
+function toggleVoti(id,head){
+  const box=head.closest('.voti');
+  const aperta=!box.classList.contains('aperta');
+  box.classList.toggle('aperta',aperta);
+  if(aperta)votiAperti.add(id);else votiAperti.delete(id);
+}
+function votaRicetta(id,cat,val){
+  try{
+    const salvate=JSON.parse(localStorage.getItem('impasto-ricette')||'[]');
+    const rec=salvate.find(x=>x.id===id);
+    if(!rec)return;
+    rec.voti=rec.voti||{};
+    rec.voti[cat]=rec.voti[cat]===val?0:val; // ritocca lo stesso voto per toglierlo
+    localStorage.setItem('impasto-ricette',JSON.stringify(salvate));
+    renderSalvate();
+  }catch(e){alert('❌ Errore: '+e.message);}
+}
+
+function caricaRicetta(id){
+  const rec0=leggiSalvate().find(x=>x.id===id);
+  if(!rec0)return;
+  _caricaRicetta(id);
+  ricettaInModifica=id;
+  document.getElementById('nome-ricetta').value=rec0.nome||'';
+  document.getElementById('note-ricetta').value=rec0.note||'';
+  aggiornaBannerModifica();
+}
+function _caricaRicetta(id){
+  let salvate=[];
+  try{salvate=JSON.parse(localStorage.getItem('impasto-ricette')||'[]');}catch(e){}
+  const rec=salvate.find(x=>x.id===id);
+  if(!rec)return;
+  const sv=(elId,val)=>{const el=document.getElementById(elId);if(el&&val!==undefined)el.value=val;};
+  if(!rec.input||!rec.risultati){
+    selImpasto(rec.tipo);stato.farine=farineDaSalvataggio(rec.farinaKey||rec.farina);renderFarine();selLievito(rec.lievito||'fresco');selPref(rec.pref||'nessuno');
+    sv('idratazione',rec.idratazione);aggIdratazione(rec.idratazione);sv('peso-finale',rec.pesoFinale);calcola();showTab('impasto');return;
+  }
+  const inp=rec.input;const ris=rec.risultati;
+  stato.impasto=inp.tipo;stato.farine=farineDaSalvataggio(inp.farina);lockedFar={...(inp.lockFarine||{})};stato.lievito=inp.lievito;stato.pref=inp.pref;
+  stato.extra=(inp.extra||[]).map(e=>{
+    const pre=EXTRA_PRESET.find(x=>x.id===e.id);
+    const g=e.g!=null?e.g:(((ris.extra||[]).find(x=>x.id===e.id)||{}).g||0);
+    return pre?{id:e.id,nome:pre.nome,g,fisso:true,frac:pre.frac}:{id:e.id,nome:e.nome,g,acq:e.acq||0,acqAuto:!!e.acqAuto};
+  });
+  if(IMPASTI[inp.tipo]?.custom)presetExtra().reverse().forEach(p=>{if(!stato.extra.find(e=>e.id===p.id))stato.extra.unshift(p);});extraSeq=stato.extra.reduce((m,e)=>Math.max(m,parseInt(String(e.id).slice(1))||0),0);azzeraLockExtra();
+  renderTipoList();
+  const imp=IMPASTI[inp.tipo];
+  document.getElementById('impasto-info').innerHTML=imp?.info||'';
+  document.getElementById('olio-row').classList.toggle('hidden',!imp?.haOlio);
+  document.getElementById('zucchero-row').classList.toggle('hidden',!imp?.haZucchero);
+  renderFarine();
+  renderExtraRows();
+  ['fresco','secco','madre'].forEach(t=>document.getElementById('liev-'+t)?.classList.remove('selected'));
+  document.getElementById('liev-'+inp.lievito)?.classList.add('selected');
+  document.getElementById('liev-fresco-sec')?.classList.toggle('hidden',inp.lievito==='madre');
+  document.getElementById('liev-madre-sec')?.classList.toggle('hidden',inp.lievito!=='madre');
+  document.getElementById('liev-info').textContent={fresco:'🧊 Lievito di birra fresco.',secco:'📦 Lievito di birra secco.',madre:'🌾 Lievito madre.'}[inp.lievito]||'';
+  ['nessuno','biga','poolish'].forEach(t=>document.getElementById('pref-'+t)?.classList.remove('selected'));
+  document.getElementById('pref-'+inp.pref)?.classList.add('selected');
+  document.getElementById('pref-biga-sec')?.classList.toggle('hidden',inp.pref!=='biga');
+  document.getElementById('pref-poolish-sec')?.classList.toggle('hidden',inp.pref!=='poolish');
+  sv('idratazione',inp.idratazione);aggIdratazione(inp.idratazione);
+  sv('sale',inp.sale);sv('olio',inp.olio);sv('zucchero',inp.zucchero);
+  sv('peso-finale',inp.pesoFinale);sv('peso-panetto',inp.pesoPanetto);sv('peso-farina-input',inp.farTotInput);
+  sv('temp-amb',inp.tempAmb);sv('ore-liev',inp.oreLiev);sv('perc-madre',inp.percMadre);
+  sv('biga-perc',inp.bigaPerc);
+  sv('biga-idrat',inp.bigaIdrat);aggBigaNote(inp.bigaIdrat);sv('biga-ore',inp.bigaOre);
+  sv('poolish-perc',inp.poolishPerc);
+  sv('poolish-ore',inp.poolishOre);
+  sv('biga-farina-in',inp.bigaFarina??(ris.biga?.farina?Math.round(ris.biga.farina):undefined));
+  sv('poolish-farina-in',inp.poolishFarina??(ris.poolish?.farina?Math.round(ris.poolish.farina):undefined));
+  sv('biga-liev',inp.bigaLiev);sv('poolish-liev',inp.poolishLiev);
+  aggEtichettePref();
+  if(ris.biga)lievitoPref('biga',ris.biga.farina,inp.lievito);
+  if(ris.poolish)lievitoPref('poolish',ris.poolish.farina,inp.lievito);
+  const panetti=parseFloat(inp.pesoPanetto)>0?parseFloat(inp.pesoFinale)/parseFloat(inp.pesoPanetto):ris.panetti;
+  sv('num-porzioni',Math.round(panetti*10)/10);
+  // Ricostruisce stato.risultati dai dati salvati
+  const impCaricato=IMPASTI[inp.tipo]||IMPASTI['napoletana'];
+  const farinaCaricata=miscelaFarina();
+  stato.risultati={pesoFinale:ris.totale,numPorzioni:ris.panetti,
+    extra:(ris.extra||[]).map(e=>{const pre=EXTRA_PRESET.find(x=>x.id===e.id);const frac=pre?pre.frac:(e.frac!=null?e.frac:0);return {id:e.id,nome:e.nome,g:e.g,frac,acq:e.g*frac,fisso:!!(e.fisso||pre)};}),idrat:parseFloat(inp.idratazione)/100,
+    farinaTot:ris.farina+(ris.biga?.farina||0)+(ris.poolish?.farina||0),
+    acquaTot:ris.acqua+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0),
+    saleTot:ris.sale,olioTot:ris.olio,zuccheroTot:ris.zucchero,
+    lievitoG:ris.lievito+(ris.biga?.lievito||0)+(ris.poolish?.lievito||0),
+    lievitoTipo:{fresco:'Lievito fresco',secco:'Lievito secco',madre:'Lievito madre'}[inp.lievito]||'Lievito fresco',
+    farina:farinaCaricata,lievito:inp.lievito,imp:impCaricato,
+    farinaImpasto:ris.farina,acquaImpasto:ris.acqua,lievitoImpasto:ris.lievito,
+    bigaDati:ris.biga?{farina:ris.biga.farina,acqua:ris.biga.acqua,lievito:ris.biga.lievito,idrat:ris.biga.farina>0?Math.round(ris.biga.acqua/ris.biga.farina*1000)/10:0}:null,
+    poolishDati:ris.poolish?{farina:ris.poolish.farina,acqua:ris.poolish.acqua,lievito:ris.poolish.lievito}:null,
+    temp:parseFloat(inp.tempAmb)||22,ore:parseFloat(inp.oreLiev)||8,pref:inp.pref,
+  };
+  const totSalv=ris.totale;
+  percRicetta={percFarina:totSalv>0?ris.farina/totSalv:0,percAcqua:totSalv>0?ris.acqua/totSalv:0,percSale:totSalv>0?ris.sale/totSalv:0,percOlio:totSalv>0?ris.olio/totSalv:0,percZucchero:totSalv>0?ris.zucchero/totSalv:0,percLievito:totSalv>0?ris.lievito/totSalv:0,bigaPercFarina:totSalv>0?(ris.biga?.farina||0)/totSalv:0,bigaPercAcqua:totSalv>0?(ris.biga?.acqua||0)/totSalv:0,bigaPercLievito:totSalv>0?(ris.biga?.lievito||0)/totSalv:0,poolishPercFarina:totSalv>0?(ris.poolish?.farina||0)/totSalv:0,poolishPercAcqua:totSalv>0?(ris.poolish?.acqua||0)/totSalv:0,poolishPercLievito:totSalv>0?(ris.poolish?.lievito||0)/totSalv:0,numPorzioni:ris.panetti};
+  idratReale=stato.risultati.farinaTot>0?stato.risultati.acquaTot/stato.risultati.farinaTot:null;
+  renderRisultati(true);renderScheda();
+  resetLockRis();
+  if(ris.locks){Object.keys(ris.locks).forEach(campo=>{if(ris.locks[campo])toggleLockRis(campo);});}
+  if(ris.biga&&ris.biga.farina>0){const farTot=ris.farina+ris.biga.farina+(ris.poolish?.farina||0);_aggiornaInfoIdratBiga(ris.biga.acqua,ris.acqua,farTot,parseFloat(inp.idratazione));}
+  showTab('impasto');
+}
+
+// ── BACKUP: esporta / importa le ricette salvate (file JSON) ──
+function esportaRicette(){
+  const salvate=leggiSalvate();
+  if(!salvate.length){alert('Non ci sono ricette da esportare.');return;}
+  const dati={app:'calcolatore-impasto',versione:1,esportato:new Date().toISOString(),ricette:salvate};
+  const blob=new Blob([JSON.stringify(dati,null,1)],{type:'application/json'});
+  const a=document.createElement('a');
+  const n=new Date(),oggi=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  a.href=URL.createObjectURL(blob);a.download=`ricette-impasto-${oggi}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importaRicette(file){
+  if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let arr;
+    try{const j=JSON.parse(rd.result);arr=Array.isArray(j)?j:j.ricette;}catch(e){alert('❌ File non valido.');return;}
+    if(!Array.isArray(arr)){alert('❌ Il file non contiene ricette.');return;}
+    const salvate=leggiSalvate();
+    const ids=new Set(salvate.map(x=>x.id));
+    let nuove=0,gia=0;
+    arr.forEach(rec=>{
+      if(!rec||typeof rec!=='object'||rec.id==null)return;
+      if(ids.has(rec.id)){gia++;return;}
+      salvate.push(rec);ids.add(rec.id);nuove++;
+    });
+    salvate.sort((a,b)=>(b.id||0)-(a.id||0));
+    try{localStorage.setItem('impasto-ricette',JSON.stringify(salvate));}catch(e){alert('❌ Errore: '+e.message);return;}
+    renderSalvate();
+    alert(`✅ Importate ${nuove} ricette${gia?` (${gia} erano già presenti)`:''}.`);
+  };
+  rd.readAsText(file);
+}
+
+function eliminaRicetta(id){
+  if(!confirm('Eliminare questa ricetta?'))return;
+  try{let salvate=JSON.parse(localStorage.getItem('impasto-ricette')||'[]');salvate=salvate.filter(x=>x.id!==id);localStorage.setItem('impasto-ricette',JSON.stringify(salvate));if(id===ricettaInModifica)esciModifica();renderSalvate();}catch(e){}
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const bigaIdrat=document.getElementById('biga-idrat');
+  if(bigaIdrat)bigaIdrat.addEventListener('input',()=>aggBigaNote(bigaIdrat.value));
+  init();
+});
+</script>
+</body>
+</html>

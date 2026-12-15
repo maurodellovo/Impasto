@@ -215,6 +215,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
 .mb-btns{display:flex;gap:8px;margin-top:8px;}
 .mb-btns .btn{margin:0;padding:10px;font-size:14px;}
 
+.ftot-card{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;}
+.ftot-card label{font-size:17px;font-weight:700;color:var(--accent);flex:1;}
+.ftot-in{display:flex;align-items:center;gap:6px;}
+.ftot-in input{width:120px;font-size:22px;font-weight:700;text-align:right;background:var(--card2);border:1px solid var(--accent);border-radius:10px;padding:8px 10px;color:var(--text);}
+.ftot-sub{width:100%;font-size:12px;color:var(--text2);}
+.fgr{min-width:62px;text-align:right;font-size:13px;font-weight:700;color:var(--accent);}
+.pref-farine{font-size:13px;margin:4px 0 8px;padding:8px 10px;border:1px dashed var(--border);border-radius:8px;line-height:1.6;}
+.pref-farine b{color:var(--accent);}
 /* SEZIONI COLLASSABILI */
 .section-toggle{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:8px;}
 .section-toggle h3{color:var(--accent);font-size:15px;margin:0;}
@@ -245,6 +253,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
       <button class="btn btn-green" onclick="aggiornaRicetta()">💾 Aggiorna ricetta</button>
       <button class="btn btn-secondary" onclick="esciModifica()">✖ Esci</button>
     </div>
+  </div>
+
+  <!-- FARINA TOTALE: guida tutto l'impasto -->
+  <div class="card ftot-card">
+    <label for="farina-tot-in">🌾 Farina totale</label>
+    <span class="ftot-in"><input type="number" id="farina-tot-in" value="600" min="50" max="50000" step="10" inputmode="decimal" oninput="calcola()"><span class="ru">g</span></span>
+    <div class="ftot-sub" id="ftot-sub"></div>
   </div>
 
   <!-- TIPO IMPASTO come lista orizzontale -->
@@ -329,9 +344,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
       </div>
       <div class="riep">
         <div class="riep-row single">
-          <span class="rl">Farina utilizzata <small>W350+ · guida tutto l'impasto</small></span>
-          <span class="rs"><input type="number" class="riep-in riep-main" id="biga-farina-in" value="1000" min="50" max="20000" step="10" oninput="calcola()"><span class="ru">g</span></span>
+          <span class="rl">Farina nella biga <small>calcolata: farina totale × % nell'impasto</small></span>
+          <span class="rs"><input type="number" class="riep-in riep-main guidato" id="biga-farina-in" value="300" readonly tabindex="-1"><span class="ru">g</span></span>
         </div>
+        <div class="pref-farine" id="biga-farine"></div>
         <input type="hidden" id="ris-biga-farina">
         <div class="riep-row riep-head"><span>Voce</span><span>📐 Teorico</span><span>✅ Reale</span></div>
         <div class="riep-row">
@@ -371,9 +387,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
       </div>
       <div class="riep">
         <div class="riep-row single">
-          <span class="rl">Farina utilizzata <small>guida tutto l'impasto</small></span>
-          <span class="rs"><input type="number" class="riep-in riep-main" id="poolish-farina-in" value="1000" min="50" max="20000" step="10" oninput="calcola()"><span class="ru">g</span></span>
+          <span class="rl">Farina nel poolish <small>calcolata: farina totale × % nell'impasto</small></span>
+          <span class="rs"><input type="number" class="riep-in riep-main guidato" id="poolish-farina-in" value="300" readonly tabindex="-1"><span class="ru">g</span></span>
         </div>
+        <div class="pref-farine" id="poolish-farine"></div>
         <input type="hidden" id="ris-poolish-farina">
         <div class="riep-row riep-head"><span>Voce</span><span>📐 Teorico</span><span>✅ Reale</span></div>
         <div class="riep-row">
@@ -444,19 +461,16 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
       <div class="scheda-sep">Produzione</div>
       <div class="riep-row">
         <span class="rl">Panetto</span>
-        <span class="rt"><input type="number" class="riep-in" id="peso-panetto" value="250" min="20" max="5000" step="5" oninput="sincronizzaParametri('panetto')"><span class="ru">g</span></span>
+        <span class="rt"><input type="number" class="riep-in" id="peso-panetto" value="250" min="20" max="5000" step="5" oninput="sincronizzaParametri('panetto')"><span class="ru">g</span><button class="lock-btn locked" id="fisso-panetto" onclick="scegliFisso('panetto')" title="Fisso: il peso del panetto">🔒</button></span>
         <span class="rr" id="real-pan"></span>
       </div>
       <div class="riep-row">
         <span class="rl">N° panetti</span>
-        <span class="rt"><input type="number" class="riep-in" id="num-porzioni" value="4" min="1" max="500" step="1" oninput="sincronizzaParametri('porzioni')"><span class="ru">pz</span></span>
+        <span class="rt"><input type="number" class="riep-in guidato" id="num-porzioni" value="4" min="1" max="500" step="1" readonly oninput="sincronizzaParametri('porzioni')"><span class="ru">pz</span><button class="lock-btn" id="fisso-porzioni" onclick="scegliFisso('porzioni')" title="Fisso: il numero di panetti">🔓</button></span>
         <span class="rr"></span>
       </div>
-      <div class="riep-row">
-        <span class="rl">Farina totale <small>calcolata</small></span>
-        <span class="rt"><input type="number" class="riep-in guidato" id="peso-farina-input" value="604" readonly tabindex="-1"><span class="ru">g</span></span>
-        <span class="rr" id="real-far"></span>
-      </div>
+      <p class="ris-nota" style="text-align:left;margin:2px 0 6px;">🔒 = valore fisso (panetto o n° panetti): l'altro si calcola dal peso totale</p>
+      <input type="hidden" id="peso-farina-input" value="600"><span id="real-far" class="hidden"></span>
       <div class="riep-row">
         <span class="rl">Peso totale <small>calcolato</small></span>
         <span class="rt"><input type="number" class="riep-in guidato" id="peso-finale" value="1000" readonly tabindex="-1"><span class="ru">g</span></span>
@@ -522,7 +536,7 @@ const FARINE = {
 // vecchie chiavi "mix" delle ricette salvate → miscela equivalente
 const FARINE_LEGACY={'integrale-misto':{'00-pizza':70,'integrale':30},'semola-mix':{'00-pizza':70,'semola':30}};
 
-let stato={impasto:'napoletana',farine:{'00-pizza':100},lievito:'fresco',pref:'nessuno',extra:[],risultati:null};
+let stato={impasto:'napoletana',farine:{'00-pizza':100},lievito:'fresco',pref:'nessuno',extra:[],risultati:null,panFisso:'panetto'};
 let extraSeq=0;
 let ricettaInModifica=null; // id della ricetta salvata che si sta modificando
 let percRicetta=null;
@@ -706,6 +720,7 @@ function renderFarine(){
       </div>
       <input type="number" class="fperc${lk?' locked-input':''}" id="fperc-${id}" value="${p}" min="0" max="100" step="1" ${lk?'readonly':''} oninput="setPercFarina('${id}',this.value)">
       <span class="funit">%</span>
+      <span class="fgr" id="fgr-${id}"></span>
       <button class="lock-btn${lk?' locked':''}" id="flock-${id}" onclick="toggleLockFar('${id}')">${lk?'🔒':'🔓'}</button>
     </div>`;
   }).join('')+`<div class="farine-tot"><span>Totale miscela</span><strong id="farine-tot">100%</strong></div>`;
@@ -796,12 +811,6 @@ function selPref(tipo){
   document.getElementById('pref-'+tipo).classList.add('selected');
   document.getElementById('pref-biga-sec').classList.toggle('hidden',tipo!=='biga');
   document.getElementById('pref-poolish-sec').classList.toggle('hidden',tipo!=='poolish');
-  if(tipo==='nessuno'){
-    // senza prefermento il totale torna a essere panetto × n° panetti (intero)
-    const por=document.getElementById('num-porzioni');
-    por.value=Math.max(1,Math.round(parseFloat(por.value)||4));
-    sincronizzaParametri('porzioni');return;
-  }
   calcola();
 }
 
@@ -834,8 +843,8 @@ function aggEtichettePref(){
   const guidato=stato.pref==='biga'||stato.pref==='poolish';
   const nota=document.getElementById('riep-nota');
   if(nota)nota.textContent=guidato
-    ?'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · il peso totale lo decide la farina del prefermento: panetto e n° panetti si compensano'
-    :'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · peso totale = panetto × n° panetti';
+    ?'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · tutto parte dalla farina totale in cima; la farina del prefermento ne è una parte'
+    :'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · tutto parte dalla farina totale in cima';
 }
 
 // lievito del prefermento: lo slider è la % di lievito di birra FRESCO sulla farina del prefermento,
@@ -887,49 +896,38 @@ function resetLockRis(){
 // Produzione: peso totale = panetto × n° panetti (farina totale e peso totale sono solo calcolati).
 // Con un prefermento attivo il peso totale lo decide la sua farina: panetto e n° panetti si compensano.
 function sincronizzaParametri(sorgente){
-  const totEl=document.getElementById('peso-finale');
-  const porEl=document.getElementById('num-porzioni');
-  const panEl=document.getElementById('peso-panetto');
-  const farEl=document.getElementById('peso-farina-input');
-  const idrat=parseFloat(document.getElementById('idratazione').value)/100;
-  const sale=parseFloat(document.getElementById('sale').value)/100;
-  const olio=parseFloat(document.getElementById('olio').value)/100;
-  const zucchero=parseFloat(document.getElementById('zucchero').value)/100;
-  const imp=IMPASTI[stato.impasto];
-  let molt=1+idrat+sale;
-  if(imp.haOlio)molt+=olio;
-  if(imp.haZucchero)molt+=zucchero;
-  const pan=parseFloat(panEl.value);
-  const npz=parseFloat(porEl.value);
-  if(!(pan>0)||!(npz>0))return; // campo vuoto mentre si scrive
-  if(stato.pref==='biga'||stato.pref==='poolish'){
-    const tot=parseFloat(totEl.value)||1000;
-    if(sorgente==='porzioni')panEl.value=Math.round(tot/npz*10)/10;
-    else porEl.value=Math.round(tot/pan*10)/10;
-  } else {
-    const tot=pan*npz;
-    totEl.value=Math.round(tot);
-    farEl.value=Math.round(Math.max(0,tot-extraTotG()+extraAcqG())/molt);
-  }
+  // si modifica solo il valore fisso (🔒): l'altro lo calcola calcola()
+  const el=document.getElementById(sorgente==='porzioni'?'num-porzioni':'peso-panetto');
+  if(!(parseFloat(el.value)>0))return; // campo vuoto mentre si scrive
   calcola();
 }
-function aggiornaCampiQuantita(){
-  const idrat=parseFloat(document.getElementById('idratazione').value)/100;
-  const sale=parseFloat(document.getElementById('sale').value)/100;
-  const olio=parseFloat(document.getElementById('olio').value)/100;
-  const zucchero=parseFloat(document.getElementById('zucchero').value)/100;
-  const imp=IMPASTI[stato.impasto];
-  let molt=1+idrat+sale;
-  if(imp.haOlio)molt+=olio;
-  if(imp.haZucchero)molt+=zucchero;
-  let tot=parseFloat(document.getElementById('peso-finale').value)||1000;
-  let far=parseFloat(document.getElementById('peso-farina-input').value)||600;
-  if(locked.farina){tot=Math.round(far*molt+extraTotG()-extraAcqG());if(!locked.totale)document.getElementById('peso-finale').value=tot;}
-  else{if(!locked.farina)document.getElementById('peso-farina-input').value=Math.round(Math.max(0,tot-extraTotG()+extraAcqG())/molt);}
-  const panEl=document.getElementById('peso-panetto');
-  const porEl=document.getElementById('num-porzioni');
-  if(panEl&&porEl){const pan2=parseFloat(panEl.value)||250;porEl.value=Math.round(tot/pan2*10)/10;}
+// sceglie quale tra peso del panetto e n° panetti resta fisso
+function scegliFisso(quale){
+  stato.panFisso=quale;
+  const pan=document.getElementById('peso-panetto'),por=document.getElementById('num-porzioni');
+  pan.readOnly=quale!=='panetto';por.readOnly=quale!=='porzioni';
+  pan.classList.toggle('guidato',quale!=='panetto');por.classList.toggle('guidato',quale!=='porzioni');
+  if(quale==='porzioni')por.value=Math.max(1,Math.round(parseFloat(por.value)||4));
+  const bp=document.getElementById('fisso-panetto'),bn=document.getElementById('fisso-porzioni');
+  bp.textContent=quale==='panetto'?'🔒':'🔓';bp.classList.toggle('locked',quale==='panetto');
+  bn.textContent=quale==='porzioni'?'🔒':'🔓';bn.classList.toggle('locked',quale==='porzioni');
+  calcola();
 }
+// grammi di ogni farina della miscela (e, con biga/poolish, quanto va nel prefermento e nel rinfresco)
+function aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati){
+  const voci=Object.entries(stato.farine).filter(([k,p])=>p>0&&FARINE[k]);
+  Object.keys(FARINE).forEach(id=>{const e=document.getElementById('fgr-'+id);if(e){const p=stato.farine[id]||0;e.textContent=p>0?Math.round(farinaTot*p/100)+' g':'';}});
+  const tot=voci.reduce((a,[,p])=>a+p,0)||100;
+  const elenco=g=>voci.map(([k,p])=>`<b>${Math.round(g*p/tot)} g</b> ${FARINE[k].breve}`).join(' + ');
+  const pf=bigaDati||poolishDati;
+  const sub=document.getElementById('ftot-sub');
+  if(sub)sub.innerHTML=voci.length>1||pf?elenco(farinaTot)+(pf?` · di cui ${Math.round(pf.farina)} g nel${bigaDati?'la biga':' poolish'}`:''):'';
+  [['biga',bigaDati],['poolish',poolishDati]].forEach(([n,dd])=>{
+    const el=document.getElementById(n+'-farine');
+    if(el)el.innerHTML=dd?`Nel${n==='biga'?'la biga':' poolish'}: ${elenco(dd.farina)}<br><span style="color:var(--text2)">Nel rinfresco: ${elenco(farinaTot-dd.farina)}</span>`:'';
+  });
+}
+function aggiornaCampiQuantita(){} // la farina totale si inserisce in cima: niente da ricavare
 
 // ── CALCOLO ──
 function calcola(){
@@ -950,18 +948,11 @@ function calcola(){
   if(imp.haZucchero)molt+=zucchero;
   aggEtichettePref();
   const extraTot=extraTotG(),extraAcq=extraAcqG();
-  let farinaTot=Math.max(0,pesoFinale-extraTot+extraAcq)/molt; // totale = farina + acqua aggiunta + ... + extra (l'acqua degli extra è già nel loro peso)
-  // con un prefermento attivo comanda la sua farina: farina totale = farina prefermento / % nell'impasto
+  // la farina totale (in cima) guida tutto l'impasto
+  let farinaTot=Math.max(1,parseFloat(document.getElementById('farina-tot-in').value)||600);
   if(pref==='biga'||pref==='poolish'){
     const perc=(parseFloat(document.getElementById(pref+'-perc').value)||30)/100;
-    const farPref=parseFloat(document.getElementById(pref+'-farina-in').value)||1000;
-    farinaTot=farPref/perc;
-    pesoFinale=farinaTot*molt+extraTot-extraAcq;
-    const pan=parseFloat(document.getElementById('peso-panetto').value)||250;
-    numPorzioni=pesoFinale/pan;
-    document.getElementById('peso-finale').value=Math.round(pesoFinale);
-    document.getElementById('peso-farina-input').value=Math.round(farinaTot);
-    document.getElementById('num-porzioni').value=Math.round(numPorzioni*10)/10;
+    document.getElementById(pref+'-farina-in').value=Math.round(farinaTot*perc);
   }
   let acquaTot=Math.max(0,farinaTot*idrat-extraAcq); // l'acqua contenuta negli extra fa parte dell'idratazione
   let saleTot=farinaTot*sale;
@@ -998,27 +989,22 @@ function calcola(){
   const sommaIngr=farinaImpasto+acquaImpasto+saleTot+olioTot+zuccheroTot+lievitoImpasto+extraG.reduce((a,b)=>a+b,0)
     +(bigaDati?bigaDati.farina+bigaDati.acqua+bigaDati.lievito:0)
     +(poolishDati?poolishDati.farina+poolishDati.acqua+poolishDati.lievito:0);
-  if(pref==='biga'||pref==='poolish'){
-    pesoFinale=sommaIngr;
-    const pan=parseFloat(document.getElementById('peso-panetto').value)||250;
-    numPorzioni=pesoFinale/pan;
+  // peso totale = somma degli ingredienti; panetto o n° panetti (quello fisso 🔒) decide l'altro
+  pesoFinale=sommaIngr;
+  {
+    const panEl=document.getElementById('peso-panetto'),porEl=document.getElementById('num-porzioni');
+    if(stato.panFisso==='porzioni'){
+      numPorzioni=Math.max(1,parseFloat(porEl.value)||4);
+      if(document.activeElement!==panEl)panEl.value=Math.round(pesoFinale/numPorzioni*10)/10;
+    } else {
+      const pan=Math.max(1,parseFloat(panEl.value)||250);
+      numPorzioni=pesoFinale/pan;
+      if(document.activeElement!==porEl)porEl.value=Math.round(numPorzioni*10)/10;
+    }
     document.getElementById('peso-finale').value=Math.round(pesoFinale);
-    document.getElementById('num-porzioni').value=Math.round(numPorzioni*10)/10;
-  } else if(sommaIngr>0){
-    const pan=parseFloat(document.getElementById('peso-panetto').value)||250;
-    numPorzioni=pesoFinale/pan;
-    document.getElementById('num-porzioni').value=Math.round(numPorzioni*10)/10;
-    // gli extra hanno peso fisso: farina, sale, olio, zucchero e lievito si riscalano di k per centrare il totale,
-    // l'acqua da aggiungere si ricalcola per mantenere esatta l'idratazione (acqua aggiunta + acqua degli extra)
-    const madre=lievito==='madre'?1:0,Lb=lievitoG,Fb=farinaTot;
-    let k=(pesoFinale-extraTot+extraAcq)/(Fb*molt+Lb*(1-0.5*madre));
-    let acquaNuova=k*Fb*idrat-extraAcq-k*0.5*Lb*madre;
-    if(acquaNuova<0){k=(pesoFinale-extraTot)/(Fb*(molt-idrat)+Lb);acquaNuova=0;} // acqua degli extra oltre l'obiettivo
-    if(!(k>0)||!isFinite(k)){k=1;acquaNuova=acquaTot;}
-    farinaTot*=k;acquaTot=acquaNuova;saleTot*=k;olioTot*=k;zuccheroTot*=k;lievitoG*=k;
-    farinaImpasto*=k;acquaImpasto=acquaNuova;lievitoImpasto*=k;
     document.getElementById('peso-farina-input').value=Math.round(farinaTot);
   }
+  aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati);
   stato.risultati={pesoFinale,numPorzioni,idrat,farinaTot,acquaTot,saleTot,olioTot,zuccheroTot,lievitoG,
     extra:stato.extra.map((e,i)=>({id:e.id,nome:e.nome,g:extraG[i],acq:acquaExtra(e),frac:e.fisso?e.frac:(pesoExtra(e)>0?acquaExtra(e)/pesoExtra(e):0),fisso:!!e.fisso})),
     lievitoTipo:lievito==='fresco'?'Lievito fresco':lievito==='secco'?'Lievito secco':'Lievito madre',
@@ -1463,6 +1449,7 @@ function costruisciRicetta(nome,note){
   const input={tipo:stato.impasto,farina:{...stato.farine},lockFarine:{...lockedFar},extra:stato.extra.map(e=>({id:e.id,nome:e.nome,g:e.g,acq:e.acq||0,acqAuto:!!e.acqAuto,fisso:!!e.fisso,frac:e.frac})),lievito:stato.lievito,pref:stato.pref,
     idratazione:gs('idratazione','65'),sale:gs('sale','2.5'),olio:gs('olio','0'),zucchero:gs('zucchero','0'),
     pesoFinale:gs('peso-finale','1000'),pesoPanetto:gs('peso-panetto','250'),farTotInput:gs('peso-farina-input','600'),
+    farinaTotale:gs('farina-tot-in','600'),panFisso:stato.panFisso,numPorzioniInput:gs('num-porzioni','4'),
     tempAmb:gs('temp-amb','22'),oreLiev:gs('ore-liev','8'),percMadre:gs('perc-madre','20'),
     bigaPerc:gs('biga-perc','30'),bigaIdrat:gs('biga-idrat','44'),bigaOre:gs('biga-ore','20'),
     poolishPerc:gs('poolish-perc','30'),poolishOre:gs('poolish-ore','14'),
@@ -1640,7 +1627,8 @@ function _caricaRicetta(id){
   const sv=(elId,val)=>{const el=document.getElementById(elId);if(el&&val!==undefined)el.value=val;};
   if(!rec.input||!rec.risultati){
     selImpasto(rec.tipo);stato.farine=farineDaSalvataggio(rec.farinaKey||rec.farina);renderFarine();selLievito(rec.lievito||'fresco');selPref(rec.pref||'nessuno');
-    sv('idratazione',rec.idratazione);aggIdratazione(rec.idratazione);sv('peso-finale',rec.pesoFinale);calcola();showTab('impasto');return;
+    sv('idratazione',rec.idratazione);aggIdratazione(rec.idratazione);sv('peso-finale',rec.pesoFinale);
+    sv('farina-tot-in',Math.round((parseFloat(rec.pesoFinale)||1000)/(1+(parseFloat(rec.idratazione)||65)/100+0.025)));calcola();showTab('impasto');return;
   }
   const inp=rec.input;const ris=rec.risultati;
   stato.impasto=inp.tipo;stato.farine=farineDaSalvataggio(inp.farina);lockedFar={...(inp.lockFarine||{})};stato.lievito=inp.lievito;stato.pref=inp.pref;
@@ -1681,7 +1669,14 @@ function _caricaRicetta(id){
   if(ris.biga)lievitoPref('biga',ris.biga.farina,inp.lievito);
   if(ris.poolish)lievitoPref('poolish',ris.poolish.farina,inp.lievito);
   const panetti=parseFloat(inp.pesoPanetto)>0?parseFloat(inp.pesoFinale)/parseFloat(inp.pesoPanetto):ris.panetti;
-  sv('num-porzioni',Math.round(panetti*10)/10);
+  sv('num-porzioni',inp.numPorzioniInput??Math.round(panetti*10)/10);
+  // farina totale: salvata nelle ricette nuove, ricavata dalle quantità in quelle vecchie
+  sv('farina-tot-in',inp.farinaTotale??Math.round((ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0)));
+  stato.panFisso=inp.panFisso||'panetto';
+  {const q=stato.panFisso;const pan=document.getElementById('peso-panetto'),por=document.getElementById('num-porzioni');
+   pan.readOnly=q!=='panetto';por.readOnly=q!=='porzioni';pan.classList.toggle('guidato',q!=='panetto');por.classList.toggle('guidato',q!=='porzioni');
+   const bp=document.getElementById('fisso-panetto'),bn=document.getElementById('fisso-porzioni');
+   bp.textContent=q==='panetto'?'🔒':'🔓';bp.classList.toggle('locked',q==='panetto');bn.textContent=q==='porzioni'?'🔒':'🔓';bn.classList.toggle('locked',q==='porzioni');}
   // Ricostruisce stato.risultati dai dati salvati
   const impCaricato=IMPASTI[inp.tipo]||IMPASTI['napoletana'];
   const farinaCaricata=miscelaFarina();
@@ -1702,6 +1697,7 @@ function _caricaRicetta(id){
   percRicetta={percFarina:totSalv>0?ris.farina/totSalv:0,percAcqua:totSalv>0?ris.acqua/totSalv:0,percSale:totSalv>0?ris.sale/totSalv:0,percOlio:totSalv>0?ris.olio/totSalv:0,percZucchero:totSalv>0?ris.zucchero/totSalv:0,percLievito:totSalv>0?ris.lievito/totSalv:0,bigaPercFarina:totSalv>0?(ris.biga?.farina||0)/totSalv:0,bigaPercAcqua:totSalv>0?(ris.biga?.acqua||0)/totSalv:0,bigaPercLievito:totSalv>0?(ris.biga?.lievito||0)/totSalv:0,poolishPercFarina:totSalv>0?(ris.poolish?.farina||0)/totSalv:0,poolishPercAcqua:totSalv>0?(ris.poolish?.acqua||0)/totSalv:0,poolishPercLievito:totSalv>0?(ris.poolish?.lievito||0)/totSalv:0,numPorzioni:ris.panetti};
   idratReale=stato.risultati.farinaTot>0?stato.risultati.acquaTot/stato.risultati.farinaTot:null;
   renderRisultati(true);renderScheda();
+  aggiornaGrammiFarine(stato.risultati.farinaTot,stato.risultati.bigaDati,stato.risultati.poolishDati);
   resetLockRis();
   if(ris.locks){Object.keys(ris.locks).forEach(campo=>{if(ris.locks[campo])toggleLockRis(campo);});}
   if(ris.biga&&ris.biga.farina>0){const farTot=ris.farina+ris.biga.farina+(ris.poolish?.farina||0);_aggiornaInfoIdratBiga(ris.biga.acqua,ris.acqua,farTot,parseFloat(inp.idratazione));}

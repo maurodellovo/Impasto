@@ -280,19 +280,19 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
         <div class="sezione-title">Temperatura e tempo lievitazione</div>
         <div class="input-row">
           <label>Temperatura ambiente</label>
-          <input type="number" id="temp-amb" value="22" min="10" max="35" onchange="calcola()">
+          <input type="number" id="temp-amb" value="22" min="10" max="35" oninput="calcola()">
           <span class="unit">°C</span>
         </div>
         <div class="input-row">
           <label>Ore lievitazione totale</label>
-          <input type="number" id="ore-liev" value="8" min="1" max="72" onchange="calcola()">
+          <input type="number" id="ore-liev" value="8" min="1" max="72" oninput="calcola()">
           <span class="unit">h</span>
         </div>
       </div>
       <div id="liev-madre-sec" class="hidden">
         <div class="input-row">
           <label>% Lievito Madre</label>
-          <input type="number" id="perc-madre" value="20" min="5" max="50" onchange="calcola()">
+          <input type="number" id="perc-madre" value="20" min="5" max="50" oninput="calcola()">
           <span class="unit">%</span>
         </div>
         <div class="info-box" style="font-size:12px;"><strong>Consiglio:</strong> usa il 15-20% per 8-12h, 25-30% per 4-6h.</div>
@@ -796,6 +796,12 @@ function selPref(tipo){
   document.getElementById('pref-'+tipo).classList.add('selected');
   document.getElementById('pref-biga-sec').classList.toggle('hidden',tipo!=='biga');
   document.getElementById('pref-poolish-sec').classList.toggle('hidden',tipo!=='poolish');
+  if(tipo==='nessuno'){
+    // senza prefermento il totale torna a essere panetto × n° panetti (intero)
+    const por=document.getElementById('num-porzioni');
+    por.value=Math.max(1,Math.round(parseFloat(por.value)||4));
+    sincronizzaParametri('porzioni');return;
+  }
   calcola();
 }
 
@@ -1031,6 +1037,8 @@ function calcola(){
 }
 
 function r(n){return Math.round(n*10)/10;}
+// il lievito madre è per metà acqua: conta nell'idratazione come nel calcolo (acqua da aggiungere = obiettivo − 50% del madre)
+function acquaMadre(g,tipo=stato.lievito){return tipo==='madre'?0.5*(g||0):0;}
 
 // ── SCHEDA ──
 function renderScheda(){
@@ -1059,7 +1067,7 @@ function renderScheda(){
   const risTot=risFar+risAcq+risSal+risOli+risZuc+risLiev+risBigaFar+risBigaAcq+risBigaLiev+risPoolFar+risPoolAcq+risPoolLiev+risExtra;
   const risFarTot=risFar+risBigaFar+risPoolFar;
   const risExtraAcq=(d.extra||[]).reduce((a,e)=>a+gv('ris-'+e.id,e.g)*(e.frac||0),0);
-  const risAcqTot=risAcq+risBigaAcq+risPoolAcq+risExtraAcq; // idratazione = acqua aggiunta + acqua contenuta negli extra
+  const risAcqTot=risAcq+risBigaAcq+risPoolAcq+risExtraAcq+acquaMadre(risLiev+risBigaLiev+risPoolLiev,d.lievito); // idratazione = acqua aggiunta + acqua contenuta negli extra e nel lievito madre
   const teoFarTot=d.farinaTot;
   const teoIdrat=d.idrat*100;
   const teoSale=teoFarTot>0?d.saleTot/teoFarTot*100:0;
@@ -1205,7 +1213,7 @@ function ricalcolaDA(campo,valore){
     const farTotale=farRinfresco+bigaFar;
     const idratImpostata=parseFloat(document.getElementById('idratazione').value)/100;
     const acquaTotaleDesiderata=farTotale*idratImpostata;
-    let nuovaAcquaRinfresco=acquaTotaleDesiderata-bigaAcq-acquaExtraReale();
+    let nuovaAcquaRinfresco=acquaTotaleDesiderata-bigaAcq-acquaExtraReale()-acquaMadre(bigaLiev+get('ris-lievito',d.lievitoImpasto));
     if(nuovaAcquaRinfresco<0)nuovaAcquaRinfresco=0;
     aggiornaCampoSe('ris-biga-farina',r(bigaFar),campo!=='biga-farina');
     aggiornaCampoSe('ris-biga-acqua',r(bigaAcq),campo!=='biga-acqua');
@@ -1222,7 +1230,7 @@ function ricalcolaDA(campo,valore){
     const farRinfresco=get('ris-farina',d.farinaImpasto);
     const farTotale=farRinfresco+poolFar;
     const idratImpostata=parseFloat(document.getElementById('idratazione').value)/100;
-    let nuovaAcquaRinfresco=farTotale*idratImpostata-poolAcq-acquaExtraReale();
+    let nuovaAcquaRinfresco=farTotale*idratImpostata-poolAcq-acquaExtraReale()-acquaMadre(poolLiev+get('ris-lievito',d.lievitoImpasto));
     if(nuovaAcquaRinfresco<0)nuovaAcquaRinfresco=0;
     aggiornaCampoSe('ris-poolish-farina',r(poolFar),campo!=='poolish-farina');
     aggiornaCampoSe('ris-poolish-acqua',r(poolAcq),campo!=='poolish-acqua');
@@ -1283,11 +1291,11 @@ function ricalcolaDA(campo,valore){
   if(campo==='acqua'){
     nuovaAcqua=val;
   } else {
-    nuovaAcqua=acquaTotale2-nuovaBigaAcq-nuovaPoolAcq-acqX(newX);
+    nuovaAcqua=acquaTotale2-nuovaBigaAcq-nuovaPoolAcq-acqX(newX)-acquaMadre(newVals.lievito+nuovaBigaLiev+nuovaPoolLiev);
     if(nuovaAcqua<0)nuovaAcqua=0;
   }
   const farTotaleC=newVals.farina+nuovaBigaFar+nuovaPoolFar;
-  if(farTotaleC>0)idratReale=(nuovaAcqua+nuovaBigaAcq+nuovaPoolAcq+acqX(newX))/farTotaleC;
+  if(farTotaleC>0)idratReale=(nuovaAcqua+nuovaBigaAcq+nuovaPoolAcq+acqX(newX)+acquaMadre(newVals.lievito+nuovaBigaLiev+nuovaPoolLiev))/farTotaleC;
   aggiornaCampoSe('ris-farina',r(newVals.farina),campo!=='farina');
   aggiornaCampoSe('ris-acqua',r(nuovaAcqua),campo!=='acqua');
   aggiornaCampoSe('ris-sale',r(newVals.sale),campo!=='sale');
@@ -1323,7 +1331,8 @@ function _aggiornaSlider(id,val,min,max){
 }
 
 function _aggiornaInfoIdratBiga(bigaAcq,rinfrescoAcq,farTotale,idratImpostataPerc){
-  const acquaTotEff=bigaAcq+rinfrescoAcq+acquaExtraReale();
+  const lievDom=id=>parseFloat(document.getElementById(id)?.value)||0;
+  const acquaTotEff=bigaAcq+rinfrescoAcq+acquaExtraReale()+acquaMadre(lievDom('ris-lievito')+lievDom('ris-biga-lievito'));
   const idratEff=farTotale>0?(acquaTotEff/farTotale*100).toFixed(1):0;
   const delta=Math.abs(parseFloat(idratEff)-idratImpostataPerc);
   const idratOk=delta<0.6;
@@ -1436,11 +1445,12 @@ function renderProcedura(){
 
 // ── SALVA ──
 // idratazione totale di una ricetta: (acqua aggiunta + acqua di biga/poolish + acqua contenuta negli extra) / farina totale
-function idratDaRisultati(ris){
+function idratDaRisultati(ris,lievito){
   if(!ris)return null;
   const fr=e=>{const pre=EXTRA_PRESET.find(x=>x.id===e.id);return pre?pre.frac:(e.frac||0);};
   const far=(ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0);
-  const acq=(ris.acqua||0)+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0)+(ris.extra||[]).reduce((a,e)=>a+(e.g||0)*fr(e),0);
+  const acq=(ris.acqua||0)+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0)+(ris.extra||[]).reduce((a,e)=>a+(e.g||0)*fr(e),0)
+    +acquaMadre((ris.lievito||0)+(ris.biga?.lievito||0)+(ris.poolish?.lievito||0),lievito);
   return far>0?Math.round(acq/far*1000)/10:null;
 }
 function costruisciRicetta(nome,note){
@@ -1472,7 +1482,7 @@ function costruisciRicetta(nome,note){
   risultati.totale=Math.round((risultati.farina+risultati.acqua+risultati.sale+risultati.olio+risultati.zucchero+risultati.lievito+risultati.extra.reduce((a,e)=>a+e.g,0)
     +(risultati.biga?risultati.biga.farina+risultati.biga.acqua+risultati.biga.lievito:0)
     +(risultati.poolish?risultati.poolish.farina+risultati.poolish.acqua+risultati.poolish.lievito:0))*10)/10;
-  const idratEff=idratDaRisultati(risultati)??parseFloat(input.idratazione);
+  const idratEff=idratDaRisultati(risultati,input.lievito)??parseFloat(input.idratazione);
   return {id:Date.now(),nome,note,data:new Date().toLocaleDateString('it-IT'),
     tipo:stato.impasto,farinaKey:{...stato.farine},farinaNome:d.farina.nome,pref:stato.pref,idratazione:idratEff,
     pesoFinale:risultati.totale,pesoPanetto:parseFloat(input.pesoPanetto),numPorzioni:risultati.panetti,
@@ -1551,7 +1561,7 @@ function renderSalvate(){
       <div class="rtop"><div class="rname">${imp.emoji} ${rec.nome}${rec.id===ricettaInModifica?' <span class="tag green">✏️ in modifica</span>':''}</div><div class="rdate">${rec.data}${rec.modificata?' · mod. '+rec.modificata:''}</div></div>
       <div class="rtags">
         <span class="tag">${imp.nome}</span>
-        <span class="tag blue">${idratDaRisultati(rec.risultati)??rec.idratazione}% idrat.</span>
+        <span class="tag blue">${idratDaRisultati(rec.risultati,rec.input?.lievito)??rec.idratazione}% idrat.</span>
         <span class="tag green">${rec.pesoFinale}g · ${rec.pesoPanetto?rec.pesoPanetto+'g/pz · ':''}${Math.round(rec.numPorzioni*10)/10} pz</span>
         ${rec.pref!=='nessuno'?`<span class="tag blue">${rec.pref}</span>`:''}
       </div>

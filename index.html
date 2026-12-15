@@ -922,22 +922,17 @@ function aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati){
   const pf=bigaDati||poolishDati;
   const sub=document.getElementById('ftot-sub');
   if(sub)sub.innerHTML=voci.length>1||pf?elenco(farinaTot)+(pf?` · di cui ${Math.round(pf.farina)} g nel${bigaDati?'la biga':' poolish'}`:''):'';
-  // biga: si riempie prima con le farine più forti (W più alto); poolish: stessa proporzione della miscela
+  // biga e poolish: si riempiono prima con le farine più forti (W più alto), il resto va nel rinfresco
   const grammi=voci.map(([k,p])=>({k,g:farinaTot*p/tot}));
   const fmt=L=>L.filter(x=>Math.round(x.g)>0).map(x=>`<b>${Math.round(x.g)} g</b> ${FARINE[x.k].breve}`).join(' + ')||'—';
   [['biga',bigaDati],['poolish',poolishDati]].forEach(([n,dd])=>{
     const el=document.getElementById(n+'-farine');
     if(!el)return;
     if(!dd){el.innerHTML='';return;}
-    let pref,rinf;
-    if(n==='biga'){
-      let resta=dd.farina;
-      pref=[...grammi].sort((a,b)=>FARINE[b.k].w-FARINE[a.k].w).map(x=>{const q=Math.min(x.g,resta);resta-=q;return {k:x.k,g:q};});
-      rinf=grammi.map(x=>({k:x.k,g:x.g-(pref.find(y=>y.k===x.k)?.g||0)}));
-    } else {
-      pref=grammi.map(x=>({k:x.k,g:x.g*dd.farina/farinaTot}));rinf=grammi.map(x=>({k:x.k,g:x.g-x.g*dd.farina/farinaTot}));
-    }
-    el.innerHTML=`Nel${n==='biga'?'la biga':' poolish'}: ${fmt(pref)}${n==='biga'?' <span style="color:var(--text2)">(prima le farine più forti)</span>':''}<br><span style="color:var(--text2)">Nel rinfresco: ${fmt(rinf)}</span>`;
+    let resta=dd.farina;
+    const pref=[...grammi].sort((a,b)=>FARINE[b.k].w-FARINE[a.k].w).map(x=>{const q=Math.min(x.g,resta);resta-=q;return {k:x.k,g:q};});
+    const rinf=grammi.map(x=>({k:x.k,g:x.g-(pref.find(y=>y.k===x.k)?.g||0)}));
+    el.innerHTML=`Nel${n==='biga'?'la biga':' poolish'}: ${fmt(pref)} <span style="color:var(--text2)">(prima le farine più forti)</span><br><span style="color:var(--text2)">Nel rinfresco: ${fmt(rinf)}</span>`;
   });
 }
 function aggiornaCampiQuantita(){} // la farina totale si inserisce in cima: niente da ricavare

@@ -1169,6 +1169,7 @@ function renderRisultati(forza){
     if(lk(c))return;
     setVal('ris-'+c,r(teo[c]*k));
   });
+  baseFarina=null;ricordaFarina();
   document.querySelectorAll('.liev-tipo-label').forEach(e=>e.textContent=d.lievitoTipo.replace('Lievito ',''));
   if(d.bigaDati){
     const farR=cur('ris-farina')||0, acqR=cur('ris-acqua')||0;
@@ -1194,6 +1195,7 @@ function ricalcolaDA(campo,valore){
   const get=(id,fb)=>parseFloat(document.getElementById(id)?.value)||fb;
   const isBigaCampo=campo.startsWith('biga-');
   const isPoolishCampo=campo.startsWith('poolish-');
+  if(campo!=='farina')baseFarina=null;
   const campiPrincipali=['farina','acqua','sale','olio','zucchero','lievito','totale',...stato.extra.map(e=>e.id)];
   if(!isBigaCampo&&!isPoolishCampo){
     const altriBloccati=campiPrincipali.filter(c=>c!==campo).every(c=>{const e=document.getElementById('ris-'+c);return lockedRis[c]||!e||!!e.closest('.hidden');});
@@ -1264,6 +1266,17 @@ function ricalcolaDA(campo,valore){
     Object.keys(newX).forEach(k=>{if(!lockedRis[k])newX[k]=curX[k]*scala;});
     nuovaFarinaImpasto=newVals.farina;
   } else {
+    // cambiando la farina, sale, olio, zucchero e lievito la seguono in proporzione (sono % sulla farina totale);
+    // l'acqua la ricalcola più sotto l'idratazione; i campi con 🔒 restano fermi, gli extra hanno un peso fisso
+    if(campo==='farina'){
+      // al primo tasto fissa le quantità di partenza (il campo contiene già il valore nuovo: quello di prima è in data-prec)
+      // e calcola sempre da quelle, così scrivendo 9 → 90 → 900 gli arrotondamenti intermedi non si sommano
+      if(!baseFarina)baseFarina={far:parseFloat(document.getElementById('ris-farina').dataset.prec)||d.farinaImpasto,
+        sale:curSal,olio:curOli,zucchero:curZuc,lievito:curLiev};
+      const farPrima=baseFarina.far+curBigaFar+curPoolFar,farDopo=val+curBigaFar+curPoolFar;
+      const sc=farPrima>0?farDopo/farPrima:1;
+      ['sale','olio','zucchero','lievito'].forEach(c=>{if(!lockedRis[c])newVals[c]=baseFarina[c]*sc;});
+    }
     nuovaFarinaImpasto=newVals.farina;
     nuovoPesoFinale=newVals.farina+newVals.acqua+newVals.sale+newVals.olio+newVals.zucchero+newVals.lievito+sumX(newX)+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev;
   }
@@ -1304,8 +1317,13 @@ function ricalcolaDA(campo,valore){
   const pelDiv=document.getElementById('risultati-porzione');
   if(pelDiv){const pv=pelDiv.querySelector('.pval');if(pv)pv.textContent=r(pp2);}
   if(d.bigaDati)_aggiornaInfoIdratBiga(nuovaBigaAcq,nuovaAcqua,farTotaleC,idratImpostata2*100);
+  ricordaFarina();
   renderScheda();
 }
+// valore della farina Reale prima della prossima modifica (serve a riscalare sale, olio, zucchero e lievito)
+function ricordaFarina(){const e=document.getElementById('ris-farina');if(e&&document.activeElement!==e)e.dataset.prec=e.value;}
+let baseFarina=null; // quantità di partenza mentre si scrive la farina Reale
+document.addEventListener('focusout',e=>{if(e.target&&e.target.id==='ris-farina'){baseFarina=null;ricordaFarina();}});
 
 function aggiornaCampoSe(id,val,condizione){
   if(!condizione)return;

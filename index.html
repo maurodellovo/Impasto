@@ -235,7 +235,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
 
 <div class="header">
   <h1>🍕 Calcolatore Impasto</h1>
-  <p>Pizza · Focaccia · Pane · Biga · Poolish</p>
+  <p>Pizza · Focaccia · Pane · Biga · Poolish · Preimpasto</p>
 </div>
 
 <div class="tabs">
@@ -325,6 +325,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
       <div class="pref-btn selected" onclick="selPref('nessuno')" id="pref-nessuno">Nessuno</div>
       <div class="pref-btn" onclick="selPref('biga')" id="pref-biga">Biga</div>
       <div class="pref-btn" onclick="selPref('poolish')" id="pref-poolish">Poolish</div>
+      <div class="pref-btn" onclick="selPref('preimpasto')" id="pref-preimpasto">Preimpasto</div>
     </div>
     <div id="pref-biga-sec" class="hidden">
       <div class="info-box" style="font-size:12px;"><strong>Biga:</strong> prefermento asciutto. Tradizionale Giorilli: 44-50% di idratazione.</div>
@@ -406,6 +407,50 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
         <div class="riep-row single">
           <span class="rl">Maturazione</span>
           <span class="rs"><input type="number" class="riep-in" id="poolish-ore" value="14" min="8" max="24" step="1"><span class="ru">h</span><span class="lock-spacer"></span></span>
+        </div>
+      </div>
+    </div>
+    <div id="pref-preimpasto-sec" class="hidden">
+      <div class="info-box" style="font-size:12px;"><strong>Preimpasto:</strong> un pezzo di impasto completo (farina, acqua, sale e lievito) fatto maturare in frigo e poi unito al rinfresco.</div>
+      <div class="slider-row">
+        <label>% nell'impasto <span id="preimpasto-perc-val">20%</span></label>
+        <input type="range" id="preimpasto-perc" min="10" max="100" value="20" step="5" oninput="calcola()">
+      </div>
+      <div class="slider-row">
+        <label>Idratazione preimpasto <span id="preimpasto-idrat-val">60%</span></label>
+        <input type="range" id="preimpasto-idrat" min="50" max="80" value="60" step="1" oninput="calcola()">
+        <div class="liev-hint" id="preimpasto-idrat-reale"></div>
+      </div>
+      <div class="slider-row">
+        <label>Lievito su farina preimpasto <span id="preimpasto-liev-val">0.5%</span></label>
+        <input type="range" id="preimpasto-liev" min="0.1" max="1.5" value="0.5" step="0.1" oninput="calcola()">
+        <div class="liev-hint" id="preimpasto-liev-hint"></div>
+      </div>
+      <div class="riep">
+        <div class="riep-row single">
+          <span class="rl">Farina nel preimpasto <small>calcolata: farina totale × % nell'impasto</small></span>
+          <span class="rs"><input type="number" class="riep-in riep-main guidato" id="preimpasto-farina-in" value="200" readonly tabindex="-1"><span class="ru">g</span></span>
+        </div>
+        <div class="pref-farine" id="preimpasto-farine"></div>
+        <input type="hidden" id="ris-preimpasto-farina">
+        <div class="riep-row riep-head"><span>Voce</span><span>📐 Teorico</span><span>✅ Reale</span></div>
+        <div class="riep-row">
+          <span class="rl">Acqua</span>
+          <span class="rt"><span class="riep-calc" id="teo-pre-acq"></span><span class="ru">g</span></span>
+          <span class="rr rr-in"><input type="number" class="riep-in" id="ris-preimpasto-acqua" step="1" oninput="ricalcolaDA('preimpasto-acqua',this.value)"><button class="lock-btn" id="rlock-preimpasto-acqua" onclick="toggleLockRis('preimpasto-acqua')">🔓</button></span>
+        </div>
+        <div class="scheda-sep"></div>
+        <div class="riep-row single">
+          <span class="rl">🧂 Sale <small>stessa % dell'impasto, tolto dal rinfresco</small></span>
+          <span class="rs"><span class="riep-calc" id="teo-pre-sal"></span><span class="ru">g</span><span class="lock-spacer"></span></span>
+        </div>
+        <div class="riep-row single">
+          <span class="rl">Lievito <small class="liev-tipo-label"></small></span>
+          <span class="rs rr-in"><input type="number" class="riep-in" id="ris-preimpasto-lievito" step="0.1" oninput="ricalcolaDA('preimpasto-lievito',this.value)"><span class="ru">g</span><button class="lock-btn" id="rlock-preimpasto-lievito" onclick="toggleLockRis('preimpasto-lievito')">🔓</button></span>
+        </div>
+        <div class="riep-row single">
+          <span class="rl">Ore in frigo <small>a 4°C</small></span>
+          <span class="rs"><input type="number" class="riep-in" id="preimpasto-ore" value="24" min="4" max="96" step="1"><span class="ru">h</span><span class="lock-spacer"></span></span>
         </div>
       </div>
     </div>
@@ -807,10 +852,11 @@ function selLievito(tipo){
 
 function selPref(tipo){
   stato.pref=tipo;
-  ['nessuno','biga','poolish'].forEach(t=>document.getElementById('pref-'+t).classList.remove('selected'));
+  ['nessuno','biga','poolish','preimpasto'].forEach(t=>document.getElementById('pref-'+t).classList.remove('selected'));
   document.getElementById('pref-'+tipo).classList.add('selected');
   document.getElementById('pref-biga-sec').classList.toggle('hidden',tipo!=='biga');
   document.getElementById('pref-poolish-sec').classList.toggle('hidden',tipo!=='poolish');
+  document.getElementById('pref-preimpasto-sec').classList.toggle('hidden',tipo!=='preimpasto');
   calcola();
 }
 
@@ -840,7 +886,10 @@ function aggEtichettePref(){
   txt('poolish-perc-val',document.getElementById('poolish-perc').value+'%');
   txt('biga-liev-val',document.getElementById('biga-liev').value+'%');
   txt('poolish-liev-val',document.getElementById('poolish-liev').value+'%');
-  const guidato=stato.pref==='biga'||stato.pref==='poolish';
+  txt('preimpasto-perc-val',document.getElementById('preimpasto-perc').value+'%');
+  txt('preimpasto-idrat-val',document.getElementById('preimpasto-idrat').value+'%');
+  txt('preimpasto-liev-val',document.getElementById('preimpasto-liev').value+'%');
+  const guidato=stato.pref==='biga'||stato.pref==='poolish'||stato.pref==='preimpasto';
   const nota=document.getElementById('riep-nota');
   if(nota)nota.textContent=guidato
     ?'✏️ Teorico = obiettivo, Reale = quantità da pesare (modificabili, 🔒 per fissarle) · tutto parte dalla farina totale in cima; la farina del prefermento ne è una parte'
@@ -914,25 +963,26 @@ function scegliFisso(quale){
   calcola();
 }
 // grammi di ogni farina della miscela (e, con biga/poolish, quanto va nel prefermento e nel rinfresco)
-function aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati){
+function aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati,preDati){
   const voci=Object.entries(stato.farine).filter(([k,p])=>p>0&&FARINE[k]);
   Object.keys(FARINE).forEach(id=>{const e=document.getElementById('fgr-'+id);if(e){const p=stato.farine[id]||0;e.textContent=p>0?Math.round(farinaTot*p/100)+' g':'';}});
   const tot=voci.reduce((a,[,p])=>a+p,0)||100;
   const elenco=g=>voci.map(([k,p])=>`<b>${Math.round(g*p/tot)} g</b> ${FARINE[k].breve}`).join(' + ');
-  const pf=bigaDati||poolishDati;
+  const pf=bigaDati||poolishDati||preDati;
+  const nel=n=>n==='biga'?'Nella biga':n==='poolish'?'Nel poolish':'Nel preimpasto';
   const sub=document.getElementById('ftot-sub');
-  if(sub)sub.innerHTML=voci.length>1||pf?elenco(farinaTot)+(pf?` · di cui ${Math.round(pf.farina)} g nel${bigaDati?'la biga':' poolish'}`:''):'';
+  if(sub)sub.innerHTML=voci.length>1||pf?elenco(farinaTot)+(pf?` · di cui ${Math.round(pf.farina)} g ${nel(bigaDati?'biga':poolishDati?'poolish':'preimpasto').toLowerCase()}`:''):'';
   // biga e poolish: si riempiono prima con le farine più forti (W più alto), il resto va nel rinfresco
   const grammi=voci.map(([k,p])=>({k,g:farinaTot*p/tot}));
   const fmt=L=>L.filter(x=>Math.round(x.g)>0).map(x=>`<b>${Math.round(x.g)} g</b> ${FARINE[x.k].breve}`).join(' + ')||'—';
-  [['biga',bigaDati],['poolish',poolishDati]].forEach(([n,dd])=>{
+  [['biga',bigaDati],['poolish',poolishDati],['preimpasto',preDati]].forEach(([n,dd])=>{
     const el=document.getElementById(n+'-farine');
     if(!el)return;
     if(!dd){el.innerHTML='';return;}
     let resta=dd.farina;
     const pref=[...grammi].sort((a,b)=>FARINE[b.k].w-FARINE[a.k].w).map(x=>{const q=Math.min(x.g,resta);resta-=q;return {k:x.k,g:q};});
     const rinf=grammi.map(x=>({k:x.k,g:x.g-(pref.find(y=>y.k===x.k)?.g||0)}));
-    el.innerHTML=`Nel${n==='biga'?'la biga':' poolish'}: ${fmt(pref)} <span style="color:var(--text2)">(prima le farine più forti)</span><br><span style="color:var(--text2)">Nel rinfresco: ${fmt(rinf)}</span>`;
+    el.innerHTML=`${nel(n)}: ${fmt(pref)} <span style="color:var(--text2)">(prima le farine più forti)</span><br><span style="color:var(--text2)">Nel rinfresco: ${fmt(rinf)}</span>`;
   });
 }
 function aggiornaCampiQuantita(){} // la farina totale si inserisce in cima: niente da ricavare
@@ -958,7 +1008,7 @@ function calcola(){
   const extraTot=extraTotG(),extraAcq=extraAcqG();
   // la farina totale (in cima) guida tutto l'impasto
   let farinaTot=Math.max(1,parseFloat(document.getElementById('farina-tot-in').value)||600);
-  if(pref==='biga'||pref==='poolish'){
+  if(pref==='biga'||pref==='poolish'||pref==='preimpasto'){
     const perc=(parseFloat(document.getElementById(pref+'-perc').value)||30)/100;
     document.getElementById(pref+'-farina-in').value=Math.round(farinaTot*perc);
   }
@@ -971,7 +1021,7 @@ function calcola(){
   if(lievito==='fresco'){const f=Math.max(0.001,Math.min(0.03,0.5/(ore*Math.max(1,temp-12))));lievitoG=Math.max(0.5,Math.min(15,farinaTot*f));}
   else if(lievito==='secco'){const f=Math.max(0.0003,Math.min(0.01,0.17/(ore*Math.max(1,temp-12))));lievitoG=Math.max(0.2,Math.min(5,farinaTot*f));}
   else{const pm=parseFloat(document.getElementById('perc-madre').value)/100;lievitoG=farinaTot*pm;acquaTot-=lievitoG*0.5;}
-  let bigaDati=null,poolishDati=null;
+  let bigaDati=null,poolishDati=null,preDati=null;
   let farinaImpasto=farinaTot,acquaImpasto=acquaTot,lievitoImpasto=lievitoG;
   if(pref==='biga'){
     const bp=parseFloat(document.getElementById('biga-perc').value)/100;
@@ -991,12 +1041,22 @@ function calcola(){
     farinaImpasto=farinaTot-pf;acquaImpasto=acquaTot-pa;
     if(acquaImpasto<0)acquaImpasto=0;
     lievitoImpasto=Math.max(0,lievitoG-pl);
+  } else if(pref==='preimpasto'){
+    // preimpasto: impasto completo (farina, acqua, sale, lievito); il suo sale si toglie dal rinfresco
+    const qp=parseFloat(document.getElementById('preimpasto-perc').value)/100;
+    const qi=parseFloat(document.getElementById('preimpasto-idrat').value)/100;
+    const qf=farinaTot*qp,qa=qf*qi;
+    const ql=lievitoPref('preimpasto',qf,lievito);
+    preDati={farina:qf,acqua:qa,lievito:ql,sale:qf*sale,idrat:qi*100};
+    farinaImpasto=farinaTot-qf;acquaImpasto=Math.max(0,acquaTot-qa);
+    lievitoImpasto=Math.max(0,lievitoG-ql);
   }
   // il peso totale comprende anche il lievito: senza prefermento si riscala tutto per centrare panetto × n° panetti,
   // con il prefermento il totale è la somma degli ingredienti (lo decide la sua farina)
   const sommaIngr=farinaImpasto+acquaImpasto+saleTot+olioTot+zuccheroTot+lievitoImpasto+extraG.reduce((a,b)=>a+b,0)
     +(bigaDati?bigaDati.farina+bigaDati.acqua+bigaDati.lievito:0)
-    +(poolishDati?poolishDati.farina+poolishDati.acqua+poolishDati.lievito:0);
+    +(poolishDati?poolishDati.farina+poolishDati.acqua+poolishDati.lievito:0)
+    +(preDati?preDati.farina+preDati.acqua+preDati.lievito:0);
   // peso totale = somma degli ingredienti; panetto o n° panetti (quello fisso 🔒) decide l'altro
   pesoFinale=sommaIngr;
   {
@@ -1012,11 +1072,11 @@ function calcola(){
     document.getElementById('peso-finale').value=Math.round(pesoFinale);
     document.getElementById('peso-farina-input').value=Math.round(farinaTot);
   }
-  aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati);
+  aggiornaGrammiFarine(farinaTot,bigaDati,poolishDati,preDati);
   stato.risultati={pesoFinale,numPorzioni,idrat,farinaTot,acquaTot,saleTot,olioTot,zuccheroTot,lievitoG,
     extra:stato.extra.map((e,i)=>({id:e.id,nome:e.nome,g:extraG[i],acq:acquaExtra(e),frac:e.fisso?e.frac:(pesoExtra(e)>0?acquaExtra(e)/pesoExtra(e):0),fisso:!!e.fisso})),
     lievitoTipo:lievito==='fresco'?'Lievito fresco':lievito==='secco'?'Lievito secco':'Lievito madre',
-    farina,lievito,imp,farinaImpasto,acquaImpasto,lievitoImpasto,bigaDati,poolishDati,temp,ore,pref};
+    farina,lievito,imp,farinaImpasto,acquaImpasto,lievitoImpasto,bigaDati,poolishDati,preDati,temp,ore,pref};
   percRicetta={
     percFarina:farinaImpasto/pesoFinale,percAcqua:acquaImpasto/pesoFinale,percSale:saleTot/pesoFinale,
     percOlio:olioTot/pesoFinale,percZucchero:zuccheroTot/pesoFinale,percLievito:lievitoImpasto/pesoFinale,
@@ -1056,12 +1116,16 @@ function renderScheda(){
   const risPoolFar=gv('ris-poolish-farina',d.poolishDati?.farina||0);
   const risPoolAcq=gv('ris-poolish-acqua',d.poolishDati?.acqua||0);
   const risPoolLiev=gv('ris-poolish-lievito',d.poolishDati?.lievito||0);
+  const risPreFar=gv('ris-preimpasto-farina',d.preDati?.farina||0);
+  const risPreAcq=gv('ris-preimpasto-acqua',d.preDati?.acqua||0);
+  const risPreLiev=gv('ris-preimpasto-lievito',d.preDati?.lievito||0);
+  const risPreSal=d.preDati&&d.preDati.farina>0?d.preDati.sale*risPreFar/d.preDati.farina:0;
   // peso totale reale = somma delle quantità reali (rinfresco + prefermento)
   const risExtra=(d.extra||[]).reduce((a,e)=>a+gv('ris-'+e.id,e.g),0);
-  const risTot=risFar+risAcq+risSal+risOli+risZuc+risLiev+risBigaFar+risBigaAcq+risBigaLiev+risPoolFar+risPoolAcq+risPoolLiev+risExtra;
-  const risFarTot=risFar+risBigaFar+risPoolFar;
+  const risTot=risFar+risAcq+risSal+risOli+risZuc+risLiev+risBigaFar+risBigaAcq+risBigaLiev+risPoolFar+risPoolAcq+risPoolLiev+risPreFar+risPreAcq+risPreLiev+risPreSal+risExtra;
+  const risFarTot=risFar+risBigaFar+risPoolFar+risPreFar;
   const risExtraAcq=(d.extra||[]).reduce((a,e)=>a+gv('ris-'+e.id,e.g)*(e.frac||0),0);
-  const risAcqTot=risAcq+risBigaAcq+risPoolAcq+risExtraAcq+acquaMadre(risLiev+risBigaLiev+risPoolLiev,d.lievito); // idratazione = acqua aggiunta + acqua contenuta negli extra e nel lievito madre
+  const risAcqTot=risAcq+risBigaAcq+risPoolAcq+risPreAcq+risExtraAcq+acquaMadre(risLiev+risBigaLiev+risPoolLiev+risPreLiev,d.lievito); // idratazione = acqua aggiunta + acqua contenuta negli extra e nel lievito madre
   const teoFarTot=d.farinaTot;
   const teoIdrat=d.idrat*100;
   const teoSale=teoFarTot>0?d.saleTot/teoFarTot*100:0;
@@ -1069,7 +1133,7 @@ function renderScheda(){
   const teoZucc=teoFarTot>0?d.zuccheroTot/teoFarTot*100:0;
   const teoPanPeso=d.numPorzioni>0?d.pesoFinale/d.numPorzioni:0;
   const risIdrat=risFarTot>0?risAcqTot/risFarTot*100:0;
-  const risSalP=risFarTot>0?risSal/risFarTot*100:0;
+  const risSalP=risFarTot>0?(risSal+risPreSal)/risFarTot*100:0;
   const risOliP=risFarTot>0?risOli/risFarTot*100:0;
   const risZucP=risFarTot>0?risZuc/risFarTot*100:0;
   const risPanPesoCalc=risPan>0?risTot/risPan:risPanPeso;
@@ -1086,7 +1150,7 @@ function renderScheda(){
   // Riepilogo: la colonna Teorico sono i campi fissi nella pagina, qui si aggiornano solo i valori calcolati
   const set=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html;};
   const pc=v=>Math.round(v*10)/10;
-  set('riep-title',`⚖️ Riepilogo${d.bigaDati||d.poolishDati?' <span style="font-size:12px;color:var(--text2);font-weight:400">(rinfresco)</span>':''}`);
+  set('riep-title',`⚖️ Riepilogo${d.bigaDati||d.poolishDati||d.preDati?' <span style="font-size:12px;color:var(--text2);font-weight:400">(rinfresco)</span>':''}`);
   set('teo-sale-g',`${r(d.saleTot)}g`);
   set('teo-olio-g',`${r(d.olioTot)}g`);
   set('teo-zuc-g',`${r(d.zuccheroTot)}g`);
@@ -1127,6 +1191,13 @@ function renderScheda(){
     const poolRisIdrat=risPoolFar>0?risPoolAcq/risPoolFar*100:0;
     set('poolish-idrat-reale',Math.abs(poolRisIdrat-100)>=0.05?`Idratazione poolish: impostata 100% → reale <strong>${pc(poolRisIdrat)}%</strong> (dall'acqua inserita)`:'Idratazione poolish 100%');
   }
+  if(d.preDati){
+    set('teo-pre-acq',r(d.preDati.acqua));
+    set('teo-pre-sal',r(risPreSal));
+    const preRisIdrat=risPreFar>0?risPreAcq/risPreFar*100:0;
+    set('preimpasto-idrat-val',`${pc(preRisIdrat)}%`);
+    set('preimpasto-idrat-reale',Math.abs(preRisIdrat-d.preDati.idrat)>=0.05?`Impostata ${pc(d.preDati.idrat)}% → reale <strong>${pc(preRisIdrat)}%</strong> (dall'acqua inserita)`:'');
+  }
 }
 
 // ── RISULTATI EDITABILI ──
@@ -1153,9 +1224,10 @@ function renderRisultati(forza){
   };
   const bigaR=prefCampi('biga',d.bigaDati);
   const poolR=prefCampi('poolish',d.poolishDati);
+  const preR=prefCampi('preimpasto',d.preDati);
   // acqua/lievito del rinfresco compensano l'eventuale differenza dei campi bloccati nel prefermento
-  const prefDelta=(campo)=>(d.bigaDati?d.bigaDati[campo]-bigaR[campo]:0)+(d.poolishDati?d.poolishDati[campo]-poolR[campo]:0);
-  const teo={farina:d.farinaImpasto,acqua:Math.max(0,d.acquaImpasto+prefDelta('acqua')),sale:d.saleTot,
+  const prefDelta=(campo)=>(d.bigaDati?d.bigaDati[campo]-bigaR[campo]:0)+(d.poolishDati?d.poolishDati[campo]-poolR[campo]:0)+(d.preDati?d.preDati[campo]-preR[campo]:0);
+  const teo={farina:d.farinaImpasto,acqua:Math.max(0,d.acquaImpasto+prefDelta('acqua')),sale:Math.max(0,d.saleTot-(d.preDati?.sale||0)),
     olio:imp.haOlio?d.olioTot:0,zucchero:imp.haZucchero?d.zuccheroTot:0,lievito:Math.max(0,d.lievitoImpasto+prefDelta('lievito'))};
   (d.extra||[]).forEach(e=>{teo[e.id]=e.g;});
   const usato=c=>(c!=='olio'||imp.haOlio)&&(c!=='zucchero'||imp.haZucchero);
@@ -1174,7 +1246,8 @@ function renderRisultati(forza){
   if(d.bigaDati){
     const farR=cur('ris-farina')||0, acqR=cur('ris-acqua')||0;
     _aggiornaInfoIdratBiga(bigaR.acqua,acqR,farR+bigaR.farina,d.idrat*100);
-  }  const rinf=d.bigaDati||d.poolishDati?'rinfresco':'';
+  }
+  const rinf=d.bigaDati||d.poolishDati||d.preDati?'rinfresco':'';
   document.querySelectorAll('.rinf-label').forEach(e=>e.textContent=rinf);
   document.querySelectorAll('.liev-riep-label').forEach(e=>e.textContent=d.lievitoTipo.replace('Lievito ','')+(rinf?' · '+rinf:''));
   const pp=d.pesoFinale/d.numPorzioni;
@@ -1195,9 +1268,10 @@ function ricalcolaDA(campo,valore){
   const get=(id,fb)=>parseFloat(document.getElementById(id)?.value)||fb;
   const isBigaCampo=campo.startsWith('biga-');
   const isPoolishCampo=campo.startsWith('poolish-');
+  const isPreCampo=campo.startsWith('preimpasto-');
   if(campo!=='farina')baseFarina=null;
   const campiPrincipali=['farina','acqua','sale','olio','zucchero','lievito','totale',...stato.extra.map(e=>e.id)];
-  if(!isBigaCampo&&!isPoolishCampo){
+  if(!isBigaCampo&&!isPoolishCampo&&!isPreCampo){
     const altriBloccati=campiPrincipali.filter(c=>c!==campo).every(c=>{const e=document.getElementById('ris-'+c);return lockedRis[c]||!e||!!e.closest('.hidden');});
     if(altriBloccati){const el=document.getElementById('ris-'+campo);if(el)el.value=val;renderScheda();return;}
   }
@@ -1234,6 +1308,19 @@ function ricalcolaDA(campo,valore){
     aggiornaCampoSe('ris-acqua',r(nuovaAcquaRinfresco),true);
     renderScheda();return;
   }
+  if(isPreCampo&&d.preDati){
+    const preFar=get('ris-preimpasto-farina',d.preDati.farina);
+    const preAcq=campo==='preimpasto-acqua'?val:get('ris-preimpasto-acqua',d.preDati.acqua);
+    const preLiev=campo==='preimpasto-lievito'?val:get('ris-preimpasto-lievito',d.preDati.lievito);
+    const farTotale=get('ris-farina',d.farinaImpasto)+preFar;
+    const idratImpostata=parseFloat(document.getElementById('idratazione').value)/100;
+    let nuovaAcquaRinfresco=farTotale*idratImpostata-preAcq-acquaExtraReale()-acquaMadre(preLiev+get('ris-lievito',d.lievitoImpasto));
+    if(nuovaAcquaRinfresco<0)nuovaAcquaRinfresco=0;
+    aggiornaCampoSe('ris-preimpasto-acqua',r(preAcq),campo!=='preimpasto-acqua');
+    aggiornaCampoSe('ris-preimpasto-lievito',r(preLiev),campo!=='preimpasto-lievito');
+    aggiornaCampoSe('ris-acqua',r(nuovaAcquaRinfresco),true);
+    renderScheda();return;
+  }
   const curFar=get('ris-farina',d.farinaImpasto);
   const curAcq=get('ris-acqua',d.acquaImpasto);
   const curSal=get('ris-sale',d.saleTot);
@@ -1246,6 +1333,10 @@ function ricalcolaDA(campo,valore){
   const curPoolFar=get('ris-poolish-farina',d.poolishDati?.farina||0);
   const curPoolAcq=get('ris-poolish-acqua',d.poolishDati?.acqua||0);
   const curPoolLiev=get('ris-poolish-lievito',d.poolishDati?.lievito||0);
+  const curPreFar=get('ris-preimpasto-farina',d.preDati?.farina||0);
+  const curPreAcq=get('ris-preimpasto-acqua',d.preDati?.acqua||0);
+  const curPreLiev=get('ris-preimpasto-lievito',d.preDati?.lievito||0);
+  const curPreSal=d.preDati?.sale||0;
   const curX={};(d.extra||[]).forEach(e=>{curX[e.id]=get('ris-'+e.id,e.g);});
   const sumX=o=>Object.values(o).reduce((a,b)=>a+b,0);
   const fracX={};(d.extra||[]).forEach(e=>{fracX[e.id]=e.frac||0;});
@@ -1255,7 +1346,7 @@ function ricalcolaDA(campo,valore){
   let nuovoPesoFinale,nuovaFarinaImpasto;
   if(campo==='totale'){
     nuovoPesoFinale=val;
-    const totAttuale=curFar+curAcq+curSal+curOli+curZuc+curLiev+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+sumX(curX);
+    const totAttuale=curFar+curAcq+curSal+curOli+curZuc+curLiev+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+curPreFar+curPreAcq+curPreLiev+curPreSal+sumX(curX);
     const scala=totAttuale>0?val/totAttuale:1;
     if(!lockedRis['farina'])newVals.farina=curFar*scala;
     if(!lockedRis['acqua'])newVals.acqua=curAcq*scala;
@@ -1273,24 +1364,27 @@ function ricalcolaDA(campo,valore){
       // e calcola sempre da quelle, così scrivendo 9 → 90 → 900 gli arrotondamenti intermedi non si sommano
       if(!baseFarina)baseFarina={far:parseFloat(document.getElementById('ris-farina').dataset.prec)||d.farinaImpasto,
         sale:curSal,olio:curOli,zucchero:curZuc,lievito:curLiev};
-      const farPrima=baseFarina.far+curBigaFar+curPoolFar,farDopo=val+curBigaFar+curPoolFar;
+      const farPrima=baseFarina.far+curBigaFar+curPoolFar+curPreFar,farDopo=val+curBigaFar+curPoolFar+curPreFar;
       const sc=farPrima>0?farDopo/farPrima:1;
       ['sale','olio','zucchero','lievito'].forEach(c=>{if(!lockedRis[c])newVals[c]=baseFarina[c]*sc;});
     }
     nuovaFarinaImpasto=newVals.farina;
-    nuovoPesoFinale=newVals.farina+newVals.acqua+newVals.sale+newVals.olio+newVals.zucchero+newVals.lievito+sumX(newX)+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev;
+    nuovoPesoFinale=newVals.farina+newVals.acqua+newVals.sale+newVals.olio+newVals.zucchero+newVals.lievito+sumX(newX)+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+curPreFar+curPreAcq+curPreLiev+curPreSal;
   }
   let nuovaBigaFar=curBigaFar,nuovaBigaAcq=curBigaAcq,nuovaBigaLiev=curBigaLiev;
   let nuovaPoolFar=curPoolFar,nuovaPoolAcq=curPoolAcq,nuovaPoolLiev=curPoolLiev;
-  if(campo==='totale'&&d.bigaDati){
-    const totA2=curFar+curAcq+curSal+curOli+curZuc+curLiev+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+sumX(curX);
+  let nuovaPreFar=curPreFar,nuovaPreAcq=curPreAcq,nuovaPreLiev=curPreLiev;
+  if(campo==='totale'&&(d.bigaDati||d.poolishDati||d.preDati)){
+    const totA2=curFar+curAcq+curSal+curOli+curZuc+curLiev+curBigaFar+curBigaAcq+curBigaLiev+curPoolFar+curPoolAcq+curPoolLiev+curPreFar+curPreAcq+curPreLiev+curPreSal+sumX(curX);
     const sc2=totA2>0?val/totA2:1;
     if(!lockedRis['biga-acqua'])nuovaBigaAcq=curBigaAcq*sc2;
     if(!lockedRis['biga-lievito'])nuovaBigaLiev=curBigaLiev*sc2;
     if(!lockedRis['poolish-acqua'])nuovaPoolAcq=curPoolAcq*sc2;
     if(!lockedRis['poolish-lievito'])nuovaPoolLiev=curPoolLiev*sc2;
+    if(!lockedRis['preimpasto-acqua'])nuovaPreAcq=curPreAcq*sc2;
+    if(!lockedRis['preimpasto-lievito'])nuovaPreLiev=curPreLiev*sc2;
   }
-  const farTotaleIdrat=nuovaFarinaImpasto+nuovaBigaFar+nuovaPoolFar;
+  const farTotaleIdrat=nuovaFarinaImpasto+nuovaBigaFar+nuovaPoolFar+nuovaPreFar;
   const idratImpostata2=parseFloat(document.getElementById('idratazione').value)/100;
   // l'acqua segue l'idratazione reale attuale degli ingredienti (il Teorico resta l'obiettivo e non viene toccato)
   const acquaTotale2=farTotaleIdrat*(idratReale??idratImpostata2);
@@ -1298,11 +1392,11 @@ function ricalcolaDA(campo,valore){
   if(campo==='acqua'){
     nuovaAcqua=val;
   } else {
-    nuovaAcqua=acquaTotale2-nuovaBigaAcq-nuovaPoolAcq-acqX(newX)-acquaMadre(newVals.lievito+nuovaBigaLiev+nuovaPoolLiev);
+    nuovaAcqua=acquaTotale2-nuovaBigaAcq-nuovaPoolAcq-nuovaPreAcq-acqX(newX)-acquaMadre(newVals.lievito+nuovaBigaLiev+nuovaPoolLiev+nuovaPreLiev);
     if(nuovaAcqua<0)nuovaAcqua=0;
   }
-  const farTotaleC=newVals.farina+nuovaBigaFar+nuovaPoolFar;
-  if(farTotaleC>0)idratReale=(nuovaAcqua+nuovaBigaAcq+nuovaPoolAcq+acqX(newX)+acquaMadre(newVals.lievito+nuovaBigaLiev+nuovaPoolLiev))/farTotaleC;
+  const farTotaleC=newVals.farina+nuovaBigaFar+nuovaPoolFar+nuovaPreFar;
+  if(farTotaleC>0)idratReale=(nuovaAcqua+nuovaBigaAcq+nuovaPoolAcq+nuovaPreAcq+acqX(newX)+acquaMadre(newVals.lievito+nuovaBigaLiev+nuovaPoolLiev+nuovaPreLiev))/farTotaleC;
   aggiornaCampoSe('ris-farina',r(newVals.farina),campo!=='farina');
   aggiornaCampoSe('ris-acqua',r(nuovaAcqua),campo!=='acqua');
   aggiornaCampoSe('ris-sale',r(newVals.sale),campo!=='sale');
@@ -1312,6 +1406,7 @@ function ricalcolaDA(campo,valore){
   Object.keys(newX).forEach(k=>aggiornaCampoSe('ris-'+k,r(newX[k]),campo!==k));
   aggiornaCampoSe('ris-totale',r(nuovoPesoFinale),campo!=='totale');
   if(d.bigaDati){aggiornaCampoSe('ris-biga-farina',r(nuovaBigaFar),true);aggiornaCampoSe('ris-biga-acqua',r(nuovaBigaAcq),true);aggiornaCampoSe('ris-biga-lievito',r(nuovaBigaLiev),true);}
+  if(d.preDati){aggiornaCampoSe('ris-preimpasto-acqua',r(nuovaPreAcq),true);aggiornaCampoSe('ris-preimpasto-lievito',r(nuovaPreLiev),true);}
   if(d.poolishDati){aggiornaCampoSe('ris-poolish-farina',r(nuovaPoolFar),true);aggiornaCampoSe('ris-poolish-acqua',r(nuovaPoolAcq),true);aggiornaCampoSe('ris-poolish-lievito',r(nuovaPoolLiev),true);}
   const pp2=nuovoPesoFinale/p.numPorzioni;
   const pelDiv=document.getElementById('risultati-porzione');
@@ -1387,6 +1482,15 @@ function renderProcedura(){
       <div class="step"><div class="step-num">4</div><div>Fai maturare ${ore}h a 18°C (o frigo).</div></div>
       <div class="step"><div class="step-num">5</div><div>La biga è pronta quando è raddoppiata con bollicine e odore acido/alcolico.</div></div>
     </div>`;
+  } else if(d.preDati){
+    const oreP=document.getElementById('preimpasto-ore').value;
+    const qa=g('ris-preimpasto-acqua',d.preDati.acqua),ql=g('ris-preimpasto-lievito',d.preDati.lievito);
+    html+=`<div class="procedura" style="border-color:var(--blue)"><h4>🫧 Preimpasto — ${oreP}h in frigo</h4>
+      <div class="step"><div class="step-num">1</div><div>Sciogli ${r(ql)}g di ${d.lievitoTipo.toLowerCase()} in ${r(qa)}g di acqua fredda.</div></div>
+      <div class="step"><div class="step-num">2</div><div>Aggiungi ${r(d.preDati.farina)}g di farina e impasta; a impasto quasi formato aggiungi ${r(d.preDati.sale)}g di sale.</div></div>
+      <div class="step"><div class="step-num">3</div><div>Impasta fino a che è liscio, mettilo in un contenitore chiuso e lascialo 1h a temperatura ambiente.</div></div>
+      <div class="step"><div class="step-num">4</div><div>In frigo (4°C) per ${oreP}h. Toglilo 1-2h prima di usarlo e uniscilo al rinfresco a pezzi.</div></div>
+    </div>`;
   } else if(d.poolishDati){
     html+=`<div class="procedura" style="border-color:var(--blue)"><h4>🫧 Poolish — ${document.getElementById('poolish-ore').value}h prima</h4>
       <div class="step"><div class="step-num">1</div><div>Sciogliere ${r(d.poolishDati.lievito)}g di ${d.lievitoTipo} in ${r(d.poolishDati.acqua)}g di acqua a temperatura ambiente.</div></div>
@@ -1395,16 +1499,16 @@ function renderProcedura(){
     </div>`;
   }
   const proc={
-    napoletana:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.8)}g di acqua a 18-20°C.`,`Versa la farina (${r(d.farinaImpasto)}g) e aggiungi l'acqua gradualmente.`,`Aggiungi il sale (${r(d.saleTot)}g) quando l'impasto è quasi formato.${d.bigaDati?' Aggiungi la biga spezzettata.':d.poolishDati?' Aggiungi il poolish.':''}`,`Impasta 15-20 min fino a un impasto liscio ed elastico.`,d.lievito==='madre'?`Puntata a t.a. 2-3h poi in frigo 12-24h.`:`Puntata: ${Math.round(d.ore*0.6)}h a ${d.temp}°C coperto.`,`Staglio: dividi in panetti da ${r(d.pesoFinale/d.numPorzioni)}g e pirlali a sfera.`,`Appretto: ${Math.round(d.ore*0.4)}h in cassette coperte.`,`Stendi a mano e cuoci: forno a legna 430-480°C (60-90 sec) o forno elettrico 250-300°C (5-8 min).`],
-    teglia:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.8)}g di acqua fredda (10°C).`,`Mescola farina (${r(d.farinaImpasto)}g) e acqua. Aggiungi sale (${r(d.saleTot)}g).${d.bigaDati?' Aggiungi la biga.':d.poolishDati?' Aggiungi il poolish.':''}`,`Incorpora l'olio (${r(d.olioTot)}g) con pieghe.${d.zuccheroTot>0?' Aggiungi il malto ('+r(d.zuccheroTot)+'g).':''}`,`Fai serie di pieghe ogni 30 min per 2-3h.`,`Puntata in frigo 18-24h.`,`Estrai 2-3h prima. Versa in teglia oliata e stendi con dita unte.`,`Secondo riposo 1-2h in teglia.`,`Cuoci 220-250°C: 8 min sul fondo, poi 5-7 min in alto.`],
-    focaccia:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto)}g di acqua tiepida (25°C).`,`Impasta farina (${r(d.farinaImpasto)}g), acqua con lievito e sale (${r(d.saleTot)}g) per 10 min.`,`Aggiungi metà olio (${r(d.olioTot*0.5)}g) con pieghe.`,`Puntata 1h a t.a. poi in teglia oliata.`,`Schiaccia con le dita formando i "buchi". Lascia lievitare 30-60 min.`,`Prepara salamoia: ${r(d.olioTot*0.3)}g olio + stessa quantità acqua + sale. Versa sulla focaccia.`,`Condisci e cuoci 200-220°C per 20-25 min.`],
-    cafone:[d.lievito==='madre'?`Rinfresca il LM 4-6h prima. Usa ${r(d.lievitoImpasto)}g al raddoppio.`:`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.7)}g di acqua a 25°C.`,`Impasta farina (${r(d.farinaImpasto)}g) + acqua per 5 min. Aggiungi sale (${r(d.saleTot)}g) e impasta altri 15 min.`,d.bigaDati?`Aggiungi la biga spezzettata.`:d.poolishDati?`Aggiungi il poolish.`:`Continua a impastare fino a un impasto liscio.`,`Puntata: 2-3h a t.a. con pieghe ogni 45 min.`,`Forma il pane e pirlalo energicamente.`,`Appretto: 1-2h a t.a. o tutta la notte in frigo in cestino infarinato.`,`Scalda forno a 250°C. Incidi il pane e inforna con vapore: 15 min a 250°C, poi 25 min a 220°C.`]
+    napoletana:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.8)}g di acqua a 18-20°C.`,`Versa la farina (${r(d.farinaImpasto)}g) e aggiungi l'acqua gradualmente.`,`Aggiungi il sale (${r(d.saleTot-(d.preDati?.sale||0))}g) quando l'impasto è quasi formato.${d.bigaDati?' Aggiungi la biga spezzettata.':d.poolishDati?' Aggiungi il poolish.':d.preDati?' Aggiungi il preimpasto a pezzi.':''}`,`Impasta 15-20 min fino a un impasto liscio ed elastico.`,d.lievito==='madre'?`Puntata a t.a. 2-3h poi in frigo 12-24h.`:`Puntata: ${Math.round(d.ore*0.6)}h a ${d.temp}°C coperto.`,`Staglio: dividi in panetti da ${r(d.pesoFinale/d.numPorzioni)}g e pirlali a sfera.`,`Appretto: ${Math.round(d.ore*0.4)}h in cassette coperte.`,`Stendi a mano e cuoci: forno a legna 430-480°C (60-90 sec) o forno elettrico 250-300°C (5-8 min).`],
+    teglia:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.8)}g di acqua fredda (10°C).`,`Mescola farina (${r(d.farinaImpasto)}g) e acqua. Aggiungi sale (${r(d.saleTot-(d.preDati?.sale||0))}g).${d.bigaDati?' Aggiungi la biga.':d.poolishDati?' Aggiungi il poolish.':d.preDati?' Aggiungi il preimpasto a pezzi.':''}`,`Incorpora l'olio (${r(d.olioTot)}g) con pieghe.${d.zuccheroTot>0?' Aggiungi il malto ('+r(d.zuccheroTot)+'g).':''}`,`Fai serie di pieghe ogni 30 min per 2-3h.`,`Puntata in frigo 18-24h.`,`Estrai 2-3h prima. Versa in teglia oliata e stendi con dita unte.`,`Secondo riposo 1-2h in teglia.`,`Cuoci 220-250°C: 8 min sul fondo, poi 5-7 min in alto.`],
+    focaccia:[`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto)}g di acqua tiepida (25°C).`,`Impasta farina (${r(d.farinaImpasto)}g), acqua con lievito e sale (${r(d.saleTot-(d.preDati?.sale||0))}g) per 10 min.`,`Aggiungi metà olio (${r(d.olioTot*0.5)}g) con pieghe.`,`Puntata 1h a t.a. poi in teglia oliata.`,`Schiaccia con le dita formando i "buchi". Lascia lievitare 30-60 min.`,`Prepara salamoia: ${r(d.olioTot*0.3)}g olio + stessa quantità acqua + sale. Versa sulla focaccia.`,`Condisci e cuoci 200-220°C per 20-25 min.`],
+    cafone:[d.lievito==='madre'?`Rinfresca il LM 4-6h prima. Usa ${r(d.lievitoImpasto)}g al raddoppio.`:`Sciogli ${r(d.lievitoImpasto)}g di ${d.lievitoTipo} in ${r(d.acquaImpasto*0.7)}g di acqua a 25°C.`,`Impasta farina (${r(d.farinaImpasto)}g) + acqua per 5 min. Aggiungi sale (${r(d.saleTot-(d.preDati?.sale||0))}g) e impasta altri 15 min.`,d.bigaDati?`Aggiungi la biga spezzettata.`:d.poolishDati?`Aggiungi il poolish.`:d.preDati?`Aggiungi il preimpasto a pezzi.`:`Continua a impastare fino a un impasto liscio.`,`Puntata: 2-3h a t.a. con pieghe ogni 45 min.`,`Forma il pane e pirlalo energicamente.`,`Appretto: 1-2h a t.a. o tutta la notte in frigo in cestino infarinato.`,`Scalda forno a 250°C. Incidi il pane e inforna con vapore: 15 min a 250°C, poi 25 min a 220°C.`]
   };
   if(tipo==='altro'){
     const extraTxt=(d.extra||[]).filter(e=>e.nome||e.g>0).map(e=>`${escAttr(e.nome||'Ingrediente')} ${r(g('ris-'+e.id,e.g))}g`).join(', ');
     proc.altro=[
       `Sciogli ${r(R.lievito)}g di ${d.lievitoTipo.toLowerCase()} in ${r(R.acqua*0.8)}g di acqua.`,
-      `Versa la farina (${r(R.farina)}g) e aggiungi l'acqua gradualmente.${d.bigaDati?' Aggiungi la biga spezzettata.':d.poolishDati?' Aggiungi il poolish.':''}`,
+      `Versa la farina (${r(R.farina)}g) e aggiungi l'acqua gradualmente.${d.bigaDati?' Aggiungi la biga spezzettata.':d.poolishDati?' Aggiungi il poolish.':d.preDati?' Aggiungi il preimpasto a pezzi.':''}`,
       `Aggiungi il sale (${r(R.sale)}g)${R.olio>0?`, l'olio (${r(R.olio)}g)`:''}${R.zucchero>0?` e lo zucchero/malto (${r(R.zucchero)}g)`:''}.`,
       extraTxt?`Aggiungi gli altri ingredienti: ${extraTxt}.`:'',
       `Impasta fino a un impasto liscio ed elastico.`,
@@ -1460,9 +1564,9 @@ function renderProcedura(){
 function idratDaRisultati(ris,lievito){
   if(!ris)return null;
   const fr=e=>{const pre=EXTRA_PRESET.find(x=>x.id===e.id);return pre?pre.frac:(e.frac||0);};
-  const far=(ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0);
-  const acq=(ris.acqua||0)+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0)+(ris.extra||[]).reduce((a,e)=>a+(e.g||0)*fr(e),0)
-    +acquaMadre((ris.lievito||0)+(ris.biga?.lievito||0)+(ris.poolish?.lievito||0),lievito);
+  const far=(ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0)+(ris.preimpasto?.farina||0);
+  const acq=(ris.acqua||0)+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0)+(ris.preimpasto?.acqua||0)+(ris.extra||[]).reduce((a,e)=>a+(e.g||0)*fr(e),0)
+    +acquaMadre((ris.lievito||0)+(ris.biga?.lievito||0)+(ris.poolish?.lievito||0)+(ris.preimpasto?.lievito||0),lievito);
   return far>0?Math.round(acq/far*1000)/10:null;
 }
 function costruisciRicetta(nome,note){
@@ -1481,6 +1585,8 @@ function costruisciRicetta(nome,note){
     poolishPerc:gs('poolish-perc','30'),poolishOre:gs('poolish-ore','14'),
     bigaFarina:gs('biga-farina-in','1000'),poolishFarina:gs('poolish-farina-in','1000'),
     bigaLiev:gs('biga-liev','1'),poolishLiev:gs('poolish-liev','1'),
+    preimpastoPerc:gs('preimpasto-perc','20'),preimpastoIdrat:gs('preimpasto-idrat','60'),preimpastoLiev:gs('preimpasto-liev','0.5'),
+    preimpastoOre:gs('preimpasto-ore','24'),preimpastoFarina:gs('preimpasto-farina-in','200'),
   };
   const risultati={
     farina:gv('ris-farina',r(d.farinaImpasto)),acqua:gv('ris-acqua',r(d.acquaImpasto)),
@@ -1489,19 +1595,21 @@ function costruisciRicetta(nome,note){
     totale:0,panetti:parseFloat(document.getElementById('num-porzioni')?.value)||d.numPorzioni,
     biga:d.bigaDati?{farina:gv('ris-biga-farina',r(d.bigaDati.farina)),acqua:gv('ris-biga-acqua',r(d.bigaDati.acqua)),lievito:gv('ris-biga-lievito',r(d.bigaDati.lievito))}:null,
     poolish:d.poolishDati?{farina:gv('ris-poolish-farina',r(d.poolishDati.farina)),acqua:gv('ris-poolish-acqua',r(d.poolishDati.acqua)),lievito:gv('ris-poolish-lievito',r(d.poolishDati.lievito))}:null,
+    preimpasto:d.preDati?{farina:gv('ris-preimpasto-farina',r(d.preDati.farina)),acqua:gv('ris-preimpasto-acqua',r(d.preDati.acqua)),lievito:gv('ris-preimpasto-lievito',r(d.preDati.lievito)),sale:r(d.preDati.sale)}:null,
     extra:stato.extra.map(e=>{const de=(d.extra||[]).find(x=>x.id===e.id)||{};return {id:e.id,nome:e.nome,g:gv('ris-'+e.id,0),frac:de.frac||0,fisso:!!e.fisso};}),
     locks:{...lockedRis},
   };
   risultati.totale=Math.round((risultati.farina+risultati.acqua+risultati.sale+risultati.olio+risultati.zucchero+risultati.lievito+risultati.extra.reduce((a,e)=>a+e.g,0)
     +(risultati.biga?risultati.biga.farina+risultati.biga.acqua+risultati.biga.lievito:0)
-    +(risultati.poolish?risultati.poolish.farina+risultati.poolish.acqua+risultati.poolish.lievito:0))*10)/10;
+    +(risultati.poolish?risultati.poolish.farina+risultati.poolish.acqua+risultati.poolish.lievito:0)
+    +(risultati.preimpasto?risultati.preimpasto.farina+risultati.preimpasto.acqua+risultati.preimpasto.lievito+risultati.preimpasto.sale:0))*10)/10;
   const idratEff=idratDaRisultati(risultati,input.lievito)??parseFloat(input.idratazione);
   return {id:Date.now(),nome,note,data:new Date().toLocaleDateString('it-IT'),
     tipo:stato.impasto,farinaKey:{...stato.farine},farinaNome:d.farina.nome,pref:stato.pref,idratazione:idratEff,
     pesoFinale:risultati.totale,pesoPanetto:parseFloat(input.pesoPanetto),numPorzioni:risultati.panetti,
     ingredienti:risultati,
     biga:risultati.biga?{...risultati.biga,idrat:risultati.biga.farina>0?Math.round(risultati.biga.acqua/risultati.biga.farina*1000)/10:0}:null,
-    poolish:risultati.poolish,input,risultati,
+    poolish:risultati.poolish,preimpasto:risultati.preimpasto,input,risultati,
   };
 }
 
@@ -1586,6 +1694,7 @@ function renderSalvate(){
         ${(rec.risultati?.extra||[]).map(e=>` · ${escAttr(e.nome||'Ingrediente')}: <strong>${e.g}g</strong>`).join('')}
         ${rec.biga?`<br>🫧 <strong>Biga</strong> (${rec.biga.idrat}%): F: <strong>${rec.biga.farina}g</strong> · A: <strong>${rec.biga.acqua}g</strong>`:''}
         ${rec.poolish?`<br>🫧 <strong>Poolish</strong>: F: <strong>${rec.poolish.farina}g</strong> · A: <strong>${rec.poolish.acqua}g</strong>`:''}
+        ${rec.preimpasto?`<br>🫧 <strong>Preimpasto</strong> (${rec.input?.preimpastoOre||'?'}h frigo): F: <strong>${rec.preimpasto.farina}g</strong> · A: <strong>${rec.preimpasto.acqua}g</strong> · S: <strong>${rec.preimpasto.sale}g</strong>`:''}
         ${rec.note?`<br><em style="color:var(--accent)">${rec.note}</em>`:''}
       </div>
       ${renderVoti(rec)}
@@ -1676,10 +1785,11 @@ function _caricaRicetta(id){
   document.getElementById('liev-fresco-sec')?.classList.toggle('hidden',inp.lievito==='madre');
   document.getElementById('liev-madre-sec')?.classList.toggle('hidden',inp.lievito!=='madre');
   document.getElementById('liev-info').textContent={fresco:'🧊 Lievito di birra fresco.',secco:'📦 Lievito di birra secco.',madre:'🌾 Lievito madre.'}[inp.lievito]||'';
-  ['nessuno','biga','poolish'].forEach(t=>document.getElementById('pref-'+t)?.classList.remove('selected'));
+  ['nessuno','biga','poolish','preimpasto'].forEach(t=>document.getElementById('pref-'+t)?.classList.remove('selected'));
   document.getElementById('pref-'+inp.pref)?.classList.add('selected');
   document.getElementById('pref-biga-sec')?.classList.toggle('hidden',inp.pref!=='biga');
   document.getElementById('pref-poolish-sec')?.classList.toggle('hidden',inp.pref!=='poolish');
+  document.getElementById('pref-preimpasto-sec')?.classList.toggle('hidden',inp.pref!=='preimpasto');
   sv('idratazione',inp.idratazione);aggIdratazione(inp.idratazione);
   sv('sale',inp.sale);sv('olio',inp.olio);sv('zucchero',inp.zucchero);
   sv('peso-finale',inp.pesoFinale);sv('peso-panetto',inp.pesoPanetto);sv('peso-farina-input',inp.farTotInput);
@@ -1691,13 +1801,16 @@ function _caricaRicetta(id){
   sv('biga-farina-in',inp.bigaFarina??(ris.biga?.farina?Math.round(ris.biga.farina):undefined));
   sv('poolish-farina-in',inp.poolishFarina??(ris.poolish?.farina?Math.round(ris.poolish.farina):undefined));
   sv('biga-liev',inp.bigaLiev);sv('poolish-liev',inp.poolishLiev);
+  sv('preimpasto-perc',inp.preimpastoPerc);sv('preimpasto-idrat',inp.preimpastoIdrat);sv('preimpasto-liev',inp.preimpastoLiev);
+  sv('preimpasto-ore',inp.preimpastoOre);sv('preimpasto-farina-in',inp.preimpastoFarina);
   aggEtichettePref();
   if(ris.biga)lievitoPref('biga',ris.biga.farina,inp.lievito);
   if(ris.poolish)lievitoPref('poolish',ris.poolish.farina,inp.lievito);
+  if(ris.preimpasto)lievitoPref('preimpasto',ris.preimpasto.farina,inp.lievito);
   const panetti=parseFloat(inp.pesoPanetto)>0?parseFloat(inp.pesoFinale)/parseFloat(inp.pesoPanetto):ris.panetti;
   sv('num-porzioni',inp.numPorzioniInput??Math.round(panetti*10)/10);
   // farina totale: salvata nelle ricette nuove, ricavata dalle quantità in quelle vecchie
-  sv('farina-tot-in',inp.farinaTotale??Math.round((ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0)));
+  sv('farina-tot-in',inp.farinaTotale??Math.round((ris.farina||0)+(ris.biga?.farina||0)+(ris.poolish?.farina||0)+(ris.preimpasto?.farina||0)));
   stato.panFisso=inp.panFisso||'panetto';
   {const q=stato.panFisso;const pan=document.getElementById('peso-panetto'),por=document.getElementById('num-porzioni');
    pan.readOnly=q!=='panetto';por.readOnly=q!=='porzioni';pan.classList.toggle('guidato',q!=='panetto');por.classList.toggle('guidato',q!=='porzioni');
@@ -1708,22 +1821,23 @@ function _caricaRicetta(id){
   const farinaCaricata=miscelaFarina();
   stato.risultati={pesoFinale:ris.totale,numPorzioni:ris.panetti,
     extra:(ris.extra||[]).map(e=>{const pre=EXTRA_PRESET.find(x=>x.id===e.id);const frac=pre?pre.frac:(e.frac!=null?e.frac:0);return {id:e.id,nome:e.nome,g:e.g,frac,acq:e.g*frac,fisso:!!(e.fisso||pre)};}),idrat:parseFloat(inp.idratazione)/100,
-    farinaTot:ris.farina+(ris.biga?.farina||0)+(ris.poolish?.farina||0),
-    acquaTot:ris.acqua+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0),
-    saleTot:ris.sale,olioTot:ris.olio,zuccheroTot:ris.zucchero,
-    lievitoG:ris.lievito+(ris.biga?.lievito||0)+(ris.poolish?.lievito||0),
+    farinaTot:ris.farina+(ris.biga?.farina||0)+(ris.poolish?.farina||0)+(ris.preimpasto?.farina||0),
+    acquaTot:ris.acqua+(ris.biga?.acqua||0)+(ris.poolish?.acqua||0)+(ris.preimpasto?.acqua||0),
+    saleTot:ris.sale+(ris.preimpasto?.sale||0),olioTot:ris.olio,zuccheroTot:ris.zucchero,
+    lievitoG:ris.lievito+(ris.biga?.lievito||0)+(ris.poolish?.lievito||0)+(ris.preimpasto?.lievito||0),
     lievitoTipo:{fresco:'Lievito fresco',secco:'Lievito secco',madre:'Lievito madre'}[inp.lievito]||'Lievito fresco',
     farina:farinaCaricata,lievito:inp.lievito,imp:impCaricato,
     farinaImpasto:ris.farina,acquaImpasto:ris.acqua,lievitoImpasto:ris.lievito,
     bigaDati:ris.biga?{farina:ris.biga.farina,acqua:ris.biga.acqua,lievito:ris.biga.lievito,idrat:ris.biga.farina>0?Math.round(ris.biga.acqua/ris.biga.farina*1000)/10:0}:null,
     poolishDati:ris.poolish?{farina:ris.poolish.farina,acqua:ris.poolish.acqua,lievito:ris.poolish.lievito}:null,
+    preDati:ris.preimpasto?{farina:ris.preimpasto.farina,acqua:ris.preimpasto.acqua,lievito:ris.preimpasto.lievito,sale:ris.preimpasto.sale||0,idrat:ris.preimpasto.farina>0?Math.round(ris.preimpasto.acqua/ris.preimpasto.farina*1000)/10:60}:null,
     temp:parseFloat(inp.tempAmb)||22,ore:parseFloat(inp.oreLiev)||8,pref:inp.pref,
   };
   const totSalv=ris.totale;
   percRicetta={percFarina:totSalv>0?ris.farina/totSalv:0,percAcqua:totSalv>0?ris.acqua/totSalv:0,percSale:totSalv>0?ris.sale/totSalv:0,percOlio:totSalv>0?ris.olio/totSalv:0,percZucchero:totSalv>0?ris.zucchero/totSalv:0,percLievito:totSalv>0?ris.lievito/totSalv:0,bigaPercFarina:totSalv>0?(ris.biga?.farina||0)/totSalv:0,bigaPercAcqua:totSalv>0?(ris.biga?.acqua||0)/totSalv:0,bigaPercLievito:totSalv>0?(ris.biga?.lievito||0)/totSalv:0,poolishPercFarina:totSalv>0?(ris.poolish?.farina||0)/totSalv:0,poolishPercAcqua:totSalv>0?(ris.poolish?.acqua||0)/totSalv:0,poolishPercLievito:totSalv>0?(ris.poolish?.lievito||0)/totSalv:0,numPorzioni:ris.panetti};
   idratReale=stato.risultati.farinaTot>0?stato.risultati.acquaTot/stato.risultati.farinaTot:null;
   renderRisultati(true);renderScheda();
-  aggiornaGrammiFarine(stato.risultati.farinaTot,stato.risultati.bigaDati,stato.risultati.poolishDati);
+  aggiornaGrammiFarine(stato.risultati.farinaTot,stato.risultati.bigaDati,stato.risultati.poolishDati,stato.risultati.preDati);
   resetLockRis();
   if(ris.locks){Object.keys(ris.locks).forEach(campo=>{if(ris.locks[campo])toggleLockRis(campo);});}
   if(ris.biga&&ris.biga.farina>0){const farTot=ris.farina+ris.biga.farina+(ris.poolish?.farina||0);_aggiornaInfoIdratBiga(ris.biga.acqua,ris.acqua,farTot,parseFloat(inp.idratazione));}

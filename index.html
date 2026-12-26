@@ -426,6 +426,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
         <input type="range" id="preimpasto-liev" min="0.1" max="1.5" value="0.5" step="0.1" oninput="calcola()">
         <div class="liev-hint" id="preimpasto-liev-hint"></div>
       </div>
+      <div class="slider-row">
+        <label>Sale nel preimpasto <small>(% sulla farina totale)</small> <span id="preimpasto-sale-val">0.5%</span></label>
+        <input type="range" id="preimpasto-sale" min="0" max="3" value="0.5" step="0.1" oninput="calcola()">
+        <div class="liev-hint" id="preimpasto-sale-hint"></div>
+      </div>
       <div class="riep">
         <div class="riep-row single">
           <span class="rl">Farina nel preimpasto <small>calcolata: farina totale × % nell'impasto</small></span>
@@ -441,7 +446,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:6px;}
         </div>
         <div class="scheda-sep"></div>
         <div class="riep-row single">
-          <span class="rl">🧂 Sale <small>stessa % dell'impasto, tolto dal rinfresco</small></span>
+          <span class="rl">🧂 Sale <small>dalla % scelta sopra, tolto dal rinfresco</small></span>
           <span class="rs"><span class="riep-calc" id="teo-pre-sal"></span><span class="ru">g</span><span class="lock-spacer"></span></span>
         </div>
         <div class="riep-row single">
@@ -889,6 +894,7 @@ function aggEtichettePref(){
   txt('preimpasto-perc-val',document.getElementById('preimpasto-perc').value+'%');
   txt('preimpasto-idrat-val',document.getElementById('preimpasto-idrat').value+'%');
   txt('preimpasto-liev-val',document.getElementById('preimpasto-liev').value+'%');
+  txt('preimpasto-sale-val',document.getElementById('preimpasto-sale').value+'%');
   const guidato=stato.pref==='biga'||stato.pref==='poolish'||stato.pref==='preimpasto';
   const nota=document.getElementById('riep-nota');
   if(nota)nota.textContent=guidato
@@ -1047,7 +1053,11 @@ function calcola(){
     const qi=parseFloat(document.getElementById('preimpasto-idrat').value)/100;
     const qf=farinaTot*qp,qa=qf*qi;
     const ql=lievitoPref('preimpasto',qf,lievito);
-    preDati={farina:qf,acqua:qa,lievito:ql,sale:qf*sale,idrat:qi*100};
+    // sale del preimpasto: % scelta sulla farina totale, al massimo tutto il sale dell'impasto
+    const qs=Math.min(saleTot,farinaTot*(parseFloat(document.getElementById('preimpasto-sale').value)||0)/100);
+    const sh=document.getElementById('preimpasto-sale-hint');
+    if(sh)sh.innerHTML=`→ <strong>${r(qs)}g</strong> nel preimpasto · <strong>${r(saleTot-qs)}g</strong> nel rinfresco (totale ${r(saleTot)}g = ${r(sale*100)}%)`+(farinaTot*(parseFloat(document.getElementById('preimpasto-sale').value)||0)/100>saleTot+0.01?' · limitato al sale totale':'');
+    preDati={farina:qf,acqua:qa,lievito:ql,sale:qs,idrat:qi*100};
     farinaImpasto=farinaTot-qf;acquaImpasto=Math.max(0,acquaTot-qa);
     lievitoImpasto=Math.max(0,lievitoG-ql);
   }
@@ -1586,7 +1596,7 @@ function costruisciRicetta(nome,note){
     bigaFarina:gs('biga-farina-in','1000'),poolishFarina:gs('poolish-farina-in','1000'),
     bigaLiev:gs('biga-liev','1'),poolishLiev:gs('poolish-liev','1'),
     preimpastoPerc:gs('preimpasto-perc','20'),preimpastoIdrat:gs('preimpasto-idrat','60'),preimpastoLiev:gs('preimpasto-liev','0.5'),
-    preimpastoOre:gs('preimpasto-ore','24'),preimpastoFarina:gs('preimpasto-farina-in','200'),
+    preimpastoOre:gs('preimpasto-ore','24'),preimpastoSale:gs('preimpasto-sale','0.5'),preimpastoFarina:gs('preimpasto-farina-in','200'),
   };
   const risultati={
     farina:gv('ris-farina',r(d.farinaImpasto)),acqua:gv('ris-acqua',r(d.acquaImpasto)),
@@ -1802,7 +1812,7 @@ function _caricaRicetta(id){
   sv('poolish-farina-in',inp.poolishFarina??(ris.poolish?.farina?Math.round(ris.poolish.farina):undefined));
   sv('biga-liev',inp.bigaLiev);sv('poolish-liev',inp.poolishLiev);
   sv('preimpasto-perc',inp.preimpastoPerc);sv('preimpasto-idrat',inp.preimpastoIdrat);sv('preimpasto-liev',inp.preimpastoLiev);
-  sv('preimpasto-ore',inp.preimpastoOre);sv('preimpasto-farina-in',inp.preimpastoFarina);
+  sv('preimpasto-ore',inp.preimpastoOre);sv('preimpasto-sale',inp.preimpastoSale);sv('preimpasto-farina-in',inp.preimpastoFarina);
   aggEtichettePref();
   if(ris.biga)lievitoPref('biga',ris.biga.farina,inp.lievito);
   if(ris.poolish)lievitoPref('poolish',ris.poolish.farina,inp.lievito);
